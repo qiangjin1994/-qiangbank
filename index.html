@@ -1,0 +1,2226 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="客户跟进">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="theme-color" content="#1a73e8">
+    <meta name="description" content="企业融资顾问客户跟进管理系统">
+    <title>客户跟进管理</title>
+    <style>
+        :root {
+            --bg: #f2f4f7;
+            --card: #ffffff;
+            --primary: #4f8ef7;
+            --primary-hover: #3b7ae4;
+            --primary-light: #eef4fe;
+            --success: #34a853;
+            --warning: #fbbc04;
+            --danger: #ea4335;
+            --text: #1a1f36;
+            --text-secondary: #697386;
+            --border: #e4e8f0;
+            --shadow: 0 1px 4px rgba(0,0,0,0.06), 0 4px 12px rgba(0,0,0,0.04);
+            --shadow-lg: 0 8px 24px rgba(0,0,0,0.12);
+            --shadow-hover: 0 4px 12px rgba(79,142,247,0.18);
+            --radius: 12px;
+            --radius-sm: 8px;
+        }
+        * { margin:0; padding:0; box-sizing:border-box; }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; min-height: 100dvh; -webkit-tap-highlight-color: transparent; }
+
+        /* 统计卡片 - 灵动渐变风格（低调版） */
+        .stats-bar { display: flex; gap: 9px; padding: 10px 16px 0; overflow-x: auto; }
+        .stat-card {
+            background: var(--card);
+            border-radius: var(--radius);
+            padding: 9px 11px;
+            flex: 1;
+            min-width: 0;
+            box-shadow: var(--shadow);
+            border: 1px solid rgba(228,232,240,0.7);
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .stat-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-hover); }
+        .stat-card .stat-icon-wrap {
+            width: 34px; height: 34px;
+            border-radius: 8px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 17px;
+            flex-shrink: 0;
+        }
+        .stat-card .stat-info { flex: 1; min-width: 0; }
+        .stat-num { font-size: 20px; font-weight: 700; line-height: 1.15; color: var(--text); letter-spacing: -0.3px; }
+        .stat-label { font-size: 9px; color: var(--text-secondary); margin-top: 2px; font-weight: 500; cursor: pointer; transition: color 0.15s; }
+        .stat-label:hover { color: var(--primary); text-decoration: underline; }
+        /* 各卡片专属配色（仅图标底色，不抢眼） */
+        .stat-card.total .stat-icon-wrap { background: linear-gradient(135deg, #e8f0fe, #d2e3fc); }
+        .stat-card.followup .stat-icon-wrap { background: linear-gradient(135deg, #fff3e0, #ffe0b2); }
+        .stat-card.approving .stat-icon-wrap { background: linear-gradient(135deg, #e8f5e9, #c8e6c9); }
+        .stat-card.loaned .stat-icon-wrap { background: linear-gradient(135deg, #f3e5f5, #e1bee7); }
+        /* 各卡片专属配色 */
+        .stat-card.total::before { background: linear-gradient(90deg, #4f8ef7, #6ba3f9); }
+        .stat-card.total .stat-icon-wrap { background: linear-gradient(135deg, #e8f0fe, #d2e3fc); }
+        .stat-card.followup::before { background: linear-gradient(90deg, #ff9800, #ffb74d); }
+        .stat-card.followup .stat-icon-wrap { background: linear-gradient(135deg, #fff3e0, #ffe0b2); }
+        .stat-card.approving::before { background: linear-gradient(90deg, #34a853, #66bb6a); }
+        .stat-card.approving .stat-icon-wrap { background: linear-gradient(135deg, #e8f5e9, #c8e6c9); }
+        .stat-card.loaned::before { background: linear-gradient(90deg, #9c27b0, #ce93d8); }
+        .stat-card.loaned .stat-icon-wrap { background: linear-gradient(135deg, #f3e5f5, #e1bee7); }
+
+        /* 今日待办卡片样式 */
+        .todo-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 8px;
+            background: white;
+            border-radius: 6px;
+            margin-bottom: 4px;
+            border: 1px solid #e8ecf0;
+            transition: all 0.2s;
+            cursor: pointer;
+            font-size: 12px;
+        }
+        .todo-item:hover {
+            transform: translateX(2px);
+            box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+            border-color: var(--primary);
+        }
+        .todo-item:last-child { margin-bottom: 0; }
+        .todo-item.overdue {
+            background: #fef8f8;
+            border-color: #f5e0e0;
+        }
+        .todo-item.reminder-due {
+            background: #f8f6ff;
+            border-color: #e0d8f5;
+        }
+        .todo-item.today {
+            background: white;
+            border-color: #e8ecf0;
+        }
+        .todo-urgent-badge {
+            background: #f0f2f5;
+            color: var(--text-secondary);
+            padding: 1px 5px;
+            border-radius: 3px;
+            font-size: 10px;
+            font-weight: 500;
+            white-space: nowrap;
+        }
+        .todo-urgent-badge.overdue-badge {
+            background: #fce8e6;
+            color: #c62828;
+        }
+        .todo-urgent-badge.reminder-badge {
+            background: #ede7f6;
+            color: #5e35b1;
+        }
+        .todo-urgent-badge.today-badge {
+            background: #e3f2fd;
+            color: #1565c0;
+        }
+        .todo-company {
+            font-size: 12px;
+            color: var(--text);
+            font-weight: 500;
+            flex: 1;
+            min-width: 0;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+        .todo-phone {
+            font-size: 12px;
+            color: var(--primary);
+            text-decoration: none;
+            padding: 2px 6px;
+            background: var(--primary-light);
+            border-radius: 4px;
+            flex-shrink: 0;
+        }
+        .todo-phone:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        .toolbar { display: flex; gap: 8px; padding: 8px 16px 10px; flex-wrap: wrap; align-items: center; }
+        .search-box { flex: 1; min-width: 160px; position: relative; }
+        .search-box input { 
+            width: 100%; 
+            padding: 9px 12px 9px 38px; 
+            border: 1.5px solid var(--border); 
+            border-radius: var(--radius-sm); 
+            font-size: 14px; 
+            outline: none; 
+            background: white;
+            color: var(--text);
+            transition: all 0.2s;
+        }
+        .search-box input:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(79,142,247,0.12); }
+        .search-box::before { content: "🔍"; position: absolute; left: 11px; top: 50%; transform: translateY(-50%); font-size: 14px; }
+
+        .filter-select { 
+            padding: 9px 12px; 
+            border: 1.5px solid var(--border); 
+            border-radius: var(--radius-sm); 
+            font-size: 13px; 
+            background: white; 
+            cursor: pointer; 
+            outline: none; 
+            color: var(--text);
+            transition: all 0.2s;
+        }
+        .filter-select:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(79,142,247,0.1); }
+
+        .btn { 
+            padding: 9px 16px; 
+            border: none; 
+            border-radius: var(--radius-sm); 
+            font-size: 14px; 
+            font-weight: 500; 
+            cursor: pointer; 
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1); 
+            display: inline-flex; 
+            align-items: center; 
+            gap: 5px; 
+            white-space: nowrap;
+        }
+        .btn-primary { background: linear-gradient(135deg, var(--primary), #6ba3f9); color: white; box-shadow: 0 2px 8px rgba(79,142,247,0.3); }
+        .btn-primary:hover { background: linear-gradient(135deg, var(--primary-hover), var(--primary)); transform: translateY(-1px); box-shadow: 0 4px 14px rgba(79,142,247,0.4); }
+        .btn-primary:active { transform: translateY(0); }
+        .btn-outline { background: white; border: 1.5px solid var(--border); color: var(--text); font-size: 13px; padding: 9px 12px; }
+        .btn-outline:hover { border-color: var(--primary); color: var(--primary); background: var(--primary-light); }
+        .btn-danger { background: #fce8e6; color: var(--danger); font-size: 13px; padding: 8px 16px; font-weight: 600; border: 1px solid #ea4335; position: relative; z-index: 10; }
+        .btn-sm { padding: 6px 10px; font-size: 12px; }
+
+        /* 排序标签 */
+        .sort-bar { display: flex; gap: 5px; padding: 0 16px 10px; align-items: center; font-size: 12px; color: var(--text-secondary); }
+        .sort-btn { 
+            padding: 4px 10px; 
+            border-radius: 16px; 
+            border: 1px solid var(--border); 
+            background: white; 
+            font-size: 11px; 
+            cursor: pointer; 
+            color: var(--text-secondary); 
+            transition: all 0.2s;
+        }
+        .sort-btn:hover { border-color: var(--primary); color: var(--primary); }
+        .sort-btn.active { 
+            background: linear-gradient(135deg, var(--primary), #6ba3f9); 
+            color: white; 
+            border-color: var(--primary); 
+            box-shadow: 0 2px 8px rgba(79,142,247,0.3);
+        }
+
+        .table-container { padding: 0 16px 24px; }
+        .table-card { background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden; border: 1px solid rgba(0,0,0,0.03); }
+        .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+        table { width: 100%; border-collapse: collapse; font-size: 13px; }
+        thead th { 
+            background: #fafbfc; 
+            padding: 11px 12px; 
+            text-align: left; 
+            font-weight: 600; 
+            color: var(--text-secondary); 
+            font-size: 11px; 
+            text-transform: uppercase; 
+            letter-spacing: 0.5px; 
+            border-bottom: 1.5px solid var(--border); 
+            white-space: nowrap; 
+            position: sticky; 
+            top: 0; 
+            z-index: 80; 
+        }
+        tbody tr { border-bottom: 1px solid #e2e6ed; transition: all 0.15s; }
+        tbody tr:nth-child(even) { background: #fafbfd; }
+        tbody tr:nth-child(odd) { background: #ffffff; }
+        /* 紧急行左边框高亮 */
+        tbody tr.urgent-row { border-left: 3px solid #ff9800; }
+        tbody tr:hover { background: linear-gradient(90deg, rgba(79,142,247,0.06) 0%, rgba(79,142,247,0.03) 100%) !important; }
+        tbody tr:last-child { border-bottom: none; }
+        td { padding: 12px 12px; vertical-align: top; }
+        /* 客户名称加粗突出 */
+        td.td-name { font-weight: 600; color: var(--text); }
+        td.td-company { font-weight: 600; color: var(--text); font-size: 13px; }
+        .status { display: inline-block; padding: 3px 10px; border-radius: 20px; font-size: 11px; font-weight: 600; white-space: nowrap; }
+        .status-init { background: #e8f0fe; color: #3b7ae4; }
+        .status-collecting { background: #fef7e0; color: #9a6700; }
+        .status-reviewing { background: #e6f4ea; color: #137333; }
+        .status-approving { background: #d2e3fc; color: #1967d2; }
+        .status-loaned { background: #e8f5e9; color: #2e7d32; }
+        .status-rejected { background: #fce8e6; color: #c5221f; }
+        .status-lost { background: #f1f3f4; color: #5f6368; }
+        .amount { font-weight: 600; font-variant-numeric: tabular-nums; }
+        .followup-date { font-size: 12px; color: var(--text-secondary); }
+        .followup-date.overdue { color: var(--danger); font-weight: 600; }
+        .followup-date.soon { color: #e65100; font-weight: 500; }
+        .industry-tag { display: inline-block; padding: 2px 7px; background: #f0f2f7; border-radius: 4px; font-size: 10px; color: var(--text-secondary); font-weight: 500; }
+        .actions { display: flex; gap: 4px; flex-wrap: wrap; }
+        .empty-state { padding: 60px 20px; text-align: center; color: var(--text-secondary); }
+        .empty-state .emoji { font-size: 48px; margin-bottom: 16px; display: block; }
+        tbody tr.urgent-row { background: #fffbf0 !important; }
+
+        /* 备注预览 */
+        .notes-preview { font-size: 11px; color: #8a5e00; background: #fffde7; border-radius: 4px; padding: 3px 7px; margin-top: 4px; max-width: 200px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; display: block; border: 1px solid #fff3c4; }
+
+        /* 风鸟图标按钮 */
+        .riskbird-btn { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 6px; background: linear-gradient(135deg, var(--primary), #6ba3f9); color: white; font-size: 11px; text-decoration: none; margin-left: 4px; flex-shrink: 0; vertical-align: middle; transition: all 0.2s; box-shadow: 0 1px 4px rgba(79,142,247,0.3); }
+        .riskbird-btn:hover { transform: scale(1.15); box-shadow: 0 3px 10px rgba(79,142,247,0.5); }
+
+        /* 行内快速编辑 */
+        .quick-edit-wrap { position: relative; }
+        .quick-edit-trigger { cursor: pointer; border-radius: 4px; padding: 1px 3px; transition: background 0.15s; }
+        .quick-edit-trigger:hover { background: var(--primary-light); }
+        .quick-select { position: absolute; z-index: 500; background: white; border: 1.5px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow-lg); min-width: 160px; padding: 6px 0; }
+        .quick-select .qs-item { padding: 9px 14px; font-size: 13px; cursor: pointer; white-space: nowrap; transition: background 0.1s; }
+        .quick-select .qs-item:hover { background: var(--primary-light); }
+        .quick-date-wrap { position: absolute; z-index: 500; background: white; border: 1.5px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow-lg); padding: 12px; display: flex; flex-direction: column; gap: 8px; }
+        .quick-date-wrap input[type=datetime-local] { padding: 8px 10px; border: 1.5px solid var(--border); border-radius: var(--radius-sm); font-size: 13px; outline: none; }
+        .quick-date-wrap input[type=datetime-local]:focus { border-color: var(--primary); }
+
+        /* 详情页内联编辑 */
+        .detail-field { cursor: pointer; transition: background 0.15s; border-radius: 6px; padding: 3px 5px; margin: -3px -5px; }
+        .detail-field:hover { background: var(--primary-light); }
+        .detail-field-input { font-family: inherit; font-size: 14px; font-weight: 500; padding: 4px 8px; border: 2px solid var(--primary); border-radius: 6px; outline: none; width: 100%; background: white; }
+        .detail-field-select { font-family: inherit; font-size: 14px; padding: 4px 8px; border: 2px solid var(--primary); border-radius: 6px; outline: none; width: 100%; background: white; }
+        .detail-field-textarea { font-family: inherit; font-size: 14px; padding: 8px; border: 2px solid var(--primary); border-radius: 6px; outline: none; width: 100%; resize: vertical; min-height: 60px; background: white; }
+        .quick-date-wrap .qd-btns { display: flex; gap: 6px; }
+        .quick-date-wrap .qd-btns button { flex: 1; padding: 6px 0; font-size: 12px; border-radius: 6px; border: none; cursor: pointer; }
+        .quick-date-wrap .qd-ok { background: var(--primary); color: white; }
+        .quick-date-wrap .qd-cancel { background: #f1f3f4; color: var(--text); }
+
+        /* Modal */
+        .modal-overlay { display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(15,23,42,0.5); z-index: 1000; align-items: center; justify-content: center; backdrop-filter: blur(4px); }
+        .modal-overlay.active { display: flex; }
+        .modal { background: white; border-radius: var(--radius); width: 680px; max-width: 95vw; max-height: 90vh; overflow: hidden; box-shadow: 0 24px 60px rgba(0,0,0,0.18); animation: slideUp 0.25s cubic-bezier(0.4, 0, 0.2, 1); display: flex; flex-direction: column; min-height: 400px; border: 1px solid rgba(0,0,0,0.05); }
+        @keyframes slideUp { from { transform: translateY(24px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+        .modal-header { padding: 20px 24px 14px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; flex-shrink: 0; background: white; }
+        .modal-header h2 { font-size: 17px; font-weight: 600; color: var(--text); }
+        .modal-close { width: 32px; height: 32px; border: none; background: #f1f3f4; border-radius: 50%; cursor: pointer; font-size: 16px; display: flex; align-items: center; justify-content: center; transition: all 0.15s; }
+        .modal-close:hover { background: #e4e8f0; transform: rotate(90deg); }
+        .modal-body { padding: 20px 24px; overflow-y: auto; flex: 1; }
+        .modal-footer { padding: 14px 24px 16px; display: flex; gap: 10px; border-top: 1px solid var(--border); flex-shrink: 0; background: #fafbfc; align-items: center; }
+
+        .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+        .form-group { display: flex; flex-direction: column; gap: 5px; }
+        .form-group.full-width { grid-column: 1 / -1; }
+        .form-group label { font-size: 13px; font-weight: 500; color: var(--text); }
+        .form-group input, .form-group select, .form-group textarea { padding: 9px 12px; border: 1.5px solid var(--border); border-radius: var(--radius-sm); font-size: 14px; font-family: inherit; outline: none; transition: all 0.2s; background: white; color: var(--text); }
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(79,142,247,0.1); }
+        .form-group textarea { resize: vertical; min-height: 70px; }
+        .form-section { margin-bottom: 20px; }
+        .form-section-title { font-size: 13px; font-weight: 600; color: var(--primary); margin-bottom: 12px; padding-bottom: 8px; border-bottom: 1px dashed #d2e3fc; display: flex; align-items: center; gap: 6px; }
+
+        /* Attachment */
+        .attach-zone { border: 2px dashed var(--border); border-radius: var(--radius); padding: 24px 20px; text-align: center; cursor: pointer; transition: all 0.2s; background: #fafbfc; }
+        .attach-zone:hover { border-color: var(--primary); background: var(--primary-light); }
+        .attach-zone.drag-over { border-color: var(--primary); background: var(--primary-light); }
+        .attach-list { margin-top: 12px; }
+        .attach-item { display: flex; align-items: center; gap: 10px; padding: 10px 12px; background: #f8f9fa; border-radius: var(--radius-sm); margin-bottom: 6px; font-size: 13px; border: 1px solid var(--border); transition: all 0.15s; }
+        .attach-item:hover { border-color: var(--primary); background: var(--primary-light); }
+        .attach-item .file-icon { font-size: 20px; flex-shrink: 0; }
+        .attach-item .file-name { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .attach-item .file-size { color: var(--text-secondary); font-size: 11px; flex-shrink: 0; }
+        .attach-item .file-open { background: var(--primary-light); border: 1px solid rgba(79,142,247,0.25); color: var(--primary); cursor: pointer; font-size: 12px; font-weight: 500; flex-shrink: 0; padding: 4px 10px; border-radius: 6px; transition: all 0.15s; }
+        .attach-item .file-open:hover { background: var(--primary); color: white; }
+        .attach-item .file-remove { background: none; border: none; color: var(--danger); cursor: pointer; font-size: 16px; flex-shrink: 0; padding: 2px 6px; border-radius: 4px; transition: background 0.15s; }
+        .attach-item .file-remove:hover { background: #fce8e6; }
+
+        /* 链接附件 */
+        .link-attach-row { display: flex; gap: 8px; margin-bottom: 8px; }
+        .link-attach-row input { flex: 1; padding: 8px 12px; border: 1.5px solid var(--border); border-radius: var(--radius-sm); font-size: 13px; outline: none; transition: border-color 0.2s; }
+        .link-attach-row input:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(79,142,247,0.1); }
+        .link-item { background: var(--primary-light); border: 1px solid rgba(79,142,247,0.15); }
+        .link-item a { color: var(--primary); text-decoration: none; }
+
+        .followup-log-list { max-height: 180px; overflow-y: auto; border: 1px solid var(--border); border-radius: var(--radius-sm); }
+        .log-item { padding: 10px 12px; border-bottom: 1px solid #f4f5f7; font-size: 13px; transition: background 0.1s; }
+        .log-item:last-child { border-bottom: none; }
+        .log-item:hover { background: #fafbfc; }
+        .log-date { font-size: 11px; color: var(--text-secondary); margin-bottom: 3px; }
+        .log-empty { padding: 24px; text-align: center; color: var(--text-secondary); font-size: 13px; }
+
+        .toast { position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%) translateY(10px); background: linear-gradient(135deg, #1a1f36, #2d3448); color: white; padding: 13px 24px; border-radius: 10px; font-size: 14px; box-shadow: 0 8px 24px rgba(0,0,0,0.25); z-index: 2000; opacity: 0; transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); pointer-events: none; white-space: nowrap; }
+        .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+        /* 悬浮添加按钮 */
+        .fab { position: fixed; bottom: 28px; right: 28px; width: 58px; height: 58px; border-radius: 50%; background: linear-gradient(135deg, var(--primary), #5b8ef9); color: white; border: none; font-size: 26px; cursor: pointer; box-shadow: 0 6px 20px rgba(79,142,247,0.4); z-index: 100; display: flex; align-items: center; justify-content: center; transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1); }
+        .fab:hover { transform: scale(1.1) translateY(-2px); box-shadow: 0 10px 30px rgba(79,142,247,0.5); }
+        .fab:active { transform: scale(0.95); }
+
+        /* 顶部悬浮区域 */
+        .sticky-header {
+            position: sticky;
+            top: 0;
+            z-index: 90;
+            background: var(--bg);
+            padding-bottom: 8px;
+        }
+        .sticky-header .stats-bar { padding-top: 10px; }
+        /* 获客工具箱 - 精致横条式 */
+        .acquire-sticky { padding: 0 16px 10px; }
+        .acquire-bar { display: flex; align-items: center; gap: 8px; padding: 7px 14px; background: white; border-radius: var(--radius-sm); border: 1px solid var(--border); box-shadow: var(--shadow); }
+        .acquire-bar .acquire-label { font-size: 12px; color: var(--text-secondary); font-weight: 500; white-space: nowrap; }
+        .acquire-bar .acquire-links { display: flex; gap: 4px; flex-wrap: wrap; }
+        .acquire-bar .acquire-link { display: inline-flex; align-items: center; gap: 3px; padding: 4px 10px; border-radius: 6px; font-size: 12px; text-decoration: none; color: var(--text); background: #f8f9fa; border: 1px solid transparent; transition: all 0.2s; white-space: nowrap; }
+        .acquire-bar .acquire-link:hover { background: var(--primary-light); border-color: rgba(79,142,247,0.2); color: var(--primary); transform: translateY(-1px); }
+        .acquire-bar .acquire-link .icon { font-size: 13px; }
+        .acquire-box-inner { display: none; }
+        /* 表格表头悬浮 */
+        thead th {
+            position: sticky;
+            top: 0;
+            z-index: 80;
+            background: #f8f9fa;
+            padding: 10px 12px;
+            text-align: left;
+            font-weight: 600;
+            color: var(--text-secondary);
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            border-bottom: 1px solid var(--border);
+            white-space: nowrap;
+        }
+
+        /* 复制手机号按钮 */
+
+        @media (max-width: 768px) {
+            .form-grid { grid-template-columns: 1fr; }
+            .modal { border-radius: 16px 16px 0 0; align-self: flex-end; width: 100%; max-height: 95vh; }
+            .stats-bar { padding: 8px 12px; }
+            .toolbar { padding: 0 12px 8px; }
+            .table-container { padding: 0 12px 20px; }
+            .fab { bottom: 16px; right: 16px; width: 52px; height: 52px; font-size: 24px; }
+            /* 今日待办移动端适配 */
+            #todoCard { margin: 6px 12px 0; }
+            .todo-item { padding: 5px 6px; }
+            .todo-item .todo-company { max-width: 80px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 顶部悬浮区域 -->
+    <div class="sticky-header" id="stickyHeader">
+        <div class="stats-bar" id="statsBar">
+            <div class="stat-card total" onclick="filterByStat('total')" style="cursor:pointer;"><div class="stat-icon-wrap">👥</div><div class="stat-info"><div class="stat-num" id="statTotal">10</div><div class="stat-label">客户总数</div></div></div>
+            <div class="stat-card followup" onclick="filterByStat('followup')" style="cursor:pointer;"><div class="stat-icon-wrap">📋</div><div class="stat-info"><div class="stat-num" id="statFollowup">10</div><div class="stat-label">待跟进</div></div></div>
+            <div class="stat-card approving" onclick="filterByStat('approving')" style="cursor:pointer;"><div class="stat-icon-wrap">🏦</div><div class="stat-info"><div class="stat-num" id="statApproving">1</div><div class="stat-label">审批中</div></div></div>
+            <div class="stat-card loaned" onclick="filterByStat('loaned')" style="cursor:pointer;"><div class="stat-icon-wrap">✅</div><div class="stat-info"><div class="stat-num" id="statLoaned">0</div><div class="stat-label">已放款</div></div></div>
+        </div>
+
+        <!-- 待联系客户 - 紧凑折叠版 -->
+        <div id="todoCard" style="display:none; margin: 6px 16px 0;">
+            <div style="background: #f8f9fa; border-radius: 8px; border: 1px solid #e8ecf0; overflow: hidden;">
+                <div id="todoHeader" onclick="toggleTodoCard()" style="display: flex; align-items: center; justify-content: space-between; padding: 8px 12px; cursor: pointer; user-select: none;">
+                    <div style="font-size: 12px; color: var(--text-secondary); display: flex; align-items: center; gap: 5px;">
+                        <span style="font-size: 13px;">📋</span> 待联系客户
+                        <span id="todoCount" style="background: #e4e8f0; color: var(--text-secondary); padding: 0px 6px; border-radius: 8px; font-size: 11px; font-weight: 500;">0</span>
+                    </div>
+                    <span id="todoArrow" style="font-size: 11px; color: #bbb; transition: transform 0.2s;">▼</span>
+                </div>
+                <div id="todoBody" style="display: none; padding: 0 8px 8px;">
+                    <div id="todoList"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="toolbar">
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="搜索客户姓名、公司...">
+            </div>
+            <select class="filter-select" id="filterStatus">
+                <option value="">全部状态</option>
+                <option value="初步接触">初步接触</option>
+                <option value="资料收集中">资料收集中</option>
+                <option value="银行审批中">银行审批中</option>
+                <option value="审批通过待放款">审批通过待放款</option>
+                <option value="已放款">已放款</option>
+                <option value="已拒绝">已拒绝</option>
+                <option value="已流失">已流失</option>
+            </select>
+            <select class="filter-select" id="filterCompanyType"><option value="">全部企业类型</option><option value="专精特新">专精特新</option><option value="科创企业">科创企业</option><option value="高新企业">高新企业</option><option value="小巨人">小巨人</option><option value="小微企业">小微企业</option></select>
+            <input type="text" id="filterAddress" placeholder="筛选地址..." style="padding:9px 12px;border:1.5px solid var(--border);border-radius:var(--radius-sm);font-size:13px;width:120px;outline:none;background:white;color:var(--text);">
+            <button class="btn btn-outline" onclick="exportData()">📥 导出</button>
+            <button class="btn btn-outline" onclick="document.getElementById('importFileInput').click()">📤 导入</button>
+            <input type="file" id="importFileInput" accept=".csv,.json" style="display:none;" onchange="importData(this.files[0])">
+            <button class="btn btn-outline" onclick="document.getElementById('importExcelInput').click()" title="从Excel批量导入客户">📊 Excel导入</button>
+            <input type="file" id="importExcelInput" accept=".xlsx,.xls" style="display:none;" onchange="handleExcelImport(this.files[0])">
+            <button class="btn btn-outline" onclick="resetFilters()" title="清除所有筛选条件" style="font-size:13px;">🔄 重置</button>
+            <button class="btn btn-outline" onclick="openOptionsModal()">⚙️ 选项</button>
+        </div>
+
+        <!-- 排序栏 -->
+        <div class="sort-bar" style="padding: 0 16px 8px;">
+            <span style="font-size: 11px;">排序：</span>
+            <button class="sort-btn" id="sort-activity" onclick="setSort('activity')">最近操作 🔝</button>
+            <button class="sort-btn active" id="sort-followup" onclick="setSort('followup')">下次跟进 📅</button>
+            <button class="sort-btn" id="sort-amount" onclick="setSort('amount')">融资金额 💰</button>
+        </div>
+
+        <!-- 获客工具箱 - 精致横条 -->
+        <div class="acquire-sticky" id="acquireSticky">
+            <div class="acquire-bar">
+                <span class="acquire-label">🎯 获客工具</span>
+                <div class="acquire-links">
+                    <a href="https://www.riskbird.com/" target="_blank" class="acquire-link"><span class="icon">🐦</span>风鸟</a>
+                    <a href="https://www.riskbird.com/#/findCustomer" target="_blank" class="acquire-link"><span class="icon">👤</span>找客户</a>
+                    <a href="https://www.qcc.com/" target="_blank" class="acquire-link"><span class="icon">🔍</span>企查查</a>
+                    <a href="https://www.tianyancha.com/" target="_blank" class="acquire-link"><span class="icon">🦅</span>天眼查</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="table-container">
+        <div class="table-card">
+            <div class="table-wrap" style="display: block;">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>
+                                <div>客户信息</div>
+                                <div style="font-size:10px;font-weight:400;color:#9aa0a6;margin-top:2px;" id="colStatInfo">共 10 位</div>
+                            </th>
+                            <th>
+                                <div>公司 / 行业 / 地址</div>
+                                <div style="font-size:10px;font-weight:400;color:#9aa0a6;margin-top:2px;" id="colStatIndustry">贸易/批发 4家 · 制造业 2家</div>
+                            </th>
+                            <th>
+                                <div>融资需求</div>
+                                <div style="font-size:10px;font-weight:400;color:#9aa0a6;margin-top:2px;" id="colStatAmount">总计 ¥1300万</div>
+                            </th>
+                            <th>
+                                <div>状态 <span style="font-weight:300;font-size:10px;">（点击改）</span></div>
+                                <div style="font-size:10px;font-weight:400;color:#9aa0a6;margin-top:2px;" id="colStatStatus">初步接触 9 · 银行审批中 1</div>
+                            </th>
+                            <th>
+                                <div>最近跟进记录</div>
+                                <div style="font-size:10px;font-weight:400;color:#9aa0a6;margin-top:2px;">最新动态</div>
+                            </th>
+                            <th>
+                                <div>下次跟进</div>
+                                <div style="font-size:10px;font-weight:400;color:#9aa0a6;margin-top:2px;" id="colStatFollowup">—</div>
+                            </th>
+                            <th>操作</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tableBody"></tbody>
+                </table>
+            </div>
+            <div class="empty-state" id="emptyState" style="display:none;">
+                <div class="emoji">📭</div>
+                <h3 style="font-size:15px; margin-bottom:6px; color:var(--text);">还没有客户记录</h3>
+                <p style="font-size:13px;">点击右下角「+」按钮开始记录</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- 悬浮添加按钮 -->
+    <button class="fab" onclick="openAddModal()" title="添加客户">+</button>
+
+    <!-- Add / Edit Modal -->
+    <div class="modal-overlay" id="customerModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h2 id="modalTitle">编辑客户</h2>
+                <button class="modal-close" onclick="closeModal()">✕</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-section">
+                    <div class="form-section-title">基本信息</div>
+                    <div class="form-grid">
+                        <div class="form-group"><label>客户姓名 <span style="color:var(--danger);">*</span></label><input type="text" id="fName" placeholder="如：张总" required=""></div>
+                        <div class="form-group"><label>联系电话</label><input type="text" id="fPhone" placeholder="手机号"></div>
+                        <div class="form-group"><label>公司名称</label><input type="text" id="fCompany" placeholder="公司全称"></div>
+                        <div class="form-group"><label>公司地址</label><input type="text" id="fAddress" placeholder="如：深圳市南山区科技园"></div>
+                        <div class="form-group">
+                            <label>企业类型</label>
+                            <select id="fCompanyType">
+                                <option value="">请选择</option>
+                                <option value="专精特新">专精特新</option>
+                                <option value="科创企业">科创企业</option>
+                                <option value="高新企业">高新企业</option>
+                                <option value="小巨人">小巨人</option>
+                                <option value="小微企业">小微企业</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>所属行业</label>
+                            <select id="fIndustry"><option value="">请选择</option><option value="科技/互联网">科技/互联网</option><option value="制造业">制造业</option><option value="贸易/批发">贸易/批发</option><option value="建筑/房地产">建筑/房地产</option><option value="服务行业">服务行业</option><option value="物流/运输">物流/运输</option><option value="其他">其他</option><option value="生物医药">生物医药</option><option value="计算机">计算机</option></select>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-section">
+                    <div class="form-section-title">融资需求</div>
+                    <div class="form-grid">
+                        <div class="form-group"><label>融资金额（万元）</label><input type="number" id="fAmount" placeholder="如：500" min="0"></div>
+                        <div class="form-group">
+                            <label>融资类型</label>
+                            <select id="fLoanType"><option value="">请选择</option><option value="流动资金贷款">流动资金贷款</option><option value="固定资产贷款">固定资产贷款</option><option value="抵押贷款">抵押贷款</option><option value="信用贷款">信用贷款</option><option value="供应链金融">供应链金融</option><option value="股权融资">股权融资</option><option value="过桥资金">过桥资金</option><option value="综合融资">综合融资</option></select>
+                        </div>
+                        <div class="form-group">
+                            <label>客户评级</label>
+                            <select id="fRating">
+                                <option value="">请选择</option>
+                                <option value="A">⭐ A级（优质）</option>
+                                <option value="B">B级（良好）</option>
+                                <option value="C">C级（一般）</option>
+                                <option value="D">D级（谨慎）</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>客户来源</label>
+                            <select id="fSource"><option value="">请选择</option><option value="老客户介绍">老客户介绍</option><option value="主动开发">主动开发</option><option value="平台获客">平台获客</option><option value="同行转介">同行转介</option><option value="其他">其他</option></select>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-section">
+                    <div class="form-section-title">跟进情况</div>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label>当前状态</label>
+                            <select id="fStatus">
+                                <option value="初步接触">初步接触</option>
+                                <option value="资料收集中">资料收集中</option>
+                                <option value="银行审批中">银行审批中</option>
+                                <option value="审批通过待放款">审批通过待放款</option>
+                                <option value="已放款">已放款</option>
+                                <option value="已拒绝">已拒绝</option>
+                                <option value="已流失">已流失</option>
+                            </select>
+                        </div>
+                        <div class="form-group"><label>下次跟进时间</label><input type="datetime-local" id="fNextFollowup" style="font-size:13px;"></div>
+                        <div class="form-group"><label>🔔 提醒时间</label><input type="datetime-local" id="fReminder" style="font-size:13px;"></div>
+                        <div class="form-group full-width"><label>备注信息</label><textarea id="fNotes" placeholder="企业情况、特殊需求、老板偏好等..."></textarea></div>
+                    </div>
+                </div>
+                <!-- 附件上传 -->
+                <div class="form-section">
+                    <div class="form-section-title">📎 附件资料（PDF/图片/文档，最大1GB）</div>
+                    <!-- 链接附件 -->
+                    <div style="margin-bottom:10px;">
+                        <div style="font-size:12px;color:var(--text-secondary);margin-bottom:6px;">🔗 添加链接（水母报告、网址等）</div>
+                        <div class="link-attach-row">
+                            <input type="url" id="linkUrlInput" placeholder="粘贴链接地址，如 https://...">
+                            <input type="text" id="linkNameInput" placeholder="链接名称（选填）" style="max-width:140px;">
+                            <button type="button" class="btn btn-outline btn-sm" onclick="addLinkAttachment()">+ 添加</button>
+                        </div>
+                    </div>
+                    <div class="attach-zone" id="attachZone">
+                        <div style="font-size:28px; margin-bottom:8px;">📂</div>
+                        <div style="font-size:14px; color:var(--text); margin-bottom:4px;">点击或拖拽文件到这里</div>
+                        <div style="font-size:12px; color:var(--text-secondary);">支持 PDF、PNG、JPG、Word、Excel 等，单文件最大 1GB</div>
+                        <input type="file" id="fileInput" multiple="" accept=".pdf,.png,.jpg,.jpeg,.doc,.docx,.xls,.xlsx,.txt,.zip,.rar,.7z" style="display:none;">
+                    </div>
+                    <div class="attach-list" id="attachList"></div>
+                </div>
+                <div class="form-section">
+                    <div class="form-section-title">📝 跟进记录</div>
+                    <div style="margin-bottom:8px;">
+                        <div style="font-size:12px;color:var(--text-secondary);margin-bottom:6px;">💡 快捷模板：<span id="editLogTemplateBtns" style="display:inline-flex;gap:5px;margin-left:4px;"></span></div>
+                        <div style="display:flex; gap:6px; margin-bottom:6px;">
+                            <select id="fLogType" style="padding:7px 8px; border:1px solid var(--border); border-radius:8px; font-size:13px; background:white;">
+                                <option value="📞 电话">📞 电话</option>
+                                <option value="📱 未接听">📱 未接听</option>
+                                <option value="💬 微信">💬 微信</option>
+                                <option value="✉️ 短信">✉️ 短信</option>
+                                <option value="🏢 上门拜访">🏢 上门拜访</option>
+                                <option value="📋 其他">📋 其他</option>
+                            </select>
+                            <input type="text" id="fLogContent" placeholder="输入跟进内容..." style="flex:1; padding:9px 12px; border:1px solid var(--border); border-radius:8px; font-size:14px; outline:none;">
+                            <button type="button" class="btn btn-outline btn-sm" onclick="addLogEntry()">+ 记录</button>
+                        </div>
+                    </div>
+                    <div class="followup-log-list" id="logList"><div class="log-empty">暂无跟进记录</div></div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-danger" id="deleteCustomerBtn" onclick="deleteEditingCustomer()" style="display: inline-flex; float: left; margin-right: auto;">🗑️ 删除该客户</button>
+                <div style="display:flex;gap:10px; margin-left:auto;">
+                    <button type="button" class="btn btn-outline" onclick="closeModal()">取消</button>
+                    <button type="button" class="btn btn-primary" onclick="saveCustomer()">保存客户</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Options Manager Modal -->
+    <div class="modal-overlay" id="optionsModal">
+        <div class="modal" style="width:520px;">
+            <div class="modal-header">
+                <h2>⚙️ 选项管理</h2>
+                <button class="modal-close" onclick="closeOptionsModal()">✕</button>
+            </div>
+            <div class="modal-body" id="optionsBody">
+                <div style="margin-bottom:16px;">
+                    <div style="font-size:13px;font-weight:600;margin-bottom:8px;">选择要管理的分类：</div>
+                    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                        <button class="btn btn-outline btn-sm" id="optTab-industry" onclick="switchOptionTab('industry')">所属行业</button>
+                        <button class="btn btn-outline btn-sm" id="optTab-loanType" onclick="switchOptionTab('loanType')">融资类型</button>
+                        <button class="btn btn-outline btn-sm" id="optTab-source" onclick="switchOptionTab('source')">客户来源</button>
+                        <button class="btn btn-outline btn-sm" id="optTab-companyType" onclick="switchOptionTab('companyType')">企业类型</button>
+                    </div>
+                </div>
+                <div id="optionEditor" style="display: none;">
+                    <div style="display:flex;gap:8px;margin-bottom:12px;">
+                        <input type="text" id="newOptionInput" placeholder="输入新选项名称" style="flex:1;padding:8px 12px;border:1px solid var(--border);border-radius:8px;font-size:14px;outline:none;">
+                        <button class="btn btn-primary btn-sm" onclick="addOption()">+ 添加</button>
+                    </div>
+                    <div id="optionList" style="max-height:300px;overflow-y:auto;"></div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline" onclick="closeOptionsModal()">关闭</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Excel导入预览弹窗 -->
+    <div class="modal-overlay" id="excelImportModal">
+        <div class="modal" style="width:800px;max-height:85vh;">
+            <div class="modal-header">
+                <h2>📊 Excel批量导入客户</h2>
+                <button class="modal-close" onclick="closeExcelImportModal()">✕</button>
+            </div>
+            <div class="modal-body" id="excelImportBody" style="overflow-y:auto;max-height:60vh;">
+                <!-- 预览内容动态填充 -->
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline" onclick="closeExcelImportModal()">取消</button>
+                <button class="btn btn-primary" id="confirmExcelImportBtn" onclick="confirmExcelImport()">✅ 确认导入</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Detail Modal -->
+    <div class="modal-overlay" id="detailModal">
+        <div class="modal" style="width:580px;">
+            <div class="modal-header">
+                <h2 id="detailTitle">马辉 的详情</h2>
+                <button class="modal-close" onclick="closeDetailModal()">✕</button>
+            </div>
+            <div class="modal-body" id="detailBody">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+            <div style="background:#f8f9fa;border-radius:10px;padding:14px;"><div style="font-size:12px;color:var(--text-secondary);">客户姓名</div><div class="detail-field" id="detailField_name" onclick="makeEditable('name','马辉','text')" style="font-weight:600;font-size:15px;">马辉</div><span class="status status-init" style="margin-top:6px;">C级客户</span></div>
+            <div style="background:#f8f9fa;border-radius:10px;padding:14px;"><div style="font-size:12px;color:var(--text-secondary);">联系电话</div><div style="display:flex;align-items:center;gap:8px;"><span class="detail-field" id="detailField_phone" onclick="makeEditable('phone','13332980178','text')" style="font-weight:600;font-size:15px;">13332980178</span><a href="tel:13332980178" style="color:white;background:var(--primary);padding:4px 10px;border-radius:20px;font-size:12px;text-decoration:none;display:inline-flex;align-items:center;gap:4px;font-weight:500;">📞 拨打</a></div></div>
+            <div style="background:#f8f9fa;border-radius:10px;padding:14px;"><div style="font-size:12px;color:var(--text-secondary);">公司名称</div><div style="font-weight:600;display:flex;align-items:center;gap:6px;"><span class="detail-field" id="detailField_company" onclick="makeEditable('company','深圳市四方信达科技有限公司','text')">深圳市四方信达科技有限公司</span><a href="https://www.riskbird.com/ent/%E6%B7%B1%E5%9C%B3%E5%B8%82%E5%9B%9B%E6%96%B9%E4%BF%A1%E8%BE%BE%E7%A7%91%E6%8A%80%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8.html" target="_blank" style="display:inline-flex;align-items:center;gap:3px;color:var(--primary);text-decoration:none;font-size:12px;background:#e8f0fe;padding:2px 8px;border-radius:12px;" rel="noopener noreferrer">🐦 风鸟查询</a></div><div style="font-size:12px;color:var(--text-secondary);margin-top:2px;">贸易/批发</div></div>
+            <div style="background:#f8f9fa;border-radius:10px;padding:14px;"><div style="font-size:12px;color:var(--text-secondary);">公司地址</div><div class="detail-field" id="detailField_address" onclick="makeEditable('address','深圳市南山区西丽街道阳光社区阳光二路新健兴工业区2栋301','text')" style="font-weight:500;font-size:14px;">深圳市南山区西丽街道阳光社区阳光二路新健兴工业区2栋301</div></div>
+            <div style="background:#f8f9fa;border-radius:10px;padding:14px;"><div style="font-size:12px;color:var(--text-secondary);">企业类型</div><div class="detail-field" id="detailField_companyType" onclick="makeEditable('companyType','科创企业','select',{values:[" 专精特新","科创企业","高新企业","小巨人","小微企业"],includeEmpty:true})"="" style="font-weight:500;font-size:14px;">科创企业</div><div style="font-size:12px;color:var(--text-secondary);margin-top:2px;">行业: <span class="detail-field" id="detailField_industry" onclick="makeEditable('industry','贸易/批发','select',{values:[" 科技=" "互联网","制造业","贸易=" "批发","建筑=" "房地产","服务行业","物流=" "运输","其他","生物医药","计算机"],includeEmpty:true})"="">贸易/批发</span></div></div>
+            <div style="background:#f8f9fa;border-radius:10px;padding:14px;"><div style="font-size:12px;color:var(--text-secondary);">融资需求</div><div class="detail-field" id="detailField_amount" onclick="makeEditable('amount',200,'number')" style="font-weight:600;font-size:15px;">¥200万元</div><div style="font-size:12px;color:var(--text-secondary);margin-top:2px;">类型: <span class="detail-field" id="detailField_loanType" onclick="makeEditable('loanType','流动资金贷款','select',{values:[" 流动资金贷款","固定资产贷款","抵押贷款","信用贷款","供应链金融","股权融资","过桥资金","综合融资"],includeEmpty:true})"="">流动资金贷款</span></div><div style="font-size:12px;color:var(--text-secondary);margin-top:2px;">来源: <span class="detail-field" id="detailField_source" onclick="makeEditable('source','主动开发','select',{values:[" 老客户介绍","主动开发","平台获客","同行转介","其他"],includeEmpty:true})"="">主动开发</span></div></div>
+            <div style="background:#f8f9fa;border-radius:10px;padding:14px;"><div style="font-size:12px;color:var(--text-secondary);">当前状态</div><span class="detail-field" id="detailField_status" onclick="makeEditable('status','初步接触','select',{values:[" 初步接触","资料收集中","银行审批中","审批通过待放款","已放款","已拒绝","已流失"],includeEmpty:false})"=""><span class="status status-init">🔵 初步接触</span></span><div style="font-size:12px;color:var(--text-secondary);margin-top:4px;">评级: <span class="detail-field" id="detailField_rating" onclick="makeEditable('rating','C','select',{values:[" a","b","c","d"],includeEmpty:true})"="">C</span></div></div>
+            <div style="background:#f8f9fa;border-radius:10px;padding:14px;"><div style="font-size:12px;color:var(--text-secondary);">下次跟进</div><div class="detail-field" id="detailField_nextFollowup" onclick="makeEditable('nextFollowup','','datetime')" style="font-weight:600;">未设置</div></div>
+            <div style="background:#f8f9fa;border-radius:10px;padding:14px;"><div style="font-size:12px;color:var(--text-secondary);">⏰ 提醒时间</div><div class="detail-field" id="detailField_reminder" onclick="makeEditable('reminder','','datetime')" style="font-weight:600;">未设置</div></div>
+        </div>
+        <div style="margin-top:14px;background:#f8f9fa;border-radius:10px;padding:14px;"><div style="font-size:12px;color:var(--text-secondary);margin-bottom:4px;">📋 备注 <span style="font-size:11px;color:#999;">（点击编辑）</span></div><div class="detail-field" id="detailField_notes" onclick="makeEditable('notes','科技型企业，有安居房。房子抵押不了 征信之后查询了一次建行 目前管户行是龙华支行建行','textarea')" style="font-size:14px;line-height:1.6;white-space:pre-wrap;">科技型企业，有安居房。房子抵押不了 征信之后查询了一次建行 目前管户行是龙华支行建行</div></div>
+        <div style="margin-top:14px;"><div style="font-size:13px;font-weight:600;margin-bottom:8px;">📎 附件资料（3个）</div><div style="display:flex;align-items:center;gap:10px;padding:10px 14px;background:#f8f9fa;border-radius:8px;margin-bottom:6px;">
+                <span style="font-size:22px;">📄</span>
+                <span style="flex:1;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;" title="四方信达企业信用报告202605(2).pdf">四方信达企业信用报告202605(2).pdf</span>
+                <span style="font-size:11px;color:var(--text-secondary);">183KB</span>
+                <button class="btn btn-outline btn-sm" onclick="downloadAttachmentById('c1778637396238','att_1778637357227_2cjt1')">打开</button>
+            </div><div style="display:flex;align-items:center;gap:10px;padding:10px 14px;background:#f8f9fa;border-radius:8px;margin-bottom:6px;">
+                <span style="font-size:22px;">📄</span>
+                <span style="flex:1;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;" title="个人征信报告2026-5-12(2).pdf">个人征信报告2026-5-12(2).pdf</span>
+                <span style="font-size:11px;color:var(--text-secondary);">32.9MB</span>
+                <button class="btn btn-outline btn-sm" onclick="downloadAttachmentById('c1778637396238','att_1778752759814_19b01')">打开</button>
+            </div><div style="display:flex;align-items:center;gap:10px;padding:10px 14px;background:#e8f4ff;border-radius:8px;margin-bottom:6px;">
+                    <span style="font-size:22px;">🔗</span>
+                    <a href="https://shuimui.szsmjr.com/index.html#/query/result?sn=ZZD20260506065041995048523" target="_blank" style="flex:1;font-size:13px;color:var(--primary);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;" title="https://shuimui.szsmjr.com/index.html#/query/result?sn=ZZD20260506065041995048523">https://shuimui.szsmjr.com/index.html#/query/result?sn=ZZD20260506065041995048523</a>
+                    <span style="font-size:11px;color:var(--text-secondary);">链接</span>
+                </div></div>
+        <div style="margin-top:14px;">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
+                <div style="font-size:13px;font-weight:600;">📝 跟进记录（2条）</div>
+                <button class="btn btn-outline btn-sm" onclick="addDetailLog()">＋ 添加记录</button>
+            </div>
+            <div id="detailLogList">
+                <div style="border-left:3px solid var(--primary);padding:8px 12px;margin-bottom:6px;background:#f8f9fa;border-radius:0 8px 8px 0;"><div style="font-size:11px;color:var(--text-secondary);margin-bottom:2px;">📅 2026/5/13 📞 电话</div><div style="font-size:14px;">未接</div></div><div style="border-left:3px solid var(--primary);padding:8px 12px;margin-bottom:6px;background:#f8f9fa;border-radius:0 8px 8px 0;"><div style="font-size:11px;color:var(--text-secondary);margin-bottom:2px;">📅 2026/5/13 📞 电话</div><div style="font-size:14px;">未接</div></div>
+            </div>
+            <div id="detailLogInputArea" style="display:none;margin-top:8px;padding:10px;background:#f0f4ff;border-radius:8px;">
+                <div style="font-size:12px;color:var(--text-secondary);margin-bottom:6px;">💡 快捷模板：<span id="logTemplateBtns" style="display:inline-flex;gap:5px;margin-left:6px;flex-wrap:wrap;"></span></div>
+                <div style="display:flex;gap:6px;margin-bottom:6px;">
+                    <select id="detailLogType" style="padding:6px 8px;border:1px solid var(--border);border-radius:6px;font-size:12px;background:white;">
+                        <option value="📞 电话">📞 电话</option>
+                        <option value="📱 未接听">📱 未接听</option>
+                        <option value="💬 微信">💬 微信</option>
+                        <option value="✉️ 短信">✉️ 短信</option>
+                        <option value="🏢 上门拜访">🏢 上门拜访</option>
+                        <option value="📋 其他">📋 其他</option>
+                    </select>
+                    <input type="text" id="detailLogContent" placeholder="输入跟进内容..." style="flex:1;padding:6px 10px;border:1px solid var(--border);border-radius:6px;font-size:13px;outline:none;">
+                </div>
+                <div style="display:flex;gap:6px;justify-content:flex-end;">
+                    <button class="btn btn-sm" style="background:#f1f3f4;" onclick="cancelDetailLog()">取消</button>
+                    <button class="btn btn-primary btn-sm" onclick="saveDetailLog()">保存</button>
+                </div>
+            </div>
+        </div>
+    </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline" onclick="closeDetailModal()">关闭</button>
+                <button class="btn btn-primary" onclick="editFromDetail()">✏️ 编辑</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="toast" id="toast">📤 导出成功！请用微信发送到文件传输助手</div>
+
+<!-- 行内快速编辑浮层 -->
+<div id="quickSelectPanel" class="quick-select" style="display:none;"></div>
+<div id="quickDatePanel" class="quick-date-wrap" style="display:none;">
+    <input type="datetime-local" id="quickDateInput" style="font-size:13px;">
+    <div class="qd-btns">
+        <button class="qd-cancel" onclick="closeQuickPanels()">取消</button>
+        <button class="qd-ok" id="quickDateOkBtn" onclick="saveQuickDate()">确定</button>
+    </div>
+</div>
+
+<script>
+// ========== 数据 ==========
+let customers = JSON.parse(localStorage.getItem('xiaojin_customers') || '[]');
+let editingId = null;
+let currentDetailId = null;
+let tempLogs = [];
+let tempAttachments = [];
+let currentSort = 'followup'; // 'followup' | 'activity' | 'amount'
+let quickEditTarget = null; // { id, field }
+
+const STATUS_MAP = {
+    '初步接触':'status-init','资料收集中':'status-collecting','银行审批中':'status-reviewing',
+    '审批通过待放款':'status-approving','已放款':'status-loaned','已拒绝':'status-rejected','已流失':'status-lost'
+};
+const STATUS_LABELS = {
+    '初步接触':'🔵 初步接触','资料收集中':'🟡 资料收集中','银行审批中':'🟢 银行审批中',
+    '审批通过待放款':'🔷 审批通过待放款','已放款':'✅ 已放款','已拒绝':'❌ 已拒绝','已流失':'⚪ 已流失'
+};
+const STATUS_LIST = ['初步接触','资料收集中','银行审批中','审批通过待放款','已放款','已拒绝','已流失'];
+
+// ========== 排序 ==========
+function setSort(mode) {
+    currentSort = mode;
+    ['activity','followup','amount'].forEach(s => {
+        document.getElementById('sort-'+s).classList.toggle('active', s === mode);
+    });
+    render();
+}
+
+// 一键清空所有筛选
+function resetFilters() {
+    document.getElementById('searchInput').value = '';
+    document.getElementById('filterStatus').value = '';
+    document.getElementById('filterCompanyType').value = '';
+    document.getElementById('filterAddress').value = '';
+    render();
+    showToast('🔄 已重置所有筛选条件');
+}
+
+// 点击统计卡片快速筛选
+function filterByStat(type) {
+    const select = document.getElementById('filterStatus');
+    if (type === 'total') {
+        select.value = '';
+    } else if (type === 'followup') {
+        select.value = '';
+        // 待跟进 = 有下次跟进时间且未完成的
+        // 这里用状态筛选不太精确，先显示全部让用户自己看
+        // 或者可以按"非终态"筛选
+    } else if (type === 'approving') {
+        select.value = '银行审批中';
+    } else if (type === 'loaned') {
+        select.value = '已放款';
+    }
+    render();
+    // 滚动到表格区域
+    document.querySelector('.table-container').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+// ========== 可自定义选项 ==========
+const DEFAULT_OPTIONS = {
+    industry: ['科技/互联网','制造业','贸易/批发','建筑/房地产','服务行业','物流/运输','生物医药','计算机','其他'],
+    loanType: ['流动资金贷款','固定资产贷款','抵押贷款','信用贷款','供应链金融','股权融资','过桥资金','综合融资'],
+    source: ['老客户介绍','主动开发','平台获客','同行转介','其他'],
+    companyType: ['专精特新','科创企业','高新企业','小巨人','小微企业']
+};
+let customOptions = JSON.parse(localStorage.getItem('xiaojin_options') || '{}');
+function getOptions(key) { return customOptions[key] || DEFAULT_OPTIONS[key] || []; }
+function saveOptions() {
+    localStorage.setItem('xiaojin_options', JSON.stringify(customOptions));
+    refreshCompanyTypeFilter();
+}
+function renderSelectOptions(selectId, options, includeEmpty) {
+    const select = document.getElementById(selectId);
+    if (!select) return;
+    const currentValue = select.value;
+    select.innerHTML = '';
+    if (includeEmpty) { const opt = document.createElement('option'); opt.value=''; opt.textContent='请选择'; select.appendChild(opt); }
+    options.forEach(val => { const opt = document.createElement('option'); opt.value=val; opt.textContent=val; select.appendChild(opt); });
+    if (currentValue) select.value = currentValue;
+}
+function refreshAllSelects() {
+    renderSelectOptions('fIndustry', getOptions('industry'), true);
+    renderSelectOptions('fLoanType', getOptions('loanType'), true);
+    renderSelectOptions('fSource', getOptions('source'), true);
+}
+let currentOptionTab = null;
+function openOptionsModal() { document.getElementById('optionsModal').classList.add('active'); switchOptionTab('industry'); }
+function closeOptionsModal() { document.getElementById('optionsModal').classList.remove('active'); currentOptionTab = null; }
+function switchOptionTab(tab) {
+    currentOptionTab = tab;
+    document.getElementById('optionEditor').style.display = 'block';
+    ['industry','loanType','source','companyType'].forEach(t => {
+        const btn = document.getElementById('optTab-'+t);
+        if (!btn) return;
+        if (t===tab) { btn.style.background='var(--primary)'; btn.style.color='white'; btn.style.borderColor='var(--primary)'; }
+        else { btn.style.background='white'; btn.style.color='var(--text)'; btn.style.borderColor='var(--border)'; }
+    });
+    renderOptionList();
+}
+function renderOptionList() {
+    const list = document.getElementById('optionList');
+    const options = getOptions(currentOptionTab);
+    if (options.length === 0) { list.innerHTML = '<div style="text-align:center;color:var(--text-secondary);padding:20px;">暂无选项</div>'; return; }
+    list.innerHTML = options.map((opt,idx) => `<div style="display:flex;align-items:center;gap:8px;padding:8px 10px;background:#f8f9fa;border-radius:8px;margin-bottom:6px;"><span style="flex:1;font-size:13px;">${escapeHtml(opt)}</span><button class="btn btn-danger btn-sm" onclick="deleteOption(${idx})">删除</button></div>`).join('');
+}
+function addOption() {
+    const input = document.getElementById('newOptionInput');
+    const val = input.value.trim();
+    if (!val) return;
+    const options = getOptions(currentOptionTab);
+    if (options.includes(val)) { showToast('⚠️ 该选项已存在'); return; }
+    options.push(val);
+    customOptions[currentOptionTab] = options;
+    saveOptions();
+    input.value = '';
+    renderOptionList();
+    refreshAllSelects();
+    showToast('✅ 添加成功');
+}
+function deleteOption(idx) {
+    if (!confirm('确定删除该选项吗？')) return;
+    const options = getOptions(currentOptionTab);
+    options.splice(idx, 1);
+    customOptions[currentOptionTab] = options;
+    saveOptions();
+    renderOptionList();
+    refreshAllSelects();
+    showToast('🗑️ 已删除');
+}
+
+// ========== 附件处理（支持1GB大文件 + 链接）==========
+const FILE_ICONS = { pdf:'📄', png:'🖼️', jpg:'🖼️', jpeg:'🖼️', doc:'📝', docx:'📝', xls:'📊', xlsx:'📊', txt:'📃', zip:'🗜️', rar:'🗜️', '7z':'🗜️', default:'📎' };
+function getFileIcon(name) { const ext = (name||'').split('.').pop().toLowerCase(); return FILE_ICONS[ext] || FILE_ICONS['default']; }
+
+const attachZone = document.getElementById('attachZone');
+const fileInput = document.getElementById('fileInput');
+attachZone.addEventListener('click', () => fileInput.click());
+attachZone.addEventListener('dragover', e => { e.preventDefault(); attachZone.classList.add('drag-over'); });
+attachZone.addEventListener('dragleave', () => attachZone.classList.remove('drag-over'));
+attachZone.addEventListener('drop', e => { e.preventDefault(); attachZone.classList.remove('drag-over'); handleFiles(e.dataTransfer.files); });
+fileInput.addEventListener('change', e => handleFiles(e.target.files));
+
+function handleFiles(files) {
+    for (const file of files) {
+        // 1GB 上限
+        if (file.size > 1024 * 1024 * 1024) {
+            showToast('⚠️ ' + file.name + ' 超过1GB，已跳过');
+            continue;
+        }
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            tempAttachments.push({
+                id: 'att_' + Date.now() + '_' + Math.random().toString(36).substr(2,5),
+                name: file.name,
+                size: file.size,
+                type: file.type || 'application/octet-stream',
+                data: e.target.result
+            });
+            renderAttachList();
+        };
+        reader.readAsDataURL(file);
+    }
+    fileInput.value = '';
+}
+
+function addLinkAttachment() {
+    const urlInput = document.getElementById('linkUrlInput');
+    const nameInput = document.getElementById('linkNameInput');
+    let url = urlInput.value.trim();
+    if (!url) { showToast('⚠️ 请填写链接地址'); return; }
+    if (!/^https?:\/\//i.test(url)) url = 'https://' + url;
+    const name = nameInput.value.trim() || url;
+    tempAttachments.push({
+        id: 'link_' + Date.now() + '_' + Math.random().toString(36).substr(2,5),
+        name: name,
+        size: 0,
+        type: 'text/uri-list',
+        isLink: true,
+        url: url
+    });
+    urlInput.value = '';
+    nameInput.value = '';
+    renderAttachList();
+    showToast('✅ 链接已添加');
+}
+
+function removeAttachment(id) {
+    tempAttachments = tempAttachments.filter(a => a.id !== id);
+    renderAttachList();
+}
+
+function renderAttachList() {
+    const el = document.getElementById('attachList');
+    if (tempAttachments.length === 0) { el.innerHTML = ''; return; }
+    el.innerHTML = tempAttachments.map(a => {
+        if (a.isLink) {
+            return `<div class="attach-item link-item">
+                <span class="file-icon">🔗</span>
+                <a class="file-name" href="${escapeHtml(a.url)}" target="_blank" title="${escapeHtml(a.url)}">${escapeHtml(a.name)}</a>
+                <span class="file-size">链接</span>
+                <button class="file-remove" onclick="removeAttachment('${a.id}')" title="删除">✕</button>
+            </div>`;
+        }
+        const sizeStr = a.size > 1024*1024*1024 ? (a.size/1024/1024/1024).toFixed(2)+'GB' : a.size > 1024*1024 ? (a.size/1024/1024).toFixed(1)+'MB' : (a.size/1024).toFixed(0)+'KB';
+        return `<div class="attach-item">
+            <span class="file-icon">${getFileIcon(a.name)}</span>
+            <span class="file-name" title="${escapeHtml(a.name)}">${escapeHtml(a.name)}</span>
+            <span class="file-size">${sizeStr}</span>
+            <button class="file-open" onclick="openPreview(tempAttachments.find(x=>x.id==='${a.id}'))" title="打开">打开</button>
+            <button class="file-remove" onclick="removeAttachment('${a.id}')" title="删除">✕</button>
+        </div>`;
+    }).join('');
+}
+
+function downloadAttachment(att) {
+    if (att.isLink) { window.open(att.url, '_blank'); return; }
+    if (navigator.share && navigator.canShare) {
+        try {
+            const base64 = att.data.split(',')[1] || att.data;
+            const byteCharacters = atob(base64);
+            const byteNumbers = new Array(byteCharacters.length);
+            for (let i = 0; i < byteCharacters.length; i++) byteNumbers[i] = byteCharacters.charCodeAt(i);
+            const byteArray = new Uint8Array(byteNumbers);
+            const blob = new Blob([byteArray], { type: att.type || 'application/octet-stream' });
+            const file = new File([blob], att.name, { type: att.type || 'application/octet-stream' });
+            if (navigator.canShare({ files: [file] })) {
+                navigator.share({ files: [file], title: att.name }).catch(() => openPreview(att));
+                return;
+            }
+        } catch(e) {}
+    }
+    openPreview(att);
+}
+
+function openPreview(att) {
+    if (att.isLink) { window.open(att.url, '_blank'); return; }
+    // 尝试用 WPS 在线预览打开，不占用当前页面
+    const ext = (att.name || '').split('.').pop().toLowerCase();
+    const wpsSupported = ['pdf','doc','docx','xls','xlsx','ppt','pptx','txt','csv'];
+    if (wpsSupported.includes(ext)) {
+        try {
+            const base64 = att.data.split(',')[1] || att.data;
+            // 生成 blob URL 用于 WPS 预览
+            const byteCharacters = atob(base64);
+            const byteNumbers = new Array(byteCharacters.length);
+            for (let i = 0; i < byteCharacters.length; i++) byteNumbers[i] = byteCharacters.charCodeAt(i);
+            const byteArray = new Uint8Array(byteNumbers);
+            const blob = new Blob([byteArray], { type: att.type || 'application/octet-stream' });
+            const blobUrl = URL.createObjectURL(blob);
+            // WPS 在线预览接口（使用金山文档预览服务）
+            const wpsUrl = 'https://www.kdocs.cn/office/kdapi/openfile?url=' + encodeURIComponent(blobUrl) + '&filename=' + encodeURIComponent(att.name);
+            window.open(wpsUrl, '_blank');
+            setTimeout(() => URL.revokeObjectURL(blobUrl), 30000);
+            return;
+        } catch(e) {}
+    }
+    // 降级：直接下载
+    const base64 = att.data.split(',')[1] || att.data;
+    const byteCharacters = atob(base64);
+    const byteNumbers = new Array(byteCharacters.length);
+    for (let i = 0; i < byteCharacters.length; i++) byteNumbers[i] = byteCharacters.charCodeAt(i);
+    const byteArray = new Uint8Array(byteNumbers);
+    const blob = new Blob([byteArray], { type: att.type || 'application/octet-stream' });
+    const blobUrl = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = blobUrl; a.download = att.name;
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    setTimeout(() => URL.revokeObjectURL(blobUrl), 5000);
+}
+
+// ========== 行内快速编辑 ==========
+let _quickEditId = null, _quickEditField = null;
+
+function closeQuickPanels() {
+    document.getElementById('quickSelectPanel').style.display = 'none';
+    document.getElementById('quickDatePanel').style.display = 'none';
+    _quickEditId = null; _quickEditField = null;
+}
+
+function openQuickStatus(id, el, event) {
+    event.stopPropagation();
+    closeQuickPanels();
+    _quickEditId = id; _quickEditField = 'status';
+    const panel = document.getElementById('quickSelectPanel');
+    panel.innerHTML = STATUS_LIST.map(s => `<div class="qs-item" onclick="applyQuickStatus('${s}')">${STATUS_LABELS[s]||s}</div>`).join('');
+    positionPanel(panel, el);
+    panel.style.display = 'block';
+}
+
+function applyQuickStatus(val) {
+    const c = customers.find(x => x.id === _quickEditId);
+    if (c) { c.status = val; c.updatedAt = new Date().toISOString(); save(); render(); showToast('✅ 状态已更新'); }
+    closeQuickPanels();
+}
+
+function openQuickFollowup(id, el, event) {
+    event.stopPropagation();
+    closeQuickPanels();
+    _quickEditId = id; _quickEditField = 'nextFollowup';
+    const c = customers.find(x => x.id === id);
+    const panel = document.getElementById('quickDatePanel');
+    document.getElementById('quickDateInput').value = (c && c.nextFollowup) || '';
+    document.getElementById('quickDateOkBtn').onclick = saveQuickDate;
+    positionPanel(panel, el);
+    panel.style.display = 'block';
+}
+
+function saveQuickDate() {
+    const val = document.getElementById('quickDateInput').value;
+    const c = customers.find(x => x.id === _quickEditId);
+    if (c) { c.nextFollowup = val; c.updatedAt = new Date().toISOString(); save(); render(); showToast('✅ 跟进时间已更新'); }
+    closeQuickPanels();
+}
+
+function openQuickWechat(id, el, event) {
+    event.stopPropagation();
+    closeQuickPanels();
+    _quickEditId = id; _quickEditField = 'wechatTime';
+    const c = customers.find(x => x.id === id);
+    const panel = document.getElementById('quickDatePanel');
+    document.getElementById('quickDateInput').value = (c && c.wechatTime) || '';
+    document.getElementById('quickDateOkBtn').onclick = saveQuickWechat;
+    positionPanel(panel, el);
+    panel.style.display = 'block';
+}
+
+function saveQuickWechat() {
+    const val = document.getElementById('quickDateInput').value;
+    const c = customers.find(x => x.id === _quickEditId);
+    if (c) { c.wechatTime = val; c.updatedAt = new Date().toISOString(); save(); render(); showToast('✅ 微信联系时间已更新'); }
+    closeQuickPanels();
+}
+
+// ========== 闹钟提醒功能 ==========
+let reminderInterval = null;
+
+function openQuickReminder(id, el, event) {
+    event.stopPropagation();
+    closeQuickPanels();
+    _quickEditId = id; _quickEditField = 'reminder';
+    const c = customers.find(x => x.id === id);
+    const panel = document.getElementById('quickDatePanel');
+    document.getElementById('quickDateInput').value = (c && c.reminder) || '';
+    document.getElementById('quickDateOkBtn').onclick = saveQuickReminder;
+    positionPanel(panel, el);
+    panel.style.display = 'block';
+}
+
+function saveQuickReminder() {
+    const val = document.getElementById('quickDateInput').value;
+    const c = customers.find(x => x.id === _quickEditId);
+    if (c) { 
+        c.reminder = val; 
+        c.updatedAt = new Date().toISOString(); 
+        save(); 
+        render(); 
+        showToast('✅ 提醒已设置'); 
+    }
+    closeQuickPanels();
+}
+
+function checkReminders() {
+    const now = new Date();
+    const nowStr = now.toISOString().slice(0, 16);
+    customers.forEach(c => {
+        if (c.reminder && c.reminder <= nowStr && !c.reminderTriggered) {
+            c.reminderTriggered = true;
+            save();
+            renderTodoCard(); // 更新待办卡片
+            // 浏览器通知
+            if ('Notification' in window && Notification.permission === 'granted') {
+                new Notification('⏰ 客户跟进提醒', {
+                    body: `「${c.name}」${c.company ? '(' + c.company + ')' : ''} 的提醒时间到了！`,
+                    icon: '📋',
+                    tag: c.id
+                });
+            }
+            // 页面内提示
+            showToast(`⏰ 提醒：「${c.name}」时间到了！`);
+        }
+    });
+}
+
+// 请求通知权限
+if ('Notification' in window && Notification.permission === 'default') {
+    Notification.requestPermission();
+}
+
+// 每分钟检查一次提醒
+reminderInterval = setInterval(checkReminders, 60000);
+// 页面加载时也检查一次
+checkReminders();
+
+function positionPanel(panel, anchor) {
+    const rect = anchor.getBoundingClientRect();
+    panel.style.position = 'fixed';
+    panel.style.left = Math.min(rect.left, window.innerWidth - 200) + 'px';
+    panel.style.top = (rect.bottom + 4) + 'px';
+}
+
+document.addEventListener('click', function(e) {
+    const qs = document.getElementById('quickSelectPanel');
+    const qd = document.getElementById('quickDatePanel');
+    if (qs.style.display !== 'none' && !qs.contains(e.target)) closeQuickPanels();
+    if (qd.style.display !== 'none' && !qd.contains(e.target)) closeQuickPanels();
+});
+
+// ========== 复制手机号 ==========
+function copyPhone(phone, event) {
+    event.stopPropagation();
+    navigator.clipboard.writeText(phone).then(() => {
+        showToast('📋 已复制 ' + phone);
+    }).catch(() => {
+        // 降级方案
+        const ta = document.createElement('textarea');
+        ta.value = phone;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        showToast('📋 已复制 ' + phone);
+    });
+}
+
+// ========== 渲染 ==========
+function render() {
+    const search = document.getElementById('searchInput').value.toLowerCase();
+    const filterStatus = document.getElementById('filterStatus').value;
+    const filterCompType = document.getElementById('filterCompanyType').value;
+    const filterAddr = document.getElementById('filterAddress').value.toLowerCase();
+    let data = customers;
+    if (search) data = data.filter(c => (c.name||'').toLowerCase().includes(search)||(c.company||'').toLowerCase().includes(search)||(c.phone||'').includes(search)||(c.address||'').toLowerCase().includes(search)||(c.companyType||'').toLowerCase().includes(search));
+    if (filterStatus) data = data.filter(c => c.status === filterStatus);
+    if (filterCompType) data = data.filter(c => c.companyType === filterCompType);
+    if (filterAddr) data = data.filter(c => (c.address||'').toLowerCase().includes(filterAddr));
+
+    const today = new Date().toISOString().split('T')[0];
+
+    // 排序
+    data = [...data];
+    if (currentSort === 'activity') {
+        // 最近操作时间置顶（最新的在前）
+        data.sort((a,b) => {
+            const ta = a.updatedAt||a.createdAt||'';
+            const tb = b.updatedAt||b.createdAt||'';
+            return tb.localeCompare(ta);
+        });
+    } else if (currentSort === 'amount') {
+        data.sort((a,b) => (b.amount||0)-(a.amount||0));
+    } else {
+        // 默认按跟进日期排序，越近越上（升序），超期优先
+        data.sort((a,b) => {
+            const da = (a.nextFollowup ? a.nextFollowup.split('T')[0] : '')||'9999';
+            const db = (b.nextFollowup ? b.nextFollowup.split('T')[0] : '')||'9999';
+            const oa = da < today && !['已放款','已拒绝','已流失'].includes(a.status);
+            const ob = db < today && !['已放款','已拒绝','已流失'].includes(b.status);
+            if (oa && !ob) return -1;
+            if (!oa && ob) return 1;
+            // 越近越上：日期小的排前面
+            return da.localeCompare(db);
+        });
+    }
+
+    updateColStats(data);
+
+    const tbody = document.getElementById('tableBody');
+    const empty = document.getElementById('emptyState');
+    if (data.length === 0) {
+        tbody.innerHTML = '';
+        empty.style.display = 'block';
+        document.querySelector('.table-wrap').style.display = 'none';
+    } else {
+        empty.style.display = 'none';
+        document.querySelector('.table-wrap').style.display = 'block';
+        tbody.innerHTML = data.map(c => {
+            const nextFollowupDate = c.nextFollowup ? c.nextFollowup.split('T')[0] : '';
+            const isOverdue = nextFollowupDate && nextFollowupDate < today && !['已放款','已拒绝','已流失'].includes(c.status);
+            const isSoon = !isOverdue && nextFollowupDate && nextFollowupDate <= new Date(Date.now()+3*86400000).toISOString().split('T')[0] && !['已放款','已拒绝','已流失'].includes(c.status);
+            const attCount = c.attachments ? c.attachments.length : 0;
+            // 风鸟搜索链接 - 使用企业详情页格式
+            const riskbirdUrl = c.company ? `https://www.riskbird.com/ent/${encodeURIComponent(c.company)}.html` : 'https://www.riskbird.com/';
+            // 操作时间
+            const opTime = c.updatedAt || c.createdAt || '';
+            const opTimeShort = opTime ? opTime.slice(0,16).replace('T',' ') : '—';
+            // 备注预览
+            const notesPreview = c.notes ? c.notes.slice(0,30)+(c.notes.length>30?'…':'') : '';
+            // 最近跟进记录
+            const lastLog = c.logs && c.logs.length > 0 ? c.logs[c.logs.length - 1] : null;
+            const lastLogPreview = lastLog ? `${lastLog.type||''} ${lastLog.content.slice(0,20)}${lastLog.content.length>20?'…':''}` : '';
+            // 提醒时间
+            const reminder = c.reminder || '';
+            const reminderDate = reminder ? reminder.split('T')[0] : '';
+            const isReminderOverdue = reminder && reminder <= new Date().toISOString().slice(0, 16) && !c.reminderTriggered;
+            // ===== 客户分层标签 =====
+            const isActive = !['已放款','已拒绝','已流失'].includes(c.status);
+            const daysSinceUpdate = opTime ? Math.floor((Date.now() - new Date(opTime).getTime()) / 86400000) : 999;
+            const visited = c.logs && c.logs.some(l => l.type && l.type.includes('上门'));
+            const layerTags = [];
+            if (c.amount >= 500) layerTags.push({ label: '🏆 大客户', color: 'background:#fff3e0;color:#e65100;border:1px solid #ffe0b2;' });
+            if (c.rating === 'A') layerTags.push({ label: '⭐ A级', color: 'background:#fff8e1;color:#f57f17;border:1px solid #ffecb3;' });
+            if (c.rating === 'B') layerTags.push({ label: '👍 B级', color: 'background:#e3f2fd;color:#1565c0;border:1px solid #bbdefb;' });
+            if (isActive && ['银行审批中','审批通过待放款'].includes(c.status)) layerTags.push({ label: '🔥 审批中', color: 'background:#fce4ec;color:#c2185b;border:1px solid #f8bbd9;' });
+            if (isActive && daysSinceUpdate > 7) layerTags.push({ label: '⚠️ 久未跟进', color: 'background:#fce8e6;color:#c62828;border:1px solid #ffcdd2;' });
+            if (visited) layerTags.push({ label: '💰 上门过', color: 'background:#e8f5e9;color:#2e7d32;border:1px solid #c8e6c9;' });
+            if (c.status === '已放款') layerTags.push({ label: '🎉 已放款', color: 'background:#e8f5e9;color:#1b5e20;border:1px solid #a5d6a7;' });
+            const layerTagsHtml = layerTags.map(t => `<span style="display:inline-block;padding:2px 6px;border-radius:4px;font-size:10px;font-weight:600;margin-right:3px;margin-top:2px;${t.color}">${t.label}</span>`).join('');
+            return `<tr class="${isOverdue||isSoon?'urgent-row':''}" onclick="viewDetail('${c.id}')" style="cursor:pointer;">
+                <td class="td-name">
+                    <div style="font-weight:600; margin-bottom:2px;">${escapeHtml(c.name)}</div>
+                    ${c.phone ? `<div style="font-size:12px; color:var(--text-secondary); display:flex; align-items:center; gap:4px;">
+                        ${escapeHtml(c.phone)}
+                        <span class="copy-phone" onclick="copyPhone('${escapeHtml(c.phone)}', event)" title="点击复制">📋</span>
+                        <a href="tel:${escapeHtml(c.phone)}" style="color:var(--primary); text-decoration:none; font-size:14px;" onclick="event.stopPropagation();">📞</a>
+                    </div>` : '<div style="font-size:12px; color:var(--text-secondary);">—</div>'}
+                    ${layerTags.length > 0 ? `<div style="margin-top:3px;display:flex;flex-wrap:wrap;gap:2px;">${layerTagsHtml}</div>` : ''}
+                    <div style="font-size:10px;color:#aaa;margin-top:3px;">🕐${opTimeShort}</div>
+                </td>
+                <td class="td-company">
+                    <div style="font-weight:500; margin-bottom:3px; display:flex; align-items:center; flex-wrap:wrap; gap:3px;">
+                        <span>${escapeHtml(c.company||'—')}</span>
+                        <a href="${riskbirdUrl}" target="_blank" class="riskbird-btn" onclick="event.stopPropagation();" title="风鸟查该企业" rel="noopener noreferrer">🐦</a>
+                    </div>
+                    <div style="display:flex;flex-wrap:wrap;gap:4px;margin-bottom:3px;">
+                        ${c.industry ? `<span class="industry-tag">${escapeHtml(c.industry)}</span>` : ''}
+                        ${c.companyType ? `<span class="industry-tag" style="background:#e8f5e9;color:#2e7d32;">${escapeHtml(c.companyType)}</span>` : ''}
+                        ${c.source ? `<span class="industry-tag" style="background:#e3f2fd;color:#1565c0;">${escapeHtml(c.source)}</span>` : ''}
+                    </div>
+                    ${c.address ? `<div style="font-size:11px;color:var(--text-secondary);margin-top:2px;" title="${escapeHtml(c.address)}">📍 ${escapeHtml(c.address.slice(0,18))}${c.address.length>18?'…':''}</div>` : ''}
+                    ${notesPreview ? `<span class="notes-preview" title="${escapeHtml(c.notes)}" onclick="event.stopPropagation();viewDetail('${c.id}')">📋 ${escapeHtml(notesPreview)}</span>` : ''}
+                </td>
+                <td>
+                    <div class="amount" style="${c.amount>=500?'color:#2e7d32;font-size:15px;':c.amount>=100?'color:var(--primary);':''}">${c.amount ? '¥'+c.amount+'万' : '—'}</div>
+                    <div style="font-size:12px; color:var(--text-secondary); margin-top:2px;">${c.loanType||'—'}</div>
+                </td>
+                <td>
+                    <div class="quick-edit-wrap">
+                        <span class="status ${STATUS_MAP[c.status]||''} quick-edit-trigger" onclick="openQuickStatus('${c.id}',this,event)" title="点击修改状态">${STATUS_LABELS[c.status]||c.status}</span>
+                    </div>
+                </td>
+                <td>
+                    ${lastLog ? `<div style="font-size:12px;color:var(--text-secondary);" title="${escapeHtml(lastLog.content)}">
+                        <div style="font-size:11px;color:#999;margin-bottom:2px;">${escapeHtml(lastLog.date)}</div>
+                        <div style="color:var(--text);">${escapeHtml(lastLogPreview)}</div>
+                    </div>` : '<span style="font-size:12px;color:#ccc;">—</span>'}
+                </td>
+                <td>
+                    <div class="quick-edit-wrap">
+                        <div class="followup-date ${isOverdue?'overdue':isSoon?'soon':''} quick-edit-trigger" onclick="openQuickFollowup('${c.id}',this,event)" title="点击修改跟进时间">
+                            ${c.nextFollowup ? (isOverdue?'⚠️ ':'') + formatDateTimeShort(c.nextFollowup) : '<span style="color:#ccc;">点击设置</span>'}
+                        </div>
+                        ${c.reminder ? `<div style="font-size:11px;color:${isReminderOverdue?'#e53935':'var(--text-secondary)'};margin-top:3px;" onclick="openQuickReminder('${c.id}',this,event)" title="提醒时间">
+                            ${isReminderOverdue?'🔔 到期!':'🔔 '+formatDateTimeShort(c.reminder)}
+                        </div>` : `<div style="font-size:11px;color:#ccc;margin-top:3px;cursor:pointer;" onclick="openQuickReminder('${c.id}',this,event)" title="点击设置提醒">+提醒</div>`}
+                    </div>
+                </td>
+                <td>
+                    <div class="actions">
+                        <button class="btn btn-outline btn-sm" onclick="event.stopPropagation(); editCustomer('${c.id}')" title="编辑">✏️</button>
+                        <button class="btn btn-danger btn-sm" onclick="event.stopPropagation(); deleteCustomer('${c.id}'); return false;" title="删除" type="button">🗑️</button>
+                    </div>
+                    ${attCount>0?`<div style="margin-top:4px;"><span style="background:#e8f0fe;color:var(--primary);padding:2px 6px;border-radius:4px;font-size:11px;">📎${attCount}</span></div>`:''}
+                </td>
+            </tr>`;
+        }).join('');
+    }
+    updateStats();
+}
+
+function updateColStats(data) {
+    const total = customers.length, showing = data.length;
+    document.getElementById('colStatInfo').textContent = showing === total ? `共 ${total} 位` : `显示 ${showing} / ${total} 位`;
+    const industries = {};
+    data.forEach(c => { if(c.industry) industries[c.industry]=(industries[c.industry]||0)+1; });
+    const indEntries = Object.entries(industries).sort((a,b)=>b[1]-a[1]).slice(0,2);
+    document.getElementById('colStatIndustry').textContent = indEntries.length>0 ? indEntries.map(e=>e[0]+' '+e[1]+'家').join(' · ') : '—';
+    const totalAmount = data.reduce((s,c)=>s+(c.amount||0),0);
+    document.getElementById('colStatAmount').textContent = totalAmount>0 ? `总计 ¥${totalAmount}万` : '—';
+    const statuses = {};
+    data.forEach(c => { if(c.status) statuses[c.status]=(statuses[c.status]||0)+1; });
+    const statEntries = Object.entries(statuses).sort((a,b)=>b[1]-a[1]).slice(0,2);
+    document.getElementById('colStatStatus').textContent = statEntries.length>0 ? statEntries.map(e=>e[0]+' '+e[1]).join(' · ') : '—';
+    const today = new Date().toISOString().split('T')[0];
+    const overdue = data.filter(c => { const d = c.nextFollowup ? c.nextFollowup.split('T')[0] : ''; return d && d < today && !['已放款','已拒绝','已流失'].includes(c.status); }).length;
+    const soon = data.filter(c => { const d = c.nextFollowup ? c.nextFollowup.split('T')[0] : ''; if(!d||d<today) return false; return d<=new Date(Date.now()+3*86400000).toISOString().split('T')[0] && !['已放款','已拒绝','已流失'].includes(c.status); }).length;
+    let followupText = [];
+    if(overdue>0) followupText.push(`⚠️超期 ${overdue}`);
+    if(soon>0) followupText.push(`🔔近期 ${soon}`);
+    document.getElementById('colStatFollowup').textContent = followupText.length>0 ? followupText.join(' · ') : '—';
+}
+
+function updateStats() {
+    document.getElementById('statTotal').textContent = customers.length;
+    document.getElementById('statFollowup').textContent = customers.filter(c => !['已放款','已拒绝','已流失'].includes(c.status)).length;
+    document.getElementById('statApproving').textContent = customers.filter(c => ['银行审批中','审批通过待放款'].includes(c.status)).length;
+    document.getElementById('statLoaned').textContent = customers.filter(c => c.status==='已放款').length;
+    renderTodoCard();
+}
+
+// ========== 今日待办卡片 ==========
+let todoCardOpen = false;
+
+function toggleTodoCard() {
+    todoCardOpen = !todoCardOpen;
+    const body = document.getElementById('todoBody');
+    const arrow = document.getElementById('todoArrow');
+    body.style.display = todoCardOpen ? 'block' : 'none';
+    arrow.textContent = todoCardOpen ? '▲' : '▼';
+}
+
+// 忽略待办（当天内不再显示）
+function ignoreTodo(customerId, type) {
+    const c = customers.find(x => x.id === customerId);
+    if (!c) return;
+    
+    // 记录忽略的时间戳
+    if (!c.ignoredUntil) c.ignoredUntil = {};
+    
+    // 根据类型设置忽略时间
+    if (type === 'reminder-due') {
+        // 提醒忽略：到设置的下一次提醒时间前不再显示
+        c.ignoredUntil.reminder = c.reminder || null;
+    } else {
+        // 其他类型：今天内忽略
+        const today = new Date().toISOString().split('T')[0];
+        c.ignoredUntil.followup = today;
+    }
+    
+    save();
+    render();
+    showToast('✅ 已忽略，今天不再提醒');
+}
+
+function renderTodoCard() {
+    const todoCard = document.getElementById('todoCard');
+    const todoList = document.getElementById('todoList');
+    const todoCount = document.getElementById('todoCount');
+
+    const now = new Date();
+    const today = now.toISOString().split('T')[0];
+    const nowStr = now.toISOString().slice(0, 16);
+
+    // 收集待办客户
+    const todoItems = [];
+    
+    customers.forEach(c => {
+        // 跳过已终态客户
+        if (['已放款','已拒绝','已流失'].includes(c.status)) return;
+        
+        const nextFollowupDate = c.nextFollowup ? c.nextFollowup.split('T')[0] : '';
+        
+        // 1. 超期未跟进（下次跟进时间已过）
+        if (nextFollowupDate && nextFollowupDate < today) {
+            // 检查是否被忽略
+            const isIgnored = c.ignoredUntil && c.ignoredUntil.followup === today;
+            if (!isIgnored) {
+                todoItems.push({
+                    customer: c,
+                    type: 'overdue',
+                    urgency: 1,
+                    label: '待联系',
+                    desc: `应跟进: ${nextFollowupDate}`
+                });
+            }
+        }
+        
+        // 2. 提醒到期
+        if (c.reminder && c.reminder <= nowStr && !c.reminderTriggered) {
+            // 检查是否被忽略
+            const isIgnored = c.ignoredUntil && c.ignoredUntil.reminder === c.reminder;
+            if (!isIgnored) {
+                todoItems.push({
+                    customer: c,
+                    type: 'reminder-due',
+                    urgency: 1,
+                    label: '提醒',
+                    desc: `提醒: ${c.reminder.slice(0,16).replace('T',' ')}`
+                });
+            }
+        }
+        
+        // 3. 今日待跟进（下次跟进时间是今天）
+        if (nextFollowupDate === today && !todoItems.some(t => t.customer.id === c.id && t.type === 'overdue')) {
+            // 今日待跟进不忽略，直接显示
+            todoItems.push({
+                customer: c,
+                type: 'today',
+                urgency: 2,
+                label: '今日',
+                desc: `下次跟进: 今天`
+            });
+        }
+    });
+    
+    // 按紧急程度排序
+    todoItems.sort((a, b) => a.urgency - b.urgency);
+    
+    // 更新UI
+    if (todoItems.length === 0) {
+        todoCard.style.display = 'none';
+    } else {
+        todoCard.style.display = 'block';
+        todoCount.textContent = todoItems.length;
+        
+        todoList.innerHTML = todoItems.slice(0, 8).map(item => {
+            let badgeClass = 'today-badge';
+            if (item.type === 'overdue') badgeClass = 'overdue-badge';
+            else if (item.type === 'reminder-due') badgeClass = 'reminder-badge';
+            return `
+            <div class="todo-item ${item.type}" style="cursor:default;">
+                <div style="flex:1;min-width:0;display:flex;align-items:center;gap:6px;" onclick="viewDetail('${item.customer.id}')" style="cursor:pointer;">
+                    <span class="todo-urgent-badge ${badgeClass}">${item.label}</span>
+                    <span class="todo-company">${escapeHtml(item.customer.name)}</span>
+                </div>
+                ${item.customer.company ? `<span style="font-size:10px;color:#999;flex-shrink:0;">${escapeHtml(item.customer.company.slice(0,8))}${item.customer.company.length>8?'…':''}</span>` : ''}
+                ${item.customer.phone ? `<a href="tel:${escapeHtml(item.customer.phone)}" class="todo-phone" onclick="event.stopPropagation();">📞</a>` : ''}
+                <button onclick="event.stopPropagation();ignoreTodo('${item.customer.id}','${item.type}')" style="background:none;border:none;color:#bbb;font-size:11px;padding:2px 5px;border-radius:4px;cursor:pointer;flex-shrink:0;" title="今天忽略此提醒">忽略</button>
+            </div>
+        `}).join('');
+        
+        // 如果超过8条，显示查看更多提示
+        if (todoItems.length > 8) {
+            todoList.innerHTML += `<div style="text-align:center;padding:6px;font-size:11px;color:#999;">还有 ${todoItems.length - 8} 条，点击客户名查看全部</div>`;
+        }
+    }
+}
+
+function toggleAcquireBox() {
+    // 横条式工具箱无需展开/收起，保留函数避免报错
+}
+
+// ========== 增删改 ==========
+function openAddModal() {
+    renderEditLogTemplates();
+    editingId = null; tempLogs = []; tempAttachments = [];
+    document.getElementById('modalTitle').textContent = '添加客户';
+    ['fName','fPhone','fCompany','fAddress','fAmount','fNotes'].forEach(id => { const el=document.getElementById(id); if(el) el.value=''; });
+    document.getElementById('fCompanyType').value = '';
+    document.getElementById('fIndustry').value = '';
+    document.getElementById('fLoanType').value = '';
+    document.getElementById('fRating').value = '';
+    document.getElementById('fSource').value = '';
+    document.getElementById('fStatus').value = '初步接触';
+    document.getElementById('fNextFollowup').value = '';
+    document.getElementById('fReminder').value = '';
+    renderLogList(); renderAttachList();
+    document.getElementById('deleteCustomerBtn').style.display = 'none';
+    document.getElementById('customerModal').classList.add('active');
+    // 滚动到顶部，避免上次滚动位置残留
+    const body = document.querySelector('#customerModal .modal-body');
+    if(body) body.scrollTop = 0;
+}
+
+function editCustomer(id) {
+    renderEditLogTemplates();
+    const c = customers.find(x => x.id === id);
+    if (!c) return;
+    editingId = id;
+    console.log('编辑客户:', id, 'editingId:', editingId);
+    tempLogs = c.logs ? [...c.logs] : [];
+    tempAttachments = c.attachments ? [...c.attachments] : [];
+    document.getElementById('modalTitle').textContent = '编辑客户';
+    document.getElementById('fName').value = c.name||'';
+    document.getElementById('fPhone').value = c.phone||'';
+    document.getElementById('fCompany').value = c.company||'';
+    document.getElementById('fAddress').value = c.address||'';
+    document.getElementById('fCompanyType').value = c.companyType||'';
+    document.getElementById('fIndustry').value = c.industry||'';
+    document.getElementById('fAmount').value = c.amount||'';
+    document.getElementById('fLoanType').value = c.loanType||'';
+    document.getElementById('fRating').value = c.rating||'';
+    document.getElementById('fSource').value = c.source||'';
+    document.getElementById('fStatus').value = c.status||'初步接触';
+    document.getElementById('fNextFollowup').value = c.nextFollowup||'';
+    document.getElementById('fReminder').value = c.reminder||'';
+    document.getElementById('fNotes').value = c.notes||'';
+    renderLogList(); renderAttachList();
+    document.getElementById('deleteCustomerBtn').style.display = 'inline-flex';
+    document.getElementById('customerModal').classList.add('active');
+}
+
+function saveCustomer() {
+    const name = document.getElementById('fName').value.trim();
+    if (!name) { showToast('⚠️ 请填写客户姓名'); return; }
+    const data = {
+        id: editingId || 'c' + Date.now(),
+        name,
+        phone: document.getElementById('fPhone').value.trim(),
+        company: document.getElementById('fCompany').value.trim(),
+        address: document.getElementById('fAddress').value.trim(),
+        companyType: document.getElementById('fCompanyType').value,
+        industry: document.getElementById('fIndustry').value,
+        amount: parseFloat(document.getElementById('fAmount').value) || 0,
+        loanType: document.getElementById('fLoanType').value,
+        rating: document.getElementById('fRating').value,
+        source: document.getElementById('fSource').value,
+        status: document.getElementById('fStatus').value,
+        nextFollowup: document.getElementById('fNextFollowup').value,
+        notes: document.getElementById('fNotes').value.trim(),
+        reminder: document.getElementById('fReminder').value,
+        attachments: tempAttachments,
+        logs: tempLogs,
+        updatedAt: new Date().toISOString()
+    };
+    if (editingId) {
+        const idx = customers.findIndex(x => x.id === editingId);
+        if (idx > -1) customers[idx] = { ...customers[idx], ...data };
+        showToast('✅ 客户信息已更新');
+    } else {
+        data.createdAt = new Date().toISOString();
+        customers.push(data);
+        showToast('✅ 客户添加成功！');
+    }
+    save(); closeModal(); render();
+}
+
+function deleteCustomer(id) {
+    const c = customers.find(x => x.id === id);
+    const name = c ? c.name : '该客户';
+    setTimeout(() => {
+        if (!confirm(`确定要删除「${name}」吗？\n\n删除后不可恢复！`)) return;
+        customers = customers.filter(c => c.id !== id);
+        save(); render(); showToast('🗑️ 已删除');
+    }, 50);
+}
+
+function deleteEditingCustomer() {
+    if (!editingId) { alert('错误：没有正在编辑的客户'); return; }
+    const c = customers.find(x => x.id === editingId);
+    const name = c ? c.name : '该客户';
+    if (!confirm(`确定要删除「${name}」吗？\n\n删除后不可恢复！`)) return;
+    customers = customers.filter(c => c.id !== editingId);
+    save(); render(); closeModal(); showToast('🗑️ 已删除');
+}
+
+function addLogEntry() {
+    const content = document.getElementById('fLogContent').value.trim();
+    if (!content) return;
+    const type = document.getElementById('fLogType').value;
+    const now = new Date();
+    const dateStr = now.getFullYear() + '-' + String(now.getMonth()+1).padStart(2,'0') + '-' + String(now.getDate()).padStart(2,'0') + ' ' + String(now.getHours()).padStart(2,'0') + ':' + String(now.getMinutes()).padStart(2,'0');
+    tempLogs.push({ date: dateStr, type, content });
+    document.getElementById('fLogContent').value = '';
+    renderLogList();
+}
+
+function renderLogList() {
+    const el = document.getElementById('logList');
+    if (tempLogs.length === 0) { el.innerHTML = '<div class="log-empty">暂无跟进记录</div>'; return; }
+    el.innerHTML = [...tempLogs].reverse().map(log => `<div class="log-item"><div class="log-date">📅 ${escapeHtml(log.date)} ${escapeHtml(log.type||'')}</div><div>${escapeHtml(log.content)}</div></div>`).join('');
+}
+
+// ========== 详情 ==========
+function viewDetail(id) {
+    currentDetailId = id;
+    const c = customers.find(x => x.id === id);
+    if (!c) return;
+    const today = new Date().toISOString().split('T')[0];
+    const nextFollowupDate = c.nextFollowup ? c.nextFollowup.split('T')[0] : '';
+    const isOverdue = nextFollowupDate && nextFollowupDate < today && !['已放款','已拒绝','已流失'].includes(c.status);
+    const atts = c.attachments || [];
+    document.getElementById('detailTitle').textContent = c.name + ' 的详情';
+    const riskbirdUrl = c.company ? `https://www.riskbird.com/ent/${encodeURIComponent(c.company)}.html` : 'https://www.riskbird.com/';
+    const companyTypeOptions = getOptions('companyType');
+    const industryOptions = getOptions('industry');
+    const loanTypeOptions = getOptions('loanType');
+    const ratingOptions = ['A','B','C','D'];
+    const sourceOptions = getOptions('source');
+
+    document.getElementById('detailBody').innerHTML = `
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+            <div style="background:#f8f9fa;border-radius:10px;padding:14px;"><div style="font-size:12px;color:var(--text-secondary);">客户姓名</div><div class="detail-field" id="detailField_name" onclick="makeEditable('name','${escapeHtml(c.name||'')}','text')" style="font-weight:600;font-size:15px;">${escapeHtml(c.name)}</div>${c.rating?`<span class="status ${c.rating==='A'?'status-loaned':c.rating==='D'?'status-rejected':'status-init'}" style="margin-top:6px;">${c.rating}级客户</span>`:''}</div>
+            <div style="background:#f8f9fa;border-radius:10px;padding:14px;"><div style="font-size:12px;color:var(--text-secondary);">联系电话</div><div style="display:flex;align-items:center;gap:8px;"><span class="detail-field" id="detailField_phone" onclick="makeEditable('phone','${escapeHtml(c.phone||'')}','text')" style="font-weight:600;font-size:15px;">${escapeHtml(c.phone||'—')}</span>${c.phone?`<a href="tel:${escapeHtml(c.phone)}" style="color:white;background:var(--primary);padding:4px 10px;border-radius:20px;font-size:12px;text-decoration:none;display:inline-flex;align-items:center;gap:4px;font-weight:500;">📞 拨打</a>`:''}</div></div>
+            <div style="background:#f8f9fa;border-radius:10px;padding:14px;"><div style="font-size:12px;color:var(--text-secondary);">公司名称</div><div style="font-weight:600;display:flex;align-items:center;gap:6px;"><span class="detail-field" id="detailField_company" onclick="makeEditable('company','${escapeHtml(c.company||'')}','text')">${escapeHtml(c.company||'—')}</span><a href="${riskbirdUrl}" target="_blank" style="display:inline-flex;align-items:center;gap:3px;color:var(--primary);text-decoration:none;font-size:12px;background:#e8f0fe;padding:2px 8px;border-radius:12px;" rel="noopener noreferrer">🐦 风鸟查询</a></div><div style="font-size:12px;color:var(--text-secondary);margin-top:2px;">${c.industry||'—'}</div></div>
+            <div style="background:#f8f9fa;border-radius:10px;padding:14px;"><div style="font-size:12px;color:var(--text-secondary);">公司地址</div><div class="detail-field" id="detailField_address" onclick="makeEditable('address','${escapeHtml(c.address||'')}','text')" style="font-weight:500;font-size:14px;">${escapeHtml(c.address||'—')}</div></div>
+            <div style="background:#f8f9fa;border-radius:10px;padding:14px;"><div style="font-size:12px;color:var(--text-secondary);">企业类型</div><div class="detail-field" id="detailField_companyType" onclick="makeEditable('companyType','${escapeHtml(c.companyType||'')}','select',{values:${JSON.stringify(companyTypeOptions)},includeEmpty:true})" style="font-weight:500;font-size:14px;">${escapeHtml(c.companyType||'—')}</div><div style="font-size:12px;color:var(--text-secondary);margin-top:2px;">行业: <span class="detail-field" id="detailField_industry" onclick="makeEditable('industry','${escapeHtml(c.industry||'')}','select',{values:${JSON.stringify(industryOptions)},includeEmpty:true})">${c.industry||'—'}</span></div></div>
+            <div style="background:#f8f9fa;border-radius:10px;padding:14px;"><div style="font-size:12px;color:var(--text-secondary);">融资需求</div><div class="detail-field" id="detailField_amount" onclick="makeEditable('amount',${c.amount||0},'number')" style="font-weight:600;font-size:15px;${c.amount>=500?'color:#2e7d32;':''}">${c.amount?'¥'+c.amount+'万元':'—'}</div><div style="font-size:12px;color:var(--text-secondary);margin-top:2px;">类型: <span class="detail-field" id="detailField_loanType" onclick="makeEditable('loanType','${escapeHtml(c.loanType||'')}','select',{values:${JSON.stringify(loanTypeOptions)},includeEmpty:true})">${c.loanType||'—'}</span></div><div style="font-size:12px;color:var(--text-secondary);margin-top:2px;">来源: <span class="detail-field" id="detailField_source" onclick="makeEditable('source','${escapeHtml(c.source||'')}','select',{values:${JSON.stringify(sourceOptions)},includeEmpty:true})">${c.source||'—'}</span></div></div>
+            <div style="background:#f8f9fa;border-radius:10px;padding:14px;"><div style="font-size:12px;color:var(--text-secondary);">当前状态</div><span class="detail-field" id="detailField_status" onclick="makeEditable('status','${escapeHtml(c.status||'')}','select',{values:${JSON.stringify(STATUS_LIST)},includeEmpty:false})"><span class="status ${STATUS_MAP[c.status]||''}">${STATUS_LABELS[c.status]||c.status}</span></span><div style="font-size:12px;color:var(--text-secondary);margin-top:4px;">评级: <span class="detail-field" id="detailField_rating" onclick="makeEditable('rating','${escapeHtml(c.rating||'')}','select',{values:${JSON.stringify(ratingOptions)},includeEmpty:true})">${c.rating||'—'}</span></div></div>
+            <div style="background:#f8f9fa;border-radius:10px;padding:14px;"><div style="font-size:12px;color:var(--text-secondary);">下次跟进</div><div class="detail-field" id="detailField_nextFollowup" onclick="makeEditable('nextFollowup','${escapeHtml(c.nextFollowup||'')}','datetime')" style="font-weight:600;${isOverdue?'color:var(--danger);':''}">${c.nextFollowup?(isOverdue?'⚠️ ':'')+formatDateTime(c.nextFollowup)+(isOverdue?' (超期!)':''):'未设置'}</div></div>
+            <div style="background:#f8f9fa;border-radius:10px;padding:14px;"><div style="font-size:12px;color:var(--text-secondary);">⏰ 提醒时间</div><div class="detail-field" id="detailField_reminder" onclick="makeEditable('reminder','${escapeHtml(c.reminder||'')}','datetime')" style="font-weight:600;${c.reminder?'color:#e65100;':''}">${c.reminder?'⏰ '+formatDateTime(c.reminder):'未设置'}</div></div>
+        </div>
+        <div style="margin-top:14px;background:#f8f9fa;border-radius:10px;padding:14px;"><div style="font-size:12px;color:var(--text-secondary);margin-bottom:4px;">📋 备注 <span style="font-size:11px;color:#999;">（点击编辑）</span></div><div class="detail-field" id="detailField_notes" onclick="makeEditable('notes','${escapeHtml(c.notes||'')}','textarea')" style="font-size:14px;line-height:1.6;white-space:pre-wrap;">${escapeHtml(c.notes||'暂无备注')}</div></div>
+        ${atts.length>0?`<div style="margin-top:14px;"><div style="font-size:13px;font-weight:600;margin-bottom:8px;">📎 附件资料（${atts.length}个）</div>`+atts.map(a=>{
+            if(a.isLink){
+                return `<div style="display:flex;align-items:center;gap:10px;padding:10px 14px;background:#e8f4ff;border-radius:8px;margin-bottom:6px;">
+                    <span style="font-size:22px;">🔗</span>
+                    <a href="${escapeHtml(a.url)}" target="_blank" style="flex:1;font-size:13px;color:var(--primary);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;" title="${escapeHtml(a.url)}">${escapeHtml(a.name)}</a>
+                    <span style="font-size:11px;color:var(--text-secondary);">链接</span>
+                </div>`;
+            }
+            const sizeStr=a.size>1024*1024*1024?(a.size/1024/1024/1024).toFixed(2)+'GB':a.size>1024*1024?(a.size/1024/1024).toFixed(1)+'MB':(a.size/1024).toFixed(0)+'KB';
+            return `<div style="display:flex;align-items:center;gap:10px;padding:10px 14px;background:#f8f9fa;border-radius:8px;margin-bottom:6px;">
+                <span style="font-size:22px;">${getFileIcon(a.name)}</span>
+                <span style="flex:1;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;" title="${escapeHtml(a.name)}">${escapeHtml(a.name)}</span>
+                <span style="font-size:11px;color:var(--text-secondary);">${sizeStr}</span>
+                <button class="btn btn-outline btn-sm" onclick="downloadAttachmentById('${c.id}','${a.id}')">打开</button>
+            </div>`;
+        }).join('')+'</div>':''}
+        <div style="margin-top:14px;">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
+                <div style="font-size:13px;font-weight:600;">📝 跟进记录（${c.logs?c.logs.length:0}条）</div>
+                <button class="btn btn-outline btn-sm" onclick="addDetailLog()">＋ 添加记录</button>
+            </div>
+            <div id="detailLogList">
+                ${c.logs&&c.logs.length>0?c.logs.slice().reverse().map(l=>`<div style="border-left:3px solid var(--primary);padding:8px 12px;margin-bottom:6px;background:#f8f9fa;border-radius:0 8px 8px 0;"><div style="font-size:11px;color:var(--text-secondary);margin-bottom:2px;">📅 ${escapeHtml(l.date)} ${escapeHtml(l.type||'')}</div><div style="font-size:14px;">${escapeHtml(l.content)}</div></div>`).join(''):'<div style="color:var(--text-secondary);font-size:13px;">暂无跟进记录</div>'}
+            </div>
+            <div id="detailLogInputArea" style="display:none;margin-top:8px;padding:10px;background:#f0f4ff;border-radius:8px;">
+                <div style="display:flex;gap:6px;margin-bottom:6px;">
+                    <select id="detailLogType" style="padding:6px 8px;border:1px solid var(--border);border-radius:6px;font-size:12px;background:white;">
+                        <option value="📞 电话">📞 电话</option>
+                        <option value="📱 未接听">📱 未接听</option>
+                        <option value="💬 微信">💬 微信</option>
+                        <option value="✉️ 短信">✉️ 短信</option>
+                        <option value="🏢 上门拜访">🏢 上门拜访</option>
+                        <option value="📋 其他">📋 其他</option>
+                    </select>
+                    <input type="text" id="detailLogContent" placeholder="输入跟进内容..." style="flex:1;padding:6px 10px;border:1px solid var(--border);border-radius:6px;font-size:13px;outline:none;">
+                </div>
+                <div style="display:flex;gap:6px;justify-content:flex-end;">
+                    <button class="btn btn-sm" style="background:#f1f3f4;" onclick="cancelDetailLog()">取消</button>
+                    <button class="btn btn-primary btn-sm" onclick="saveDetailLog()">保存</button>
+                </div>
+            </div>
+        </div>
+    `;
+    document.getElementById('detailModal').classList.add('active');
+}
+
+function downloadAttachmentById(custId, attId) {
+    const c = customers.find(x => x.id === custId);
+    if (!c) return;
+    const att = (c.attachments||[]).find(a => a.id === attId);
+    if (!att) return;
+    downloadAttachment(att);
+}
+
+function editFromDetail() { closeDetailModal(); setTimeout(()=>editCustomer(currentDetailId),200); }
+
+// 渲染编辑弹窗的跟进模板按钮
+function renderEditLogTemplates() {
+    const btns = document.getElementById('editLogTemplateBtns');
+    if (btns) {
+        btns.innerHTML = LOG_TEMPLATES.map(t => `<button onclick="applyEditLogTemplate('${t.type}')" style="background:#e8f0fe;color:var(--primary);border:1px solid rgba(79,142,247,0.2);border-radius:6px;padding:3px 9px;font-size:12px;cursor:pointer;">${t.label}</button>`).join('');
+    }
+}
+function applyEditLogTemplate(type) {
+    const typeSel = document.getElementById('fLogType');
+    const contentInput = document.getElementById('fLogContent');
+    if (typeSel) typeSel.value = type;
+    if (contentInput) contentInput.focus();
+}
+
+// ========== 详情页直接添加跟进记录 ==========
+const LOG_TEMPLATES = [
+    { type: '📞 电话', label: '📞 电话' },
+    { type: '📱 未接听', label: '📱 未接听' },
+    { type: '💬 微信', label: '💬 微信' },
+    { type: '🏢 上门拜访', label: '🏢 上门拜访' },
+    { type: '✉️ 短信', label: '✉️ 短信' },
+    { type: '📋 其他', label: '📋 其他' }
+];
+
+function addDetailLog() {
+    const area = document.getElementById('detailLogInputArea');
+    if (area) area.style.display = 'block';
+    // 渲染快捷模板按钮
+    const btns = document.getElementById('logTemplateBtns');
+    if (btns) {
+        btns.innerHTML = LOG_TEMPLATES.map(t => `<button onclick="applyLogTemplate('${t.type}')" style="background:#e8f0fe;color:var(--primary);border:1px solid rgba(79,142,247,0.2);border-radius:6px;padding:3px 9px;font-size:12px;cursor:pointer;">${t.label}</button>`).join('');
+    }
+    const input = document.getElementById('detailLogContent');
+    if (input) { input.value = ''; input.focus(); }
+}
+
+function applyLogTemplate(type) {
+    const typeSel = document.getElementById('detailLogType');
+    const contentInput = document.getElementById('detailLogContent');
+    if (typeSel) typeSel.value = type;
+    if (contentInput) contentInput.focus();
+}
+function cancelDetailLog() {
+    const area = document.getElementById('detailLogInputArea');
+    if (area) area.style.display = 'none';
+    const input = document.getElementById('detailLogContent');
+    if (input) input.value = '';
+}
+function saveDetailLog() {
+    const c = customers.find(x => x.id === currentDetailId);
+    if (!c) return;
+    const content = document.getElementById('detailLogContent').value.trim();
+    if (!content) { showToast('⚠️ 请输入跟进内容'); return; }
+    const type = document.getElementById('detailLogType').value;
+    const now = new Date();
+    const dateStr = now.getFullYear() + '-' + String(now.getMonth()+1).padStart(2,'0') + '-' + String(now.getDate()).padStart(2,'0') + ' ' + String(now.getHours()).padStart(2,'0') + ':' + String(now.getMinutes()).padStart(2,'0');
+    if (!c.logs) c.logs = [];
+    c.logs.push({ date: dateStr, type, content });
+    c.updatedAt = new Date().toISOString();
+    // 添加跟进记录后，清除提醒触发状态（可以重新设置提醒）
+    if (c.reminderTriggered) {
+        c.reminderTriggered = false;
+    }
+    save(); render();
+    // 刷新详情页
+    viewDetail(currentDetailId);
+    showToast('✅ 跟进记录已添加');
+}
+
+// ========== 详情页内联编辑 ==========
+function makeEditable(field, value, type, options) {
+    const c = customers.find(x => x.id === currentDetailId);
+    if (!c) return;
+    const container = document.getElementById('detailField_' + field);
+    if (!container) return;
+
+    if (type === 'select') {
+        let html = `<select class="detail-field-select" onchange="saveDetailField('${field}', this.value)" onblur="saveDetailField('${field}', this.value)">`;
+        if (options.includeEmpty) html += `<option value="">请选择</option>`;
+        options.values.forEach(v => {
+            html += `<option value="${escapeHtml(v)}" ${v === value ? 'selected' : ''}>${escapeHtml(v)}</option>`;
+        });
+        html += `</select>`;
+        container.innerHTML = html;
+        container.querySelector('select').focus();
+    } else if (type === 'textarea') {
+        container.innerHTML = `<textarea class="detail-field-textarea" onblur="saveDetailField('${field}', this.value)">${escapeHtml(value||'')}</textarea>`;
+        const ta = container.querySelector('textarea');
+        ta.focus();
+        ta.setSelectionRange(ta.value.length, ta.value.length);
+    } else if (type === 'number') {
+        container.innerHTML = `<input type="number" class="detail-field-input" value="${value||''}" onblur="saveDetailField('${field}', this.value)" onkeydown="if(event.key==='Enter'){this.blur();}">`;
+        const inp = container.querySelector('input');
+        inp.focus();
+        inp.select();
+    } else if (type === 'datetime') {
+        container.innerHTML = `<input type="datetime-local" class="detail-field-input" value="${value||''}" onblur="saveDetailField('${field}', this.value)" onkeydown="if(event.key==='Enter'){this.blur();}">`;
+        container.querySelector('input').focus();
+    } else {
+        container.innerHTML = `<input type="text" class="detail-field-input" value="${escapeHtml(value||'')}" onblur="saveDetailField('${field}', this.value)" onkeydown="if(event.key==='Enter'){this.blur();}">`;
+        const inp = container.querySelector('input');
+        inp.focus();
+        inp.select();
+    }
+}
+
+function saveDetailField(field, value) {
+    const c = customers.find(x => x.id === currentDetailId);
+    if (!c) return;
+
+    if (field === 'amount') {
+        c[field] = parseFloat(value) || 0;
+    } else {
+        c[field] = value;
+    }
+    c.updatedAt = new Date().toISOString();
+    save();
+    render();
+    // 刷新详情页显示（保持打开状态）
+    viewDetail(currentDetailId);
+    showToast('✅ 已更新');
+}
+function closeModal() {
+    document.getElementById('customerModal').classList.remove('active');
+    editingId=null; tempLogs=[]; tempAttachments=[];
+    // 清空表单，避免下次打开残留数据
+    ['fName','fPhone','fCompany','fAddress','fAmount','fNotes'].forEach(id => {
+        const el = document.getElementById(id); if(el) el.value = '';
+    });
+    ['fCompanyType','fIndustry','fLoanType','fRating','fSource','fStatus','fNextFollowup','fReminder'].forEach(id => {
+        const el = document.getElementById(id); if(el) el.value = '';
+    });
+    renderLogList(); renderAttachList();
+}
+function closeDetailModal() {
+    document.getElementById('detailModal').classList.remove('active');
+    currentDetailId=null;
+    // 关闭时隐藏跟进记录输入区，避免下次打开残留
+    const area = document.getElementById('detailLogInputArea');
+    if (area) area.style.display = 'none';
+    const input = document.getElementById('detailLogContent');
+    if (input) input.value = '';
+}
+
+// ========== 工具 ==========
+function save() { localStorage.setItem('xiaojin_customers', JSON.stringify(customers)); }
+function showToast(msg) {
+    const t = document.getElementById('toast'); t.textContent = msg; t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 2500);
+}
+function escapeHtml(s) { if(!s) return ''; return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function formatDateTime(val) {
+    // 兼容旧数据（纯日期格式 YYYY-MM-DD）和新数据（日期时间格式 YYYY-MM-DDTHH:mm）
+    if (!val) return '';
+    if (val.includes('T')) {
+        // 新格式：YYYY-MM-DDTHH:mm
+        const [d, t] = val.split('T');
+        return d + ' ' + t;
+    }
+    // 旧格式：YYYY-MM-DD
+    return val;
+}
+function formatDateTimeShort(val) {
+    // 首页表格显示：MM-DD HH:mm
+    if (!val) return '';
+    if (val.includes('T')) {
+        const [d, t] = val.split('T');
+        const [y, m, day] = d.split('-');
+        return m + '-' + day + ' ' + t;
+    }
+    // 旧格式
+    const [y, m, day] = val.split('-');
+    return m + '-' + day;
+}
+
+function exportData() {
+    if (customers.length===0) { showToast(`没有数据可导出`); return; }
+    const exportObj = {
+        version: "1.0",
+        exportTime: new Date().toISOString(),
+        totalCount: customers.length,
+        customers: customers
+    };
+    const json = JSON.stringify(exportObj, null, 2);
+    const blob = new Blob([json], {type:"application/json;charset=utf-8;"});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a"); a.href = url;
+    a.download = "客户跟进数据_" + new Date().toLocaleDateString("zh-CN").replace(/\//g,"-") + ".json";
+    a.click(); URL.revokeObjectURL(url);
+    showToast("📤 导出成功！请用微信发送到文件传输助手");
+}
+
+function importData(file) {
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = function(e) {
+        try {
+            const text = e.target.result;
+            if (file.name.endsWith(".json")) {
+                // JSON 导入
+                const data = JSON.parse(text);
+                const list = data.customers || (Array.isArray(data) ? data : [data]);
+                let imported = 0;
+                list.forEach(c => {
+                    if (!c.name) return;
+                    // 确保必要字段存在
+                    c.id = c.id || "c" + Date.now() + "_" + imported;
+                    c.attachments = c.attachments || [];
+                    c.logs = c.logs || [];
+                    c.createdAt = c.createdAt || new Date().toISOString();
+                    c.updatedAt = c.updatedAt || new Date().toISOString();
+                    customers.push(c);
+                    imported++;
+                });
+                save(); render();
+                showToast("✅ 成功导入 " + imported + " 位客户（JSON）");
+            } else {
+                // CSV 导入（原有逻辑）
+                const BOM = "\uFEFF";
+                const cleanText = text.startsWith(BOM) ? text.slice(1) : text;
+                const lines = cleanText.split("\n").filter(l => l.trim());
+                if (lines.length < 2) { showToast("⚠️ CSV文件格式不对，请检查"); return; }
+                const headers = parseCSVLine(lines[0]);
+                const normalizedHeaders = headers.map(h => h.trim().replace(/"/g,""));
+                const col = {
+                    name: findCol(normalizedHeaders, ["客户姓名","姓名","name","名称"]),
+                    phone: findCol(normalizedHeaders, ["联系电话","手机","电话","phone","手机号"]),
+                    company: findCol(normalizedHeaders, ["公司名称","公司","company","企业名称","企业"]),
+                    address: findCol(normalizedHeaders, ["公司地址","地址","address"]),
+                    companyType: findCol(normalizedHeaders, ["企业类型","companyType"]),
+                    industry: findCol(normalizedHeaders, ["所属行业","行业","industry"]),
+                    amount: findCol(normalizedHeaders, ["融资金额(万)","融资金额","金额","amount","贷款金额"]),
+                    loanType: findCol(normalizedHeaders, ["融资类型","贷款类型","loanType","类型"]),
+                    rating: findCol(normalizedHeaders, ["客户评级","评级","rating"]),
+                    source: findCol(normalizedHeaders, ["客户来源","来源","source"]),
+                    status: findCol(normalizedHeaders, ["当前状态","状态","status"]),
+                    nextFollowup: findCol(normalizedHeaders, ["下次跟进","跟进日期","nextFollowup","跟进时间"]),
+                    reminder: findCol(normalizedHeaders, ["提醒时间","提醒","reminder"]),
+                    notes: findCol(normalizedHeaders, ["备注","notes","备注信息","说明"])
+                };
+                let imported = 0, skipped = 0;
+                for (let i = 1; i < lines.length; i++) {
+                    const values = parseCSVLine(lines[i]);
+                    if (!values || values.length === 0) continue;
+                    const name = (values[col.name] || "").trim().replace(/"/g,"");
+                    if (!name) { skipped++; continue; }
+                    customers.push({
+                        id: "c" + Date.now() + "_" + i,
+                        name,
+                        phone: (values[col.phone] || "").trim().replace(/"/g,""),
+                        company: (values[col.company] || "").trim().replace(/"/g,""),
+                        address: (values[col.address] || "").trim().replace(/"/g,""),
+                        companyType: (values[col.companyType] || "").trim().replace(/"/g,""),
+                        industry: (values[col.industry] || "").trim().replace(/"/g,""),
+                        amount: parseFloat((values[col.amount] || "").replace(/[^0-9.]/g,"")) || 0,
+                        loanType: (values[col.loanType] || "").trim().replace(/"/g,""),
+                        rating: (values[col.rating] || "").trim().replace(/"/g,""),
+                        source: (values[col.source] || "").trim().replace(/"/g,""),
+                        status: (values[col.status] || "").trim().replace(/"/g,"") || "初步接触",
+                        nextFollowup: (values[col.nextFollowup] || "").trim().replace(/"/g,""),
+                        reminder: (values[col.reminder] || "").trim().replace(/"/g,""),
+                        notes: (values[col.notes] || "").trim().replace(/"/g,""),
+                        attachments: [],
+                        logs: [],
+                        createdAt: new Date().toISOString(),
+                        updatedAt: new Date().toISOString()
+                    });
+                    imported++;
+                }
+                save(); render();
+                let msg = "✅ 成功导入 " + imported + " 位客户（CSV）";
+                if (skipped > 0) msg += "，跳过 " + skipped + " 条（无姓名）";
+                showToast(msg);
+            }
+        } catch(err) { showToast("⚠️ 导入失败：" + err.message); }
+        document.getElementById("importFileInput").value = "";
+    };
+    reader.readAsText(file, "utf-8");
+}
+
+function parseCSVLine(line) {
+    const result=[]; let current='', inQuotes=false;
+    for (let i=0; i<line.length; i++) {
+        const ch=line[i];
+        if(ch==='"') { inQuotes=!inQuotes; }
+        else if(ch===','&&!inQuotes) { result.push(current); current=''; }
+        else { current+=ch; }
+    }
+    result.push(current); return result;
+}
+function findCol(headers, candidates) {
+    for (const c of candidates) { const idx=headers.findIndex(h=>h.includes(c)); if(idx>-1) return idx; }
+    return -1;
+}
+
+function findCol(headers, candidates) {
+    for (const c of candidates) { const idx=headers.findIndex(h=>h.includes(c)); if(idx>-1) return idx; }
+    return -1;
+}
+
+// ========== Excel批量导入 ==========
+let pendingExcelData = []; // 待确认导入的数据
+
+function handleExcelImport(file) {
+    if (!file) return;
+    // 动态加载 SheetJS
+    const script = document.createElement('script');
+    script.src = 'https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js';
+    script.onload = () => parseExcelFile(file);
+    script.onerror = () => showToast('⚠️ 无法加载Excel解析库，请检查网络');
+    document.head.appendChild(script);
+}
+
+function parseExcelFile(file) {
+    const reader = new FileReader();
+    reader.onload = function(e) {
+        try {
+            const data = new Uint8Array(e.target.result);
+            const workbook = XLSX.read(data, { type: 'array' });
+            const firstSheet = workbook.Sheets[workbook.SheetNames[0]];
+            const json = XLSX.utils.sheet_to_json(firstSheet, { header: 1 });
+            if (json.length < 2) {
+                showToast('⚠️ Excel文件为空或格式不对');
+                return;
+            }
+            const headers = json[0].map(h => (h || '').toString().trim());
+            const rows = json.slice(1).filter(row => row.some(cell => cell !== null && cell !== ''));
+            // 字段映射
+            const col = {
+                name: findCol(headers, ["姓名","客户姓名","name","客户名称","客户"]),
+                phone: findCol(headers, ["手机","电话","联系电话","phone","手机号","号码"]),
+                company: findCol(headers, ["公司","公司名称","company","企业名称","企业"]),
+                address: findCol(headers, ["地址","公司地址","address","经营地址"]),
+                companyType: findCol(headers, ["企业类型","公司类型","companyType","类型"]),
+                industry: findCol(headers, ["行业","所属行业","industry"]),
+                amount: findCol(headers, ["金额","融资金额","金额万","amount","贷款金额","金额(万)"]),
+                loanType: findCol(headers, ["融资类型","贷款类型","loanType"]),
+                rating: findCol(headers, ["评级","客户评级","rating"]),
+                source: findCol(headers, ["来源","客户来源","source"]),
+                status: findCol(headers, ["状态","当前状态","status"]),
+                nextFollowup: findCol(headers, ["下次跟进","跟进日期","跟进时间"]),
+                notes: findCol(headers, ["备注","notes","说明"])
+            };
+            // 预览前5行
+            pendingExcelData = [];
+            const previewRows = rows.slice(0, 5);
+            const allRows = rows;
+            let validRows = 0;
+            for (let i = 0; i < allRows.length; i++) {
+                const row = allRows[i];
+                const name = col.name >= 0 ? (row[col.name] || '').toString().trim() : '';
+                if (!name) continue;
+                validRows++;
+                pendingExcelData.push({
+                    name,
+                    phone: col.phone >= 0 ? (row[col.phone] || '').toString().trim() : '',
+                    company: col.company >= 0 ? (row[col.company] || '').toString().trim() : '',
+                    address: col.address >= 0 ? (row[col.address] || '').toString().trim() : '',
+                    companyType: col.companyType >= 0 ? (row[col.companyType] || '').toString().trim() : '',
+                    industry: col.industry >= 0 ? (row[col.industry] || '').toString().trim() : '',
+                    amount: col.amount >= 0 ? (parseFloat(row[col.amount]) || 0) : 0,
+                    loanType: col.loanType >= 0 ? (row[col.loanType] || '').toString().trim() : '',
+                    rating: col.rating >= 0 ? (row[col.rating] || '').toString().trim() : '',
+                    source: col.source >= 0 ? (row[col.source] || '').toString().trim() : '',
+                    status: col.status >= 0 ? (row[col.status] || '').toString().trim() : '初步接触',
+                    nextFollowup: col.nextFollowup >= 0 ? (row[col.nextFollowup] || '').toString().trim() : '',
+                    notes: col.notes >= 0 ? (row[col.notes] || '').toString().trim() : ''
+                });
+            }
+            // 渲染预览
+            const body = document.getElementById('excelImportBody');
+            let html = `<div style="margin-bottom:12px;font-size:13px;color:var(--text-secondary);">发现 <strong>${validRows}</strong> 条客户记录（仅显示前5条预览）：</div>`;
+            html += `<div style="overflow-x:auto;"><table style="width:100%;border-collapse:collapse;font-size:12px;border:1px solid var(--border);border-radius:8px;overflow:hidden;">`;
+            html += `<thead><tr style="background:#f8f9fa;"><th style="padding:8px 10px;border-bottom:1px solid var(--border);text-align:left;">姓名</th><th style="padding:8px 10px;border-bottom:1px solid var(--border);text-align:left;">公司</th><th style="padding:8px 10px;border-bottom:1px solid var(--border);text-align:left;">电话</th><th style="padding:8px 10px;border-bottom:1px solid var(--border);text-align:left;">行业</th><th style="padding:8px 10px;border-bottom:1px solid var(--border);text-align:left;">金额</th></tr></thead><tbody>`;
+            previewRows.forEach(row => {
+                const r = allRows.indexOf(row) < pendingExcelData.length ? pendingExcelData[allRows.indexOf(row)] : null;
+                if (!r) return;
+                html += `<tr style="border-bottom:1px solid #f4f5f7;"><td style="padding:7px 10px;font-weight:600;">${escapeHtml(r.name)}</td><td style="padding:7px 10px;">${escapeHtml(r.company||'—')}</td><td style="padding:7px 10px;">${escapeHtml(r.phone||'—')}</td><td style="padding:7px 10px;">${escapeHtml(r.industry||'—')}</td><td style="padding:7px 10px;">${r.amount ? '¥'+r.amount+'万' : '—'}</td></tr>`;
+            });
+            html += `</tbody></table></div>`;
+            if (validRows > 5) {
+                html += `<div style="margin-top:8px;font-size:12px;color:#999;">...还有 ${validRows - 5} 条记录</div>`;
+            }
+            body.innerHTML = html;
+            document.getElementById('excelImportModal').classList.add('active');
+            document.getElementById('importExcelInput').value = '';
+        } catch(err) {
+            showToast('⚠️ 解析Excel失败：' + err.message);
+        }
+    };
+    reader.readAsArrayBuffer(file);
+}
+
+function closeExcelImportModal() {
+    document.getElementById('excelImportModal').classList.remove('active');
+    pendingExcelData = [];
+}
+
+function confirmExcelImport() {
+    let imported = 0;
+    pendingExcelData.forEach((data, i) => {
+        customers.push({
+            id: "c" + Date.now() + "_excel" + i,
+            ...data,
+            status: data.status || '初步接触',
+            attachments: [],
+            logs: [],
+            createdAt: new Date().toISOString(),
+            updatedAt: new Date().toISOString()
+        });
+        imported++;
+    });
+    save(); render();
+    closeExcelImportModal();
+    showToast(`✅ 成功导入 ${imported} 位客户！`);
+}
+
+// ========== 事件绑定 ==========
+document.getElementById('searchInput').addEventListener('input', render);
+document.getElementById('filterStatus').addEventListener('change', render);
+document.getElementById('filterCompanyType').addEventListener('change', render);
+document.getElementById('filterAddress').addEventListener('input', render);
+document.getElementById('customerModal').addEventListener('click', function(e){ if(e.target===this) closeModal(); });
+document.getElementById('detailModal').addEventListener('click', function(e){ if(e.target===this) closeDetailModal(); });
+document.getElementById('optionsModal').addEventListener('click', function(e){ if(e.target===this) closeOptionsModal(); });
+document.getElementById('excelImportModal').addEventListener('click', function(e){ if(e.target===this) closeExcelImportModal(); });
+document.addEventListener('keydown', e => { if(e.key==='Escape'){ closeModal(); closeDetailModal(); closeOptionsModal(); closeQuickPanels(); closeExcelImportModal(); } });
+
+function refreshCompanyTypeFilter() {
+    const sel=document.getElementById('filterCompanyType');
+    const current=sel.value;
+    sel.innerHTML='<option value="">全部企业类型</option>';
+    getOptions('companyType').forEach(t => { const opt=document.createElement('option'); opt.value=t; opt.textContent=t; sel.appendChild(opt); });
+    sel.value=current;
+}
+refreshCompanyTypeFilter();
+
+// ========== 初始化示例数据 ==========
+if (customers.length === 0) {
+    customers = [
+        {
+            id:'c1', name:'李明辉', phone:'13800138001', company:'深圳市华创科技有限公司',
+            address:'深圳市南山区科技园创新大道88号',
+            industry:'科技/互联网', amount:800, loanType:'流动资金贷款', rating:'A',
+            source:'老客户介绍', status:'银行审批中',
+            nextFollowup: new Date(Date.now()+2*86400000).toISOString().slice(0,16),
+            reminder: new Date(Date.now()+1*86400000).toISOString().slice(0,16),
+            notes:'科技型企业，有房产抵押，信用良好。老板年富力强，配合度高。',
+            attachments:[{id:'link_demo1',name:'水母风险报告',size:0,type:'text/uri-list',isLink:true,url:'https://www.riskbird.com/'}],
+            logs:[
+                {date:'2026-04-15 10:30',type:'📞 电话',content:'初次接触，了解融资需求，计划融资800万流动资金'},
+                {date:'2026-04-22 14:20',type:'📞 电话',content:'已收集完整资料，提交建行审批'},
+                {date:'2026-05-05 09:15',type:'📱 未接听',content:'建行初审通过，等待终审，预计1-2周出结果'}
+            ],
+            createdAt:'2026-04-15T10:00:00.000Z', updatedAt:'2026-05-05T14:00:00.000Z'
+        },
+        {
+            id:'c2', name:'王建国', phone:'13900139002', company:'东莞市立信电子制造有限公司',
+            address:'东莞市松山湖科技园',
+            industry:'制造业', amount:300, loanType:'抵押贷款', rating:'B',
+            source:'平台获客', status:'资料收集中',
+            nextFollowup: new Date(Date.now()+5*86400000).toISOString().slice(0,16),
+            reminder: new Date(Date.now()+3*86400000).toISOString().slice(0,16),
+            notes:'工厂扩张有资金缺口，有土地厂房可抵押，沟通顺畅。',
+            attachments:[],
+            logs:[{date:'2026-05-08 09:00',type:'📞 电话',content:'客户主动咨询，需要300万抵押贷款'}],
+            createdAt:'2026-05-08T09:00:00.000Z', updatedAt:'2026-05-08T09:00:00.000Z'
+        },
+        {
+            id:'c3', name:'陈晓东', phone:'13700137003', company:'广州东昇贸易有限公司',
+            address:'广州市天河区珠江新城',
+            industry:'贸易/批发', amount:200, loanType:'信用贷款', rating:'B',
+            source:'同行转介', status:'已放款',
+            nextFollowup:'',
+            notes:'已成功放款200万，客户满意。后续可以推荐新客户。',
+            attachments:[],
+            logs:[
+                {date:'2026-03-10 09:00',type:'📞 电话',content:'初次接触，信用贷需求200万'},
+                {date:'2026-04-10 12:00',type:'✅ 结果',content:'✅ 成功放款200万！'}
+            ],
+            createdAt:'2026-03-10T09:00:00.000Z', updatedAt:'2026-04-10T12:00:00.000Z'
+        }
+    ];
+    save();
+}
+refreshAllSelects();
+render();
+
+// 超期提醒
+setTimeout(() => {
+    const today = new Date().toISOString().split('T')[0];
+    const overdue = customers.filter(c => { const d = c.nextFollowup ? c.nextFollowup.split('T')[0] : ''; return d && d <= today && !['已放款','已拒绝','已流失'].includes(c.status); });
+    if (overdue.length > 0) showToast('⚠️ 您有 ' + overdue.length + ' 位客户已超期未跟进！');
+    // 检查提醒
+    checkReminders();
+}, 1000);
+</script>
+
+
+
+
+</body></html>
