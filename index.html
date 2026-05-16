@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- saved from url=(0150)file:///C:/Users/Administrator/xwechat_files/wxid_qkirfklnlq5n12_ff0e/msg/file/2026-05/%E5%AE%A2%E6%88%B7%E8%B7%9F%E8%BF%9B%E7%AE%A1%E7%90%86(12).html -->
 <html lang="zh-CN"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
     
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
@@ -32,11 +33,11 @@
         body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; min-height: 100dvh; -webkit-tap-highlight-color: transparent; }
 
         /* 统计卡片 - 灵动渐变风格（低调版） */
-        .stats-bar { display: flex; gap: 9px; padding: 10px 16px 0; overflow-x: auto; }
+        .stats-bar { display: flex; gap: 5px; padding: 8px 16px 0; overflow-x: auto; flex-wrap: wrap; }
         .stat-card {
             background: var(--card);
             border-radius: var(--radius);
-            padding: 9px 11px;
+            padding: 3px 5px;
             flex: 1;
             min-width: 0;
             box-shadow: var(--shadow);
@@ -44,19 +45,19 @@
             transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
             display: flex;
             align-items: center;
-            gap: 8px;
+            gap: 3px;
         }
         .stat-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-hover); }
         .stat-card .stat-icon-wrap {
-            width: 34px; height: 34px;
-            border-radius: 8px;
+            width: 20px; height: 20px;
+            border-radius: 5px;
             display: flex; align-items: center; justify-content: center;
-            font-size: 17px;
+            font-size: 10px;
             flex-shrink: 0;
         }
         .stat-card .stat-info { flex: 1; min-width: 0; }
-        .stat-num { font-size: 20px; font-weight: 700; line-height: 1.15; color: var(--text); letter-spacing: -0.3px; }
-        .stat-label { font-size: 9px; color: var(--text-secondary); margin-top: 2px; font-weight: 500; cursor: pointer; transition: color 0.15s; }
+        .stat-num { font-size: 13px; font-weight: 700; line-height: 1; color: var(--text); letter-spacing: -0.3px; }
+        .stat-label { font-size: 8px; color: var(--text-secondary); margin-top: 1px; font-weight: 500; cursor: pointer; transition: color 0.15s; }
         .stat-label:hover { color: var(--primary); text-decoration: underline; }
         /* 各卡片专属配色（仅图标底色，不抢眼） */
         .stat-card.total .stat-icon-wrap { background: linear-gradient(135deg, #e8f0fe, #d2e3fc); }
@@ -72,6 +73,10 @@
         .stat-card.approving .stat-icon-wrap { background: linear-gradient(135deg, #e8f5e9, #c8e6c9); }
         .stat-card.loaned::before { background: linear-gradient(90deg, #9c27b0, #ce93d8); }
         .stat-card.loaned .stat-icon-wrap { background: linear-gradient(135deg, #f3e5f5, #e1bee7); }
+        .stat-card.amount .stat-icon-wrap { background: linear-gradient(135deg, #e8f5e9, #c8e6c9); }
+        .stat-card.today .stat-icon-wrap { background: linear-gradient(135deg, #e3f2fd, #bbdefb); }
+        .stat-card.overdue .stat-icon-wrap { background: linear-gradient(135deg, #fce4ec, #f8bbd0); }
+        .stat-card.newmonth .stat-icon-wrap { background: linear-gradient(135deg, #fff8e1, #ffecb3); }
 
         /* 今日待办卡片样式 */
         .todo-item {
@@ -412,10 +417,14 @@
     <!-- 顶部悬浮区域 -->
     <div class="sticky-header" id="stickyHeader">
         <div class="stats-bar" id="statsBar">
-            <div class="stat-card total" onclick="filterByStat('total')" style="cursor:pointer;"><div class="stat-icon-wrap">👥</div><div class="stat-info"><div class="stat-num" id="statTotal">10</div><div class="stat-label">客户总数</div></div></div>
-            <div class="stat-card followup" onclick="filterByStat('followup')" style="cursor:pointer;"><div class="stat-icon-wrap">📋</div><div class="stat-info"><div class="stat-num" id="statFollowup">10</div><div class="stat-label">待跟进</div></div></div>
-            <div class="stat-card approving" onclick="filterByStat('approving')" style="cursor:pointer;"><div class="stat-icon-wrap">🏦</div><div class="stat-info"><div class="stat-num" id="statApproving">1</div><div class="stat-label">审批中</div></div></div>
-            <div class="stat-card loaned" onclick="filterByStat('loaned')" style="cursor:pointer;"><div class="stat-icon-wrap">✅</div><div class="stat-info"><div class="stat-num" id="statLoaned">0</div><div class="stat-label">已放款</div></div></div>
+            <div class="stat-card total" onclick="filterByStat('total')" style="cursor:pointer;"><div class="stat-icon-wrap">👥</div><div class="stat-info"><div class="stat-num" id="statTotal">13</div><div class="stat-label">总数</div></div></div>
+            <div class="stat-card amount" onclick="filterByStat('amount')" style="cursor:pointer;"><div class="stat-icon-wrap">💰</div><div class="stat-info"><div class="stat-num" id="statAmount">2600万</div><div class="stat-label">总额</div></div></div>
+            <div class="stat-card today" onclick="filterByStat('today')" style="cursor:pointer;"><div class="stat-icon-wrap">📅</div><div class="stat-info"><div class="stat-num" id="statToday">0</div><div class="stat-label">今日</div></div></div>
+            <div class="stat-card overdue" onclick="filterByStat('overdue')" style="cursor:pointer;"><div class="stat-icon-wrap">⚠️</div><div class="stat-info"><div class="stat-num" id="statOverdue">0</div><div class="stat-label">超期</div></div></div>
+            <div class="stat-card followup" onclick="filterByStat('followup')" style="cursor:pointer;"><div class="stat-icon-wrap">📋</div><div class="stat-info"><div class="stat-num" id="statFollowup">12</div><div class="stat-label">待跟</div></div></div>
+            <div class="stat-card approving" onclick="filterByStat('approving')" style="cursor:pointer;"><div class="stat-icon-wrap">🏦</div><div class="stat-info"><div class="stat-num" id="statApproving">2</div><div class="stat-label">审批</div></div></div>
+            <div class="stat-card loaned" onclick="filterByStat('loaned')" style="cursor:pointer;"><div class="stat-icon-wrap">✅</div><div class="stat-info"><div class="stat-num" id="statLoaned">1</div><div class="stat-label">放款</div></div></div>
+            <div class="stat-card newmonth" onclick="filterByStat('newmonth')" style="cursor:pointer;"><div class="stat-icon-wrap">🆕</div><div class="stat-info"><div class="stat-num" id="statNewMonth">0</div><div class="stat-label">新增</div></div></div>
         </div>
 
         <!-- 待联系客户 - 紧凑折叠版 -->
@@ -449,36 +458,27 @@
                 <option value="已流失">已流失</option>
             </select>
             <select class="filter-select" id="filterCompanyType"><option value="">全部企业类型</option><option value="专精特新">专精特新</option><option value="科创企业">科创企业</option><option value="高新企业">高新企业</option><option value="小巨人">小巨人</option><option value="小微企业">小微企业</option></select>
-            <input type="text" id="filterAddress" placeholder="筛选地址..." style="padding:9px 12px;border:1.5px solid var(--border);border-radius:var(--radius-sm);font-size:13px;width:120px;outline:none;background:white;color:var(--text);">
-            <button class="btn btn-outline" onclick="exportData()">📥 导出</button>
-            <button class="btn btn-outline" onclick="document.getElementById('importFileInput').click()">📤 导入</button>
+            <button class="btn btn-outline" onclick="resetFilters()" title="清除筛选" style="font-size:12px;padding:2px 6px;border-radius:4px;background:#f8f9fa;color:var(--text-secondary);border:none;">🔄</button>
+            <button class="btn btn-outline" onclick="if(confirm('💾确认备份？'))exportData()" style="font-size:12px;padding:2px 6px;border-radius:4px;background:#07c160;color:white;border:none;">💾</button>
+            <button class="btn btn-outline" onclick="document.getElementById('importFileInput').click()" style="font-size:12px;padding:2px 6px;border-radius:4px;background:#f8f9fa;color:var(--text-secondary);border:none;">📥</button>
+            <button class="btn btn-outline" onclick="openOptionsModal()" style="font-size:12px;padding:2px 6px;border-radius:4px;background:#f8f9fa;color:var(--text-secondary);border:none;">⚙️</button>
+            <span style="margin-left:auto;font-size:11px;color:var(--text-secondary);display:flex;align-items:center;gap:6px;">
+                <a href="https://www.riskbird.com/" target="_blank" style="color:var(--text-secondary);text-decoration:none;font-size:12px;padding:2px 6px;border-radius:4px;background:#f8f9fa;" rel="noopener noreferrer">🐦风鸟</a>
+                <a href="https://www.riskbird.com/#/findCustomer" target="_blank" style="color:var(--text-secondary);text-decoration:none;font-size:12px;padding:2px 6px;border-radius:4px;background:#f8f9fa;" rel="noopener noreferrer">👤找客户</a>
+                <a href="https://www.qcc.com/" target="_blank" style="color:var(--text-secondary);text-decoration:none;font-size:12px;padding:2px 6px;border-radius:4px;background:#f8f9fa;" rel="noopener noreferrer">🔍企查查</a>
+            </span>
             <input type="file" id="importFileInput" accept=".csv,.json" style="display:none;" onchange="importData(this.files[0])">
-            <button class="btn btn-outline" onclick="document.getElementById('importExcelInput').click()" title="从Excel批量导入客户">📊 Excel导入</button>
             <input type="file" id="importExcelInput" accept=".xlsx,.xls" style="display:none;" onchange="handleExcelImport(this.files[0])">
-            <button class="btn btn-outline" onclick="resetFilters()" title="清除所有筛选条件" style="font-size:13px;">🔄 重置</button>
-            <button class="btn btn-outline" onclick="openOptionsModal()">⚙️ 选项</button>
         </div>
 
         <!-- 排序栏 -->
         <div class="sort-bar" style="padding: 0 16px 8px;">
-            <span style="font-size: 11px;">排序：</span>
-            <button class="sort-btn" id="sort-activity" onclick="setSort('activity')">最近操作 🔝</button>
-            <button class="sort-btn active" id="sort-followup" onclick="setSort('followup')">下次跟进 📅</button>
-            <button class="sort-btn" id="sort-amount" onclick="setSort('amount')">融资金额 💰</button>
+            <span style="font-size: 11px;">排序</span>
+            <button class="sort-btn" id="sort-activity" onclick="setSort(&#39;activity&#39;)">操作🔝</button>
+            <button class="sort-btn active" id="sort-followup" onclick="setSort(&#39;followup&#39;)">跟进📅</button>
+            <button class="sort-btn" id="sort-amount" onclick="setSort(&#39;amount&#39;)">金额💰</button>
         </div>
 
-        <!-- 获客工具箱 - 精致横条 -->
-        <div class="acquire-sticky" id="acquireSticky">
-            <div class="acquire-bar">
-                <span class="acquire-label">🎯 获客工具</span>
-                <div class="acquire-links">
-                    <a href="https://www.riskbird.com/" target="_blank" class="acquire-link"><span class="icon">🐦</span>风鸟</a>
-                    <a href="https://www.riskbird.com/#/findCustomer" target="_blank" class="acquire-link"><span class="icon">👤</span>找客户</a>
-                    <a href="https://www.qcc.com/" target="_blank" class="acquire-link"><span class="icon">🔍</span>企查查</a>
-                    <a href="https://www.tianyancha.com/" target="_blank" class="acquire-link"><span class="icon">🦅</span>天眼查</a>
-                </div>
-            </div>
-        </div>
     </div>
 
     <div class="table-container">
@@ -489,19 +489,19 @@
                         <tr>
                             <th>
                                 <div>客户信息</div>
-                                <div style="font-size:10px;font-weight:400;color:#9aa0a6;margin-top:2px;" id="colStatInfo">共 10 位</div>
+                                <div style="font-size:10px;font-weight:400;color:#9aa0a6;margin-top:2px;" id="colStatInfo">共 13 位</div>
                             </th>
                             <th>
                                 <div>公司 / 行业 / 地址</div>
-                                <div style="font-size:10px;font-weight:400;color:#9aa0a6;margin-top:2px;" id="colStatIndustry">贸易/批发 4家 · 制造业 2家</div>
+                                <div style="font-size:10px;font-weight:400;color:#9aa0a6;margin-top:2px;" id="colStatIndustry">贸易/批发 5家 · 制造业 3家</div>
                             </th>
                             <th>
                                 <div>融资需求</div>
-                                <div style="font-size:10px;font-weight:400;color:#9aa0a6;margin-top:2px;" id="colStatAmount">总计 ¥1300万</div>
+                                <div style="font-size:10px;font-weight:400;color:#9aa0a6;margin-top:2px;" id="colStatAmount">总计 ¥2600万</div>
                             </th>
                             <th>
                                 <div>状态 <span style="font-weight:300;font-size:10px;">（点击改）</span></div>
-                                <div style="font-size:10px;font-weight:400;color:#9aa0a6;margin-top:2px;" id="colStatStatus">初步接触 9 · 银行审批中 1</div>
+                                <div style="font-size:10px;font-weight:400;color:#9aa0a6;margin-top:2px;" id="colStatStatus">初步接触 9 · 银行审批中 2</div>
                             </th>
                             <th>
                                 <div>最近跟进记录</div>
@@ -509,12 +509,705 @@
                             </th>
                             <th>
                                 <div>下次跟进</div>
-                                <div style="font-size:10px;font-weight:400;color:#9aa0a6;margin-top:2px;" id="colStatFollowup">—</div>
+                                <div style="font-size:10px;font-weight:400;color:#9aa0a6;margin-top:2px;" id="colStatFollowup">🔔近期 1</div>
                             </th>
                             <th>操作</th>
                         </tr>
                     </thead>
-                    <tbody id="tableBody"></tbody>
+                    <tbody id="tableBody"><tr class="urgent-row" onclick="viewDetail(&#39;c1&#39;)" style="cursor:pointer;">
+                <td class="td-name">
+                    <div style="font-weight:600; margin-bottom:2px;">李明辉</div>
+                    <div style="font-size:12px; color:var(--text-secondary); display:flex; align-items:center; gap:4px;">
+                        13800138001
+                        <span class="copy-phone" onclick="copyPhone(&#39;13800138001&#39;, event)" title="点击复制">📋</span>
+                        <a href="tel:13800138001" style="color:var(--primary); text-decoration:none; font-size:14px;" onclick="event.stopPropagation();">📞</a>
+                    </div>
+                    <div style="margin-top:3px;display:flex;flex-wrap:wrap;gap:2px;"><span style="display:inline-block;padding:2px 6px;border-radius:4px;font-size:10px;font-weight:600;margin-right:3px;margin-top:2px;background:#fff3e0;color:#e65100;border:1px solid #ffe0b2;">🏆 大客户</span><span style="display:inline-block;padding:2px 6px;border-radius:4px;font-size:10px;font-weight:600;margin-right:3px;margin-top:2px;background:#fff8e1;color:#f57f17;border:1px solid #ffecb3;">⭐ A级</span><span style="display:inline-block;padding:2px 6px;border-radius:4px;font-size:10px;font-weight:600;margin-right:3px;margin-top:2px;background:#fce4ec;color:#c2185b;border:1px solid #f8bbd9;">🔥 审批中</span><span style="display:inline-block;padding:2px 6px;border-radius:4px;font-size:10px;font-weight:600;margin-right:3px;margin-top:2px;background:#fce8e6;color:#c62828;border:1px solid #ffcdd2;">⚠️ 久未跟进</span></div>
+                    <div style="font-size:10px;color:#aaa;margin-top:3px;">🕐2026-05-05 14:00</div>
+                </td>
+                <td class="td-company">
+                    <div style="font-weight:500; margin-bottom:3px; display:flex; align-items:center; flex-wrap:wrap; gap:3px;">
+                        <span>深圳市华创科技有限公司</span>
+                        <a href="https://www.riskbird.com/ent/%E6%B7%B1%E5%9C%B3%E5%B8%82%E5%8D%8E%E5%88%9B%E7%A7%91%E6%8A%80%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8.html" target="_blank" class="riskbird-btn" onclick="event.stopPropagation();" title="风鸟查该企业" rel="noopener noreferrer">🐦</a>
+                    </div>
+                    <div style="display:flex;flex-wrap:wrap;gap:4px;margin-bottom:3px;">
+                        <span class="industry-tag">科技/互联网</span>
+                        
+                        <span class="industry-tag" style="background:#e3f2fd;color:#1565c0;">老客户介绍</span>
+                    </div>
+                    <div style="font-size:11px;color:var(--text-secondary);margin-top:2px;" title="深圳市南山区科技园创新大道88号">📍 深圳市南山区科技园创新大道88号</div>
+                    <span class="notes-preview" title="科技型企业，有房产抵押，信用良好。老板年富力强，配合度高。" onclick="event.stopPropagation();viewDetail(&#39;c1&#39;)">📋 科技型企业，有房产抵押，信用良好。老板年富力强，配合度高。</span>
+                </td>
+                <td>
+                    <div class="amount" style="color:#2e7d32;font-size:15px;">¥800万</div>
+                    <div style="font-size:12px; color:var(--text-secondary); margin-top:2px;">流动资金贷款</div>
+                </td>
+                <td>
+                    <div class="quick-edit-wrap">
+                        <span class="status status-reviewing quick-edit-trigger" onclick="openQuickStatus(&#39;c1&#39;,this,event)" title="点击修改状态">🟢 银行审批中</span>
+                    </div>
+                </td>
+                <td>
+                    <div style="font-size:12px;color:var(--text-secondary);" title="建行初审通过，等待终审，预计1-2周出结果">
+                        <div style="font-size:11px;color:#999;margin-bottom:2px;">2026-05-05 09:15</div>
+                        <div style="color:var(--text);">📱 未接听 建行初审通过，等待终审，预计1-2周出结…</div>
+                    </div>
+                </td>
+                <td>
+                    <div class="quick-edit-wrap">
+                        <div class="followup-date soon quick-edit-trigger" onclick="openQuickFollowup(&#39;c1&#39;,this,event)" title="点击修改跟进时间">
+                            05-17 02:18
+                        </div>
+                        <div style="font-size:11px;color:var(--text-secondary);margin-top:3px;" onclick="openQuickReminder(&#39;c1&#39;,this,event)" title="提醒时间">
+                            🔔 05-16 02:18
+                        </div>
+                    </div>
+                </td>
+                <td>
+                    <div class="actions">
+                        <button class="btn btn-outline btn-sm" onclick="event.stopPropagation(); editCustomer(&#39;c1&#39;)" title="编辑">✏️</button>
+                        <button class="btn btn-danger btn-sm" onclick="event.stopPropagation(); deleteCustomer(&#39;c1&#39;); return false;" title="删除" type="button">🗑️</button>
+                    </div>
+                    <div style="margin-top:4px;"><span style="background:#e8f0fe;color:var(--primary);padding:2px 6px;border-radius:4px;font-size:11px;">📎1</span></div>
+                </td>
+            </tr><tr class="" onclick="viewDetail(&#39;c2&#39;)" style="cursor:pointer;">
+                <td class="td-name">
+                    <div style="font-weight:600; margin-bottom:2px;">王建国</div>
+                    <div style="font-size:12px; color:var(--text-secondary); display:flex; align-items:center; gap:4px;">
+                        13900139002
+                        <span class="copy-phone" onclick="copyPhone(&#39;13900139002&#39;, event)" title="点击复制">📋</span>
+                        <a href="tel:13900139002" style="color:var(--primary); text-decoration:none; font-size:14px;" onclick="event.stopPropagation();">📞</a>
+                    </div>
+                    <div style="margin-top:3px;display:flex;flex-wrap:wrap;gap:2px;"><span style="display:inline-block;padding:2px 6px;border-radius:4px;font-size:10px;font-weight:600;margin-right:3px;margin-top:2px;background:#e3f2fd;color:#1565c0;border:1px solid #bbdefb;">👍 B级</span></div>
+                    <div style="font-size:10px;color:#aaa;margin-top:3px;">🕐2026-05-08 09:00</div>
+                </td>
+                <td class="td-company">
+                    <div style="font-weight:500; margin-bottom:3px; display:flex; align-items:center; flex-wrap:wrap; gap:3px;">
+                        <span>东莞市立信电子制造有限公司</span>
+                        <a href="https://www.riskbird.com/ent/%E4%B8%9C%E8%8E%9E%E5%B8%82%E7%AB%8B%E4%BF%A1%E7%94%B5%E5%AD%90%E5%88%B6%E9%80%A0%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8.html" target="_blank" class="riskbird-btn" onclick="event.stopPropagation();" title="风鸟查该企业" rel="noopener noreferrer">🐦</a>
+                    </div>
+                    <div style="display:flex;flex-wrap:wrap;gap:4px;margin-bottom:3px;">
+                        <span class="industry-tag">制造业</span>
+                        
+                        <span class="industry-tag" style="background:#e3f2fd;color:#1565c0;">平台获客</span>
+                    </div>
+                    <div style="font-size:11px;color:var(--text-secondary);margin-top:2px;" title="东莞市松山湖科技园">📍 东莞市松山湖科技园</div>
+                    <span class="notes-preview" title="工厂扩张有资金缺口，有土地厂房可抵押，沟通顺畅。" onclick="event.stopPropagation();viewDetail(&#39;c2&#39;)">📋 工厂扩张有资金缺口，有土地厂房可抵押，沟通顺畅。</span>
+                </td>
+                <td>
+                    <div class="amount" style="color:var(--primary);">¥300万</div>
+                    <div style="font-size:12px; color:var(--text-secondary); margin-top:2px;">抵押贷款</div>
+                </td>
+                <td>
+                    <div class="quick-edit-wrap">
+                        <span class="status status-collecting quick-edit-trigger" onclick="openQuickStatus(&#39;c2&#39;,this,event)" title="点击修改状态">🟡 资料收集中</span>
+                    </div>
+                </td>
+                <td>
+                    <div style="font-size:12px;color:var(--text-secondary);" title="客户主动咨询，需要300万抵押贷款">
+                        <div style="font-size:11px;color:#999;margin-bottom:2px;">2026-05-08 09:00</div>
+                        <div style="color:var(--text);">📞 电话 客户主动咨询，需要300万抵押贷款</div>
+                    </div>
+                </td>
+                <td>
+                    <div class="quick-edit-wrap">
+                        <div class="followup-date  quick-edit-trigger" onclick="openQuickFollowup(&#39;c2&#39;,this,event)" title="点击修改跟进时间">
+                            05-20 02:18
+                        </div>
+                        <div style="font-size:11px;color:var(--text-secondary);margin-top:3px;" onclick="openQuickReminder(&#39;c2&#39;,this,event)" title="提醒时间">
+                            🔔 05-18 02:18
+                        </div>
+                    </div>
+                </td>
+                <td>
+                    <div class="actions">
+                        <button class="btn btn-outline btn-sm" onclick="event.stopPropagation(); editCustomer(&#39;c2&#39;)" title="编辑">✏️</button>
+                        <button class="btn btn-danger btn-sm" onclick="event.stopPropagation(); deleteCustomer(&#39;c2&#39;); return false;" title="删除" type="button">🗑️</button>
+                    </div>
+                    
+                </td>
+            </tr><tr class="" onclick="viewDetail(&#39;c1778637396238&#39;)" style="cursor:pointer;">
+                <td class="td-name">
+                    <div style="font-weight:600; margin-bottom:2px;">马辉</div>
+                    <div style="font-size:12px; color:var(--text-secondary); display:flex; align-items:center; gap:4px;">
+                        13332980178
+                        <span class="copy-phone" onclick="copyPhone(&#39;13332980178&#39;, event)" title="点击复制">📋</span>
+                        <a href="tel:13332980178" style="color:var(--primary); text-decoration:none; font-size:14px;" onclick="event.stopPropagation();">📞</a>
+                    </div>
+                    
+                    <div style="font-size:10px;color:#aaa;margin-top:3px;">🕐2026-05-14 09:58</div>
+                </td>
+                <td class="td-company">
+                    <div style="font-weight:500; margin-bottom:3px; display:flex; align-items:center; flex-wrap:wrap; gap:3px;">
+                        <span>深圳市四方信达科技有限公司</span>
+                        <a href="https://www.riskbird.com/ent/%E6%B7%B1%E5%9C%B3%E5%B8%82%E5%9B%9B%E6%96%B9%E4%BF%A1%E8%BE%BE%E7%A7%91%E6%8A%80%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8.html" target="_blank" class="riskbird-btn" onclick="event.stopPropagation();" title="风鸟查该企业" rel="noopener noreferrer">🐦</a>
+                    </div>
+                    <div style="display:flex;flex-wrap:wrap;gap:4px;margin-bottom:3px;">
+                        <span class="industry-tag">贸易/批发</span>
+                        <span class="industry-tag" style="background:#e8f5e9;color:#2e7d32;">科创企业</span>
+                        <span class="industry-tag" style="background:#e3f2fd;color:#1565c0;">主动开发</span>
+                    </div>
+                    <div style="font-size:11px;color:var(--text-secondary);margin-top:2px;" title="深圳市南山区西丽街道阳光社区阳光二路新健兴工业区2栋301">📍 深圳市南山区西丽街道阳光社区阳光二路…</div>
+                    <span class="notes-preview" title="科技型企业，有安居房。房子抵押不了 征信之后查询了一次建行 目前管户行是龙华支行建行" onclick="event.stopPropagation();viewDetail(&#39;c1778637396238&#39;)">📋 科技型企业，有安居房。房子抵押不了 征信之后查询了一次建行 …</span>
+                </td>
+                <td>
+                    <div class="amount" style="color:var(--primary);">¥200万</div>
+                    <div style="font-size:12px; color:var(--text-secondary); margin-top:2px;">流动资金贷款</div>
+                </td>
+                <td>
+                    <div class="quick-edit-wrap">
+                        <span class="status status-init quick-edit-trigger" onclick="openQuickStatus(&#39;c1778637396238&#39;,this,event)" title="点击修改状态">🔵 初步接触</span>
+                    </div>
+                </td>
+                <td>
+                    <div style="font-size:12px;color:var(--text-secondary);" title="未接">
+                        <div style="font-size:11px;color:#999;margin-bottom:2px;">2026/5/13</div>
+                        <div style="color:var(--text);">📞 电话 未接</div>
+                    </div>
+                </td>
+                <td>
+                    <div class="quick-edit-wrap">
+                        <div class="followup-date  quick-edit-trigger" onclick="openQuickFollowup(&#39;c1778637396238&#39;,this,event)" title="点击修改跟进时间">
+                            <span style="color:#ccc;">点击设置</span>
+                        </div>
+                        <div style="font-size:11px;color:#ccc;margin-top:3px;cursor:pointer;" onclick="openQuickReminder(&#39;c1778637396238&#39;,this,event)" title="点击设置提醒">+提醒</div>
+                    </div>
+                </td>
+                <td>
+                    <div class="actions">
+                        <button class="btn btn-outline btn-sm" onclick="event.stopPropagation(); editCustomer(&#39;c1778637396238&#39;)" title="编辑">✏️</button>
+                        <button class="btn btn-danger btn-sm" onclick="event.stopPropagation(); deleteCustomer(&#39;c1778637396238&#39;); return false;" title="删除" type="button">🗑️</button>
+                    </div>
+                    <div style="margin-top:4px;"><span style="background:#e8f0fe;color:var(--primary);padding:2px 6px;border-radius:4px;font-size:11px;">📎1</span></div>
+                </td>
+            </tr><tr class="" onclick="viewDetail(&#39;c1778641454578&#39;)" style="cursor:pointer;">
+                <td class="td-name">
+                    <div style="font-weight:600; margin-bottom:2px;">张水生</div>
+                    <div style="font-size:12px; color:var(--text-secondary); display:flex; align-items:center; gap:4px;">
+                        13670010906
+                        <span class="copy-phone" onclick="copyPhone(&#39;13670010906&#39;, event)" title="点击复制">📋</span>
+                        <a href="tel:13670010906" style="color:var(--primary); text-decoration:none; font-size:14px;" onclick="event.stopPropagation();">📞</a>
+                    </div>
+                    <div style="margin-top:3px;display:flex;flex-wrap:wrap;gap:2px;"><span style="display:inline-block;padding:2px 6px;border-radius:4px;font-size:10px;font-weight:600;margin-right:3px;margin-top:2px;background:#fff3e0;color:#e65100;border:1px solid #ffe0b2;">🏆 大客户</span><span style="display:inline-block;padding:2px 6px;border-radius:4px;font-size:10px;font-weight:600;margin-right:3px;margin-top:2px;background:#fff8e1;color:#f57f17;border:1px solid #ffecb3;">⭐ A级</span><span style="display:inline-block;padding:2px 6px;border-radius:4px;font-size:10px;font-weight:600;margin-right:3px;margin-top:2px;background:#fce4ec;color:#c2185b;border:1px solid #f8bbd9;">🔥 审批中</span></div>
+                    <div style="font-size:10px;color:#aaa;margin-top:3px;">🕐2026-05-14 01:56</div>
+                </td>
+                <td class="td-company">
+                    <div style="font-weight:500; margin-bottom:3px; display:flex; align-items:center; flex-wrap:wrap; gap:3px;">
+                        <span>深圳市鹏诚生物医药科技有限公司</span>
+                        <a href="https://www.riskbird.com/ent/%E6%B7%B1%E5%9C%B3%E5%B8%82%E9%B9%8F%E8%AF%9A%E7%94%9F%E7%89%A9%E5%8C%BB%E8%8D%AF%E7%A7%91%E6%8A%80%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8.html" target="_blank" class="riskbird-btn" onclick="event.stopPropagation();" title="风鸟查该企业" rel="noopener noreferrer">🐦</a>
+                    </div>
+                    <div style="display:flex;flex-wrap:wrap;gap:4px;margin-bottom:3px;">
+                        <span class="industry-tag">科技/互联网</span>
+                        <span class="industry-tag" style="background:#e8f5e9;color:#2e7d32;">小微企业</span>
+                        <span class="industry-tag" style="background:#e3f2fd;color:#1565c0;">老客户介绍</span>
+                    </div>
+                    <div style="font-size:11px;color:var(--text-secondary);margin-top:2px;" title="深圳市南山区科技园创新大道88号">📍 深圳市南山区科技园创新大道88号</div>
+                    <span class="notes-preview" title="科技型企业，有房产抵押，信用良好。老板年富力强，配合度高。" onclick="event.stopPropagation();viewDetail(&#39;c1778641454578&#39;)">📋 科技型企业，有房产抵押，信用良好。老板年富力强，配合度高。</span>
+                </td>
+                <td>
+                    <div class="amount" style="color:#2e7d32;font-size:15px;">¥800万</div>
+                    <div style="font-size:12px; color:var(--text-secondary); margin-top:2px;">流动资金贷款</div>
+                </td>
+                <td>
+                    <div class="quick-edit-wrap">
+                        <span class="status status-reviewing quick-edit-trigger" onclick="openQuickStatus(&#39;c1778641454578&#39;,this,event)" title="点击修改状态">🟢 银行审批中</span>
+                    </div>
+                </td>
+                <td>
+                    <div style="font-size:12px;color:var(--text-secondary);" title="未接">
+                        <div style="font-size:11px;color:#999;margin-bottom:2px;">2026-05-14 09:54</div>
+                        <div style="color:var(--text);">📞 电话 未接</div>
+                    </div>
+                </td>
+                <td>
+                    <div class="quick-edit-wrap">
+                        <div class="followup-date  quick-edit-trigger" onclick="openQuickFollowup(&#39;c1778641454578&#39;,this,event)" title="点击修改跟进时间">
+                            <span style="color:#ccc;">点击设置</span>
+                        </div>
+                        <div style="font-size:11px;color:#ccc;margin-top:3px;cursor:pointer;" onclick="openQuickReminder(&#39;c1778641454578&#39;,this,event)" title="点击设置提醒">+提醒</div>
+                    </div>
+                </td>
+                <td>
+                    <div class="actions">
+                        <button class="btn btn-outline btn-sm" onclick="event.stopPropagation(); editCustomer(&#39;c1778641454578&#39;)" title="编辑">✏️</button>
+                        <button class="btn btn-danger btn-sm" onclick="event.stopPropagation(); deleteCustomer(&#39;c1778641454578&#39;); return false;" title="删除" type="button">🗑️</button>
+                    </div>
+                    
+                </td>
+            </tr><tr class="" onclick="viewDetail(&#39;c1778641511590&#39;)" style="cursor:pointer;">
+                <td class="td-name">
+                    <div style="font-weight:600; margin-bottom:2px;">张水生</div>
+                    <div style="font-size:12px; color:var(--text-secondary); display:flex; align-items:center; gap:4px;">
+                        13670010906
+                        <span class="copy-phone" onclick="copyPhone(&#39;13670010906&#39;, event)" title="点击复制">📋</span>
+                        <a href="tel:13670010906" style="color:var(--primary); text-decoration:none; font-size:14px;" onclick="event.stopPropagation();">📞</a>
+                    </div>
+                    
+                    <div style="font-size:10px;color:#aaa;margin-top:3px;">🕐2026-05-14 03:28</div>
+                </td>
+                <td class="td-company">
+                    <div style="font-weight:500; margin-bottom:3px; display:flex; align-items:center; flex-wrap:wrap; gap:3px;">
+                        <span>深圳市鹏诚生物医药科技有限公司</span>
+                        <a href="https://www.riskbird.com/ent/%E6%B7%B1%E5%9C%B3%E5%B8%82%E9%B9%8F%E8%AF%9A%E7%94%9F%E7%89%A9%E5%8C%BB%E8%8D%AF%E7%A7%91%E6%8A%80%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8.html" target="_blank" class="riskbird-btn" onclick="event.stopPropagation();" title="风鸟查该企业" rel="noopener noreferrer">🐦</a>
+                    </div>
+                    <div style="display:flex;flex-wrap:wrap;gap:4px;margin-bottom:3px;">
+                        <span class="industry-tag">生物医药</span>
+                        <span class="industry-tag" style="background:#e8f5e9;color:#2e7d32;">小微企业</span>
+                        <span class="industry-tag" style="background:#e3f2fd;color:#1565c0;">主动开发</span>
+                    </div>
+                    <div style="font-size:11px;color:var(--text-secondary);margin-top:2px;" title="深圳市南山区科技园创新大道88号">📍 深圳市南山区科技园创新大道88号</div>
+                    <span class="notes-preview" title="在意中介，应该是需要钱的。" onclick="event.stopPropagation();viewDetail(&#39;c1778641511590&#39;)">📋 在意中介，应该是需要钱的。</span>
+                </td>
+                <td>
+                    <div class="amount" style="">—</div>
+                    <div style="font-size:12px; color:var(--text-secondary); margin-top:2px;">—</div>
+                </td>
+                <td>
+                    <div class="quick-edit-wrap">
+                        <span class="status status-init quick-edit-trigger" onclick="openQuickStatus(&#39;c1778641511590&#39;,this,event)" title="点击修改状态">🔵 初步接触</span>
+                    </div>
+                </td>
+                <td>
+                    <span style="font-size:12px;color:#ccc;">—</span>
+                </td>
+                <td>
+                    <div class="quick-edit-wrap">
+                        <div class="followup-date  quick-edit-trigger" onclick="openQuickFollowup(&#39;c1778641511590&#39;,this,event)" title="点击修改跟进时间">
+                            <span style="color:#ccc;">点击设置</span>
+                        </div>
+                        <div style="font-size:11px;color:#ccc;margin-top:3px;cursor:pointer;" onclick="openQuickReminder(&#39;c1778641511590&#39;,this,event)" title="点击设置提醒">+提醒</div>
+                    </div>
+                </td>
+                <td>
+                    <div class="actions">
+                        <button class="btn btn-outline btn-sm" onclick="event.stopPropagation(); editCustomer(&#39;c1778641511590&#39;)" title="编辑">✏️</button>
+                        <button class="btn btn-danger btn-sm" onclick="event.stopPropagation(); deleteCustomer(&#39;c1778641511590&#39;); return false;" title="删除" type="button">🗑️</button>
+                    </div>
+                    
+                </td>
+            </tr><tr class="" onclick="viewDetail(&#39;c1778641895151&#39;)" style="cursor:pointer;">
+                <td class="td-name">
+                    <div style="font-weight:600; margin-bottom:2px;">刘宁</div>
+                    <div style="font-size:12px; color:var(--text-secondary); display:flex; align-items:center; gap:4px;">
+                        18600030790
+                        <span class="copy-phone" onclick="copyPhone(&#39;18600030790&#39;, event)" title="点击复制">📋</span>
+                        <a href="tel:18600030790" style="color:var(--primary); text-decoration:none; font-size:14px;" onclick="event.stopPropagation();">📞</a>
+                    </div>
+                    
+                    <div style="font-size:10px;color:#aaa;margin-top:3px;">🕐2026-05-15 00:58</div>
+                </td>
+                <td class="td-company">
+                    <div style="font-weight:500; margin-bottom:3px; display:flex; align-items:center; flex-wrap:wrap; gap:3px;">
+                        <span>深科泰达科技（深圳）有限公司</span>
+                        <a href="https://www.riskbird.com/ent/%E6%B7%B1%E7%A7%91%E6%B3%B0%E8%BE%BE%E7%A7%91%E6%8A%80%EF%BC%88%E6%B7%B1%E5%9C%B3%EF%BC%89%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8.html" target="_blank" class="riskbird-btn" onclick="event.stopPropagation();" title="风鸟查该企业" rel="noopener noreferrer">🐦</a>
+                    </div>
+                    <div style="display:flex;flex-wrap:wrap;gap:4px;margin-bottom:3px;">
+                        <span class="industry-tag">计算机</span>
+                        <span class="industry-tag" style="background:#e8f5e9;color:#2e7d32;">小微企业</span>
+                        <span class="industry-tag" style="background:#e3f2fd;color:#1565c0;">主动开发</span>
+                    </div>
+                    <div style="font-size:11px;color:var(--text-secondary);margin-top:2px;" title="深圳市龙岗区龙城街道黄阁坑社区黄阁北路475号天安数码城创业园1号厂房B604-28">📍 深圳市龙岗区龙城街道黄阁坑社区黄阁北…</div>
+                    <span class="notes-preview" title="需要是需要，但是没什么时间来处理。也会在意中介身份，" onclick="event.stopPropagation();viewDetail(&#39;c1778641895151&#39;)">📋 需要是需要，但是没什么时间来处理。也会在意中介身份，</span>
+                </td>
+                <td>
+                    <div class="amount" style="">—</div>
+                    <div style="font-size:12px; color:var(--text-secondary); margin-top:2px;">—</div>
+                </td>
+                <td>
+                    <div class="quick-edit-wrap">
+                        <span class="status status-init quick-edit-trigger" onclick="openQuickStatus(&#39;c1778641895151&#39;,this,event)" title="点击修改状态">🔵 初步接触</span>
+                    </div>
+                </td>
+                <td>
+                    <span style="font-size:12px;color:#ccc;">—</span>
+                </td>
+                <td>
+                    <div class="quick-edit-wrap">
+                        <div class="followup-date  quick-edit-trigger" onclick="openQuickFollowup(&#39;c1778641895151&#39;,this,event)" title="点击修改跟进时间">
+                            <span style="color:#ccc;">点击设置</span>
+                        </div>
+                        <div style="font-size:11px;color:#ccc;margin-top:3px;cursor:pointer;" onclick="openQuickReminder(&#39;c1778641895151&#39;,this,event)" title="点击设置提醒">+提醒</div>
+                    </div>
+                </td>
+                <td>
+                    <div class="actions">
+                        <button class="btn btn-outline btn-sm" onclick="event.stopPropagation(); editCustomer(&#39;c1778641895151&#39;)" title="编辑">✏️</button>
+                        <button class="btn btn-danger btn-sm" onclick="event.stopPropagation(); deleteCustomer(&#39;c1778641895151&#39;); return false;" title="删除" type="button">🗑️</button>
+                    </div>
+                    
+                </td>
+            </tr><tr class="" onclick="viewDetail(&#39;c1778654636208&#39;)" style="cursor:pointer;">
+                <td class="td-name">
+                    <div style="font-weight:600; margin-bottom:2px;">廖明</div>
+                    <div style="font-size:12px; color:var(--text-secondary); display:flex; align-items:center; gap:4px;">
+                        13825210635
+                        <span class="copy-phone" onclick="copyPhone(&#39;13825210635&#39;, event)" title="点击复制">📋</span>
+                        <a href="tel:13825210635" style="color:var(--primary); text-decoration:none; font-size:14px;" onclick="event.stopPropagation();">📞</a>
+                    </div>
+                    
+                    <div style="font-size:10px;color:#aaa;margin-top:3px;">🕐2026-05-13 06:43</div>
+                </td>
+                <td class="td-company">
+                    <div style="font-weight:500; margin-bottom:3px; display:flex; align-items:center; flex-wrap:wrap; gap:3px;">
+                        <span>深圳市华广安科技发展有限公司</span>
+                        <a href="https://www.riskbird.com/ent/%E6%B7%B1%E5%9C%B3%E5%B8%82%E5%8D%8E%E5%B9%BF%E5%AE%89%E7%A7%91%E6%8A%80%E5%8F%91%E5%B1%95%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8.html" target="_blank" class="riskbird-btn" onclick="event.stopPropagation();" title="风鸟查该企业" rel="noopener noreferrer">🐦</a>
+                    </div>
+                    <div style="display:flex;flex-wrap:wrap;gap:4px;margin-bottom:3px;">
+                        <span class="industry-tag">制造业</span>
+                        <span class="industry-tag" style="background:#e8f5e9;color:#2e7d32;">小微企业</span>
+                        <span class="industry-tag" style="background:#e3f2fd;color:#1565c0;">主动开发</span>
+                    </div>
+                    <div style="font-size:11px;color:var(--text-secondary);margin-top:2px;" title="深圳市龙岗区平湖街道华南城五号交易广场A座1508">📍 深圳市龙岗区平湖街道华南城五号交易广…</div>
+                    <span class="notes-preview" title="说暂时不需要 还没通过微信申请" onclick="event.stopPropagation();viewDetail(&#39;c1778654636208&#39;)">📋 说暂时不需要 还没通过微信申请</span>
+                </td>
+                <td>
+                    <div class="amount" style="">—</div>
+                    <div style="font-size:12px; color:var(--text-secondary); margin-top:2px;">—</div>
+                </td>
+                <td>
+                    <div class="quick-edit-wrap">
+                        <span class="status status-init quick-edit-trigger" onclick="openQuickStatus(&#39;c1778654636208&#39;,this,event)" title="点击修改状态">🔵 初步接触</span>
+                    </div>
+                </td>
+                <td>
+                    <span style="font-size:12px;color:#ccc;">—</span>
+                </td>
+                <td>
+                    <div class="quick-edit-wrap">
+                        <div class="followup-date  quick-edit-trigger" onclick="openQuickFollowup(&#39;c1778654636208&#39;,this,event)" title="点击修改跟进时间">
+                            <span style="color:#ccc;">点击设置</span>
+                        </div>
+                        <div style="font-size:11px;color:#ccc;margin-top:3px;cursor:pointer;" onclick="openQuickReminder(&#39;c1778654636208&#39;,this,event)" title="点击设置提醒">+提醒</div>
+                    </div>
+                </td>
+                <td>
+                    <div class="actions">
+                        <button class="btn btn-outline btn-sm" onclick="event.stopPropagation(); editCustomer(&#39;c1778654636208&#39;)" title="编辑">✏️</button>
+                        <button class="btn btn-danger btn-sm" onclick="event.stopPropagation(); deleteCustomer(&#39;c1778654636208&#39;); return false;" title="删除" type="button">🗑️</button>
+                    </div>
+                    
+                </td>
+            </tr><tr class="" onclick="viewDetail(&#39;c1778659171241&#39;)" style="cursor:pointer;">
+                <td class="td-name">
+                    <div style="font-weight:600; margin-bottom:2px;">谢洁琼</div>
+                    <div style="font-size:12px; color:var(--text-secondary); display:flex; align-items:center; gap:4px;">
+                        13380999083
+                        <span class="copy-phone" onclick="copyPhone(&#39;13380999083&#39;, event)" title="点击复制">📋</span>
+                        <a href="tel:13380999083" style="color:var(--primary); text-decoration:none; font-size:14px;" onclick="event.stopPropagation();">📞</a>
+                    </div>
+                    
+                    <div style="font-size:10px;color:#aaa;margin-top:3px;">🕐2026-05-13 07:59</div>
+                </td>
+                <td class="td-company">
+                    <div style="font-weight:500; margin-bottom:3px; display:flex; align-items:center; flex-wrap:wrap; gap:3px;">
+                        <span>深圳市爱品儿科技有限公司</span>
+                        <a href="https://www.riskbird.com/ent/%E6%B7%B1%E5%9C%B3%E5%B8%82%E7%88%B1%E5%93%81%E5%84%BF%E7%A7%91%E6%8A%80%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8.html" target="_blank" class="riskbird-btn" onclick="event.stopPropagation();" title="风鸟查该企业" rel="noopener noreferrer">🐦</a>
+                    </div>
+                    <div style="display:flex;flex-wrap:wrap;gap:4px;margin-bottom:3px;">
+                        <span class="industry-tag">贸易/批发</span>
+                        <span class="industry-tag" style="background:#e8f5e9;color:#2e7d32;">小微企业</span>
+                        
+                    </div>
+                    <div style="font-size:11px;color:var(--text-secondary);margin-top:2px;" title="深圳市龙岗区坂田街道南坑社区五和大道（南）2号万科星火8栋1层801F">📍 深圳市龙岗区坂田街道南坑社区五和大道…</div>
+                    
+                </td>
+                <td>
+                    <div class="amount" style="">—</div>
+                    <div style="font-size:12px; color:var(--text-secondary); margin-top:2px;">—</div>
+                </td>
+                <td>
+                    <div class="quick-edit-wrap">
+                        <span class="status status-init quick-edit-trigger" onclick="openQuickStatus(&#39;c1778659171241&#39;,this,event)" title="点击修改状态">🔵 初步接触</span>
+                    </div>
+                </td>
+                <td>
+                    <div style="font-size:12px;color:var(--text-secondary);" title="暂时不方便说太多，加微信，发方案">
+                        <div style="font-size:11px;color:#999;margin-bottom:2px;">2026/5/13</div>
+                        <div style="color:var(--text);">📞 电话 暂时不方便说太多，加微信，发方案</div>
+                    </div>
+                </td>
+                <td>
+                    <div class="quick-edit-wrap">
+                        <div class="followup-date  quick-edit-trigger" onclick="openQuickFollowup(&#39;c1778659171241&#39;,this,event)" title="点击修改跟进时间">
+                            <span style="color:#ccc;">点击设置</span>
+                        </div>
+                        <div style="font-size:11px;color:#ccc;margin-top:3px;cursor:pointer;" onclick="openQuickReminder(&#39;c1778659171241&#39;,this,event)" title="点击设置提醒">+提醒</div>
+                    </div>
+                </td>
+                <td>
+                    <div class="actions">
+                        <button class="btn btn-outline btn-sm" onclick="event.stopPropagation(); editCustomer(&#39;c1778659171241&#39;)" title="编辑">✏️</button>
+                        <button class="btn btn-danger btn-sm" onclick="event.stopPropagation(); deleteCustomer(&#39;c1778659171241&#39;); return false;" title="删除" type="button">🗑️</button>
+                    </div>
+                    
+                </td>
+            </tr><tr class="" onclick="viewDetail(&#39;c1778728319466&#39;)" style="cursor:pointer;">
+                <td class="td-name">
+                    <div style="font-weight:600; margin-bottom:2px;">王岩嘉</div>
+                    <div style="font-size:12px; color:var(--text-secondary); display:flex; align-items:center; gap:4px;">
+                        13510190603
+                        <span class="copy-phone" onclick="copyPhone(&#39;13510190603&#39;, event)" title="点击复制">📋</span>
+                        <a href="tel:13510190603" style="color:var(--primary); text-decoration:none; font-size:14px;" onclick="event.stopPropagation();">📞</a>
+                    </div>
+                    <div style="margin-top:3px;display:flex;flex-wrap:wrap;gap:2px;"><span style="display:inline-block;padding:2px 6px;border-radius:4px;font-size:10px;font-weight:600;margin-right:3px;margin-top:2px;background:#e3f2fd;color:#1565c0;border:1px solid #bbdefb;">👍 B级</span></div>
+                    <div style="font-size:10px;color:#aaa;margin-top:3px;">🕐2026-05-14 08:42</div>
+                </td>
+                <td class="td-company">
+                    <div style="font-weight:500; margin-bottom:3px; display:flex; align-items:center; flex-wrap:wrap; gap:3px;">
+                        <span>深圳市志德机电科技有限公司</span>
+                        <a href="https://www.riskbird.com/ent/%E6%B7%B1%E5%9C%B3%E5%B8%82%E5%BF%97%E5%BE%B7%E6%9C%BA%E7%94%B5%E7%A7%91%E6%8A%80%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8.html" target="_blank" class="riskbird-btn" onclick="event.stopPropagation();" title="风鸟查该企业" rel="noopener noreferrer">🐦</a>
+                    </div>
+                    <div style="display:flex;flex-wrap:wrap;gap:4px;margin-bottom:3px;">
+                        <span class="industry-tag">贸易/批发</span>
+                        <span class="industry-tag" style="background:#e8f5e9;color:#2e7d32;">小微企业</span>
+                        
+                    </div>
+                    <div style="font-size:11px;color:var(--text-secondary);margin-top:2px;" title="深圳市宝安区西乡街道劳动社区名优采购中心B座2层242号">📍 深圳市宝安区西乡街道劳动社区名优采购…</div>
+                    <span class="notes-preview" title="开票8000 名下没有贷款！不愿意接受中介，一点中介都不行。贸易" onclick="event.stopPropagation();viewDetail(&#39;c1778728319466&#39;)">📋 开票8000 名下没有贷款！不愿意接受中介，一点中介都不行。…</span>
+                </td>
+                <td>
+                    <div class="amount" style="color:var(--primary);">¥300万</div>
+                    <div style="font-size:12px; color:var(--text-secondary); margin-top:2px;">—</div>
+                </td>
+                <td>
+                    <div class="quick-edit-wrap">
+                        <span class="status status-init quick-edit-trigger" onclick="openQuickStatus(&#39;c1778728319466&#39;,this,event)" title="点击修改状态">🔵 初步接触</span>
+                    </div>
+                </td>
+                <td>
+                    <div style="font-size:12px;color:var(--text-secondary);" title="不想跟中介合作，年底需要3-500万">
+                        <div style="font-size:11px;color:#999;margin-bottom:2px;">2026-05-14 16:18</div>
+                        <div style="color:var(--text);">📞 电话 不想跟中介合作，年底需要3-500万</div>
+                    </div>
+                </td>
+                <td>
+                    <div class="quick-edit-wrap">
+                        <div class="followup-date  quick-edit-trigger" onclick="openQuickFollowup(&#39;c1778728319466&#39;,this,event)" title="点击修改跟进时间">
+                            <span style="color:#ccc;">点击设置</span>
+                        </div>
+                        <div style="font-size:11px;color:var(--text-secondary);margin-top:3px;" onclick="openQuickReminder(&#39;c1778728319466&#39;,this,event)" title="提醒时间">
+                            🔔 05-14 15:22
+                        </div>
+                    </div>
+                </td>
+                <td>
+                    <div class="actions">
+                        <button class="btn btn-outline btn-sm" onclick="event.stopPropagation(); editCustomer(&#39;c1778728319466&#39;)" title="编辑">✏️</button>
+                        <button class="btn btn-danger btn-sm" onclick="event.stopPropagation(); deleteCustomer(&#39;c1778728319466&#39;); return false;" title="删除" type="button">🗑️</button>
+                    </div>
+                    
+                </td>
+            </tr><tr class="" onclick="viewDetail(&#39;c1778748198275&#39;)" style="cursor:pointer;">
+                <td class="td-name">
+                    <div style="font-weight:600; margin-bottom:2px;">陈永洪</div>
+                    <div style="font-size:12px; color:var(--text-secondary); display:flex; align-items:center; gap:4px;">
+                        13828851568
+                        <span class="copy-phone" onclick="copyPhone(&#39;13828851568&#39;, event)" title="点击复制">📋</span>
+                        <a href="tel:13828851568" style="color:var(--primary); text-decoration:none; font-size:14px;" onclick="event.stopPropagation();">📞</a>
+                    </div>
+                    
+                    <div style="font-size:10px;color:#aaa;margin-top:3px;">🕐2026-05-14 08:46</div>
+                </td>
+                <td class="td-company">
+                    <div style="font-weight:500; margin-bottom:3px; display:flex; align-items:center; flex-wrap:wrap; gap:3px;">
+                        <span>深圳市永兴祥实业发展有限公司</span>
+                        <a href="https://www.riskbird.com/ent/%E6%B7%B1%E5%9C%B3%E5%B8%82%E6%B0%B8%E5%85%B4%E7%A5%A5%E5%AE%9E%E4%B8%9A%E5%8F%91%E5%B1%95%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8.html" target="_blank" class="riskbird-btn" onclick="event.stopPropagation();" title="风鸟查该企业" rel="noopener noreferrer">🐦</a>
+                    </div>
+                    <div style="display:flex;flex-wrap:wrap;gap:4px;margin-bottom:3px;">
+                        <span class="industry-tag">制造业</span>
+                        <span class="industry-tag" style="background:#e8f5e9;color:#2e7d32;">小微企业</span>
+                        
+                    </div>
+                    <div style="font-size:11px;color:var(--text-secondary);margin-top:2px;" title="深圳市福田区香蜜湖街道竹林社区紫竹七道17号求是大厦西座1911">📍 深圳市福田区香蜜湖街道竹林社区紫竹七…</div>
+                    <span class="notes-preview" title="陶瓷品制造行业" onclick="event.stopPropagation();viewDetail(&#39;c1778748198275&#39;)">📋 陶瓷品制造行业</span>
+                </td>
+                <td>
+                    <div class="amount" style="">—</div>
+                    <div style="font-size:12px; color:var(--text-secondary); margin-top:2px;">—</div>
+                </td>
+                <td>
+                    <div class="quick-edit-wrap">
+                        <span class="status status-init quick-edit-trigger" onclick="openQuickStatus(&#39;c1778748198275&#39;,this,event)" title="点击修改状态">🔵 初步接触</span>
+                    </div>
+                </td>
+                <td>
+                    <div style="font-size:12px;color:var(--text-secondary);" title="在开会，先加微信">
+                        <div style="font-size:11px;color:#999;margin-bottom:2px;">2026-05-14 16:44</div>
+                        <div style="color:var(--text);">📞 电话 在开会，先加微信</div>
+                    </div>
+                </td>
+                <td>
+                    <div class="quick-edit-wrap">
+                        <div class="followup-date  quick-edit-trigger" onclick="openQuickFollowup(&#39;c1778748198275&#39;,this,event)" title="点击修改跟进时间">
+                            <span style="color:#ccc;">点击设置</span>
+                        </div>
+                        <div style="font-size:11px;color:#ccc;margin-top:3px;cursor:pointer;" onclick="openQuickReminder(&#39;c1778748198275&#39;,this,event)" title="点击设置提醒">+提醒</div>
+                    </div>
+                </td>
+                <td>
+                    <div class="actions">
+                        <button class="btn btn-outline btn-sm" onclick="event.stopPropagation(); editCustomer(&#39;c1778748198275&#39;)" title="编辑">✏️</button>
+                        <button class="btn btn-danger btn-sm" onclick="event.stopPropagation(); deleteCustomer(&#39;c1778748198275&#39;); return false;" title="删除" type="button">🗑️</button>
+                    </div>
+                    
+                </td>
+            </tr><tr class="" onclick="viewDetail(&#39;c1778750650374&#39;)" style="cursor:pointer;">
+                <td class="td-name">
+                    <div style="font-weight:600; margin-bottom:2px;">曾德林</div>
+                    <div style="font-size:12px; color:var(--text-secondary); display:flex; align-items:center; gap:4px;">
+                        13760348763
+                        <span class="copy-phone" onclick="copyPhone(&#39;13760348763&#39;, event)" title="点击复制">📋</span>
+                        <a href="tel:13760348763" style="color:var(--primary); text-decoration:none; font-size:14px;" onclick="event.stopPropagation();">📞</a>
+                    </div>
+                    
+                    <div style="font-size:10px;color:#aaa;margin-top:3px;">🕐2026-05-14 09:28</div>
+                </td>
+                <td class="td-company">
+                    <div style="font-weight:500; margin-bottom:3px; display:flex; align-items:center; flex-wrap:wrap; gap:3px;">
+                        <span>深圳市冷鲜达物流有限公司</span>
+                        <a href="https://www.riskbird.com/ent/%E6%B7%B1%E5%9C%B3%E5%B8%82%E5%86%B7%E9%B2%9C%E8%BE%BE%E7%89%A9%E6%B5%81%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8.html" target="_blank" class="riskbird-btn" onclick="event.stopPropagation();" title="风鸟查该企业" rel="noopener noreferrer">🐦</a>
+                    </div>
+                    <div style="display:flex;flex-wrap:wrap;gap:4px;margin-bottom:3px;">
+                        <span class="industry-tag">物流/运输</span>
+                        <span class="industry-tag" style="background:#e8f5e9;color:#2e7d32;">小微企业</span>
+                        
+                    </div>
+                    <div style="font-size:11px;color:var(--text-secondary);margin-top:2px;" title="深圳市南山区粤海街道科技园社区科苑路16号东方科技大厦2578">📍 深圳市南山区粤海街道科技园社区科苑路…</div>
+                    <span class="notes-preview" title="暂时不需要，看能不能加上微信" onclick="event.stopPropagation();viewDetail(&#39;c1778750650374&#39;)">📋 暂时不需要，看能不能加上微信</span>
+                </td>
+                <td>
+                    <div class="amount" style="">—</div>
+                    <div style="font-size:12px; color:var(--text-secondary); margin-top:2px;">—</div>
+                </td>
+                <td>
+                    <div class="quick-edit-wrap">
+                        <span class="status status-init quick-edit-trigger" onclick="openQuickStatus(&#39;c1778750650374&#39;,this,event)" title="点击修改状态">🔵 初步接触</span>
+                    </div>
+                </td>
+                <td>
+                    <span style="font-size:12px;color:#ccc;">—</span>
+                </td>
+                <td>
+                    <div class="quick-edit-wrap">
+                        <div class="followup-date  quick-edit-trigger" onclick="openQuickFollowup(&#39;c1778750650374&#39;,this,event)" title="点击修改跟进时间">
+                            <span style="color:#ccc;">点击设置</span>
+                        </div>
+                        <div style="font-size:11px;color:#ccc;margin-top:3px;cursor:pointer;" onclick="openQuickReminder(&#39;c1778750650374&#39;,this,event)" title="点击设置提醒">+提醒</div>
+                    </div>
+                </td>
+                <td>
+                    <div class="actions">
+                        <button class="btn btn-outline btn-sm" onclick="event.stopPropagation(); editCustomer(&#39;c1778750650374&#39;)" title="编辑">✏️</button>
+                        <button class="btn btn-danger btn-sm" onclick="event.stopPropagation(); deleteCustomer(&#39;c1778750650374&#39;); return false;" title="删除" type="button">🗑️</button>
+                    </div>
+                    
+                </td>
+            </tr><tr class="" onclick="viewDetail(&#39;c1778751471822&#39;)" style="cursor:pointer;">
+                <td class="td-name">
+                    <div style="font-weight:600; margin-bottom:2px;">邵凯乐</div>
+                    <div style="font-size:12px; color:var(--text-secondary); display:flex; align-items:center; gap:4px;">
+                        13902931585
+                        <span class="copy-phone" onclick="copyPhone(&#39;13902931585&#39;, event)" title="点击复制">📋</span>
+                        <a href="tel:13902931585" style="color:var(--primary); text-decoration:none; font-size:14px;" onclick="event.stopPropagation();">📞</a>
+                    </div>
+                    
+                    <div style="font-size:10px;color:#aaa;margin-top:3px;">🕐2026-05-14 09:37</div>
+                </td>
+                <td class="td-company">
+                    <div style="font-weight:500; margin-bottom:3px; display:flex; align-items:center; flex-wrap:wrap; gap:3px;">
+                        <span>深圳市杰创志联科技有限公司</span>
+                        <a href="https://www.riskbird.com/ent/%E6%B7%B1%E5%9C%B3%E5%B8%82%E6%9D%B0%E5%88%9B%E5%BF%97%E8%81%94%E7%A7%91%E6%8A%80%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8.html" target="_blank" class="riskbird-btn" onclick="event.stopPropagation();" title="风鸟查该企业" rel="noopener noreferrer">🐦</a>
+                    </div>
+                    <div style="display:flex;flex-wrap:wrap;gap:4px;margin-bottom:3px;">
+                        <span class="industry-tag">贸易/批发</span>
+                        <span class="industry-tag" style="background:#e8f5e9;color:#2e7d32;">小微企业</span>
+                        
+                    </div>
+                    <div style="font-size:11px;color:var(--text-secondary);margin-top:2px;" title="深圳市南山区麒麟路金龙工业城1号厂房7层705B">📍 深圳市南山区麒麟路金龙工业城1号厂房…</div>
+                    <span class="notes-preview" title="想要银行，看通不通过微信" onclick="event.stopPropagation();viewDetail(&#39;c1778751471822&#39;)">📋 想要银行，看通不通过微信</span>
+                </td>
+                <td>
+                    <div class="amount" style="">—</div>
+                    <div style="font-size:12px; color:var(--text-secondary); margin-top:2px;">—</div>
+                </td>
+                <td>
+                    <div class="quick-edit-wrap">
+                        <span class="status status-init quick-edit-trigger" onclick="openQuickStatus(&#39;c1778751471822&#39;,this,event)" title="点击修改状态">🔵 初步接触</span>
+                    </div>
+                </td>
+                <td>
+                    <span style="font-size:12px;color:#ccc;">—</span>
+                </td>
+                <td>
+                    <div class="quick-edit-wrap">
+                        <div class="followup-date  quick-edit-trigger" onclick="openQuickFollowup(&#39;c1778751471822&#39;,this,event)" title="点击修改跟进时间">
+                            <span style="color:#ccc;">点击设置</span>
+                        </div>
+                        <div style="font-size:11px;color:#ccc;margin-top:3px;cursor:pointer;" onclick="openQuickReminder(&#39;c1778751471822&#39;,this,event)" title="点击设置提醒">+提醒</div>
+                    </div>
+                </td>
+                <td>
+                    <div class="actions">
+                        <button class="btn btn-outline btn-sm" onclick="event.stopPropagation(); editCustomer(&#39;c1778751471822&#39;)" title="编辑">✏️</button>
+                        <button class="btn btn-danger btn-sm" onclick="event.stopPropagation(); deleteCustomer(&#39;c1778751471822&#39;); return false;" title="删除" type="button">🗑️</button>
+                    </div>
+                    
+                </td>
+            </tr><tr class="" onclick="viewDetail(&#39;c3&#39;)" style="cursor:pointer;">
+                <td class="td-name">
+                    <div style="font-weight:600; margin-bottom:2px;">陈晓东</div>
+                    <div style="font-size:12px; color:var(--text-secondary); display:flex; align-items:center; gap:4px;">
+                        13700137003
+                        <span class="copy-phone" onclick="copyPhone(&#39;13700137003&#39;, event)" title="点击复制">📋</span>
+                        <a href="tel:13700137003" style="color:var(--primary); text-decoration:none; font-size:14px;" onclick="event.stopPropagation();">📞</a>
+                    </div>
+                    <div style="margin-top:3px;display:flex;flex-wrap:wrap;gap:2px;"><span style="display:inline-block;padding:2px 6px;border-radius:4px;font-size:10px;font-weight:600;margin-right:3px;margin-top:2px;background:#e3f2fd;color:#1565c0;border:1px solid #bbdefb;">👍 B级</span><span style="display:inline-block;padding:2px 6px;border-radius:4px;font-size:10px;font-weight:600;margin-right:3px;margin-top:2px;background:#e8f5e9;color:#1b5e20;border:1px solid #a5d6a7;">🎉 已放款</span></div>
+                    <div style="font-size:10px;color:#aaa;margin-top:3px;">🕐2026-04-10 12:00</div>
+                </td>
+                <td class="td-company">
+                    <div style="font-weight:500; margin-bottom:3px; display:flex; align-items:center; flex-wrap:wrap; gap:3px;">
+                        <span>广州东昇贸易有限公司</span>
+                        <a href="https://www.riskbird.com/ent/%E5%B9%BF%E5%B7%9E%E4%B8%9C%E6%98%87%E8%B4%B8%E6%98%93%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8.html" target="_blank" class="riskbird-btn" onclick="event.stopPropagation();" title="风鸟查该企业" rel="noopener noreferrer">🐦</a>
+                    </div>
+                    <div style="display:flex;flex-wrap:wrap;gap:4px;margin-bottom:3px;">
+                        <span class="industry-tag">贸易/批发</span>
+                        
+                        <span class="industry-tag" style="background:#e3f2fd;color:#1565c0;">同行转介</span>
+                    </div>
+                    <div style="font-size:11px;color:var(--text-secondary);margin-top:2px;" title="广州市天河区珠江新城">📍 广州市天河区珠江新城</div>
+                    <span class="notes-preview" title="已成功放款200万，客户满意。后续可以推荐新客户。" onclick="event.stopPropagation();viewDetail(&#39;c3&#39;)">📋 已成功放款200万，客户满意。后续可以推荐新客户。</span>
+                </td>
+                <td>
+                    <div class="amount" style="color:var(--primary);">¥200万</div>
+                    <div style="font-size:12px; color:var(--text-secondary); margin-top:2px;">信用贷款</div>
+                </td>
+                <td>
+                    <div class="quick-edit-wrap">
+                        <span class="status status-loaned quick-edit-trigger" onclick="openQuickStatus(&#39;c3&#39;,this,event)" title="点击修改状态">✅ 已放款</span>
+                    </div>
+                </td>
+                <td>
+                    <div style="font-size:12px;color:var(--text-secondary);" title="✅ 成功放款200万！">
+                        <div style="font-size:11px;color:#999;margin-bottom:2px;">2026-04-10 12:00</div>
+                        <div style="color:var(--text);">✅ 结果 ✅ 成功放款200万！</div>
+                    </div>
+                </td>
+                <td>
+                    <div class="quick-edit-wrap">
+                        <div class="followup-date  quick-edit-trigger" onclick="openQuickFollowup(&#39;c3&#39;,this,event)" title="点击修改跟进时间">
+                            <span style="color:#ccc;">点击设置</span>
+                        </div>
+                        <div style="font-size:11px;color:#ccc;margin-top:3px;cursor:pointer;" onclick="openQuickReminder(&#39;c3&#39;,this,event)" title="点击设置提醒">+提醒</div>
+                    </div>
+                </td>
+                <td>
+                    <div class="actions">
+                        <button class="btn btn-outline btn-sm" onclick="event.stopPropagation(); editCustomer(&#39;c3&#39;)" title="编辑">✏️</button>
+                        <button class="btn btn-danger btn-sm" onclick="event.stopPropagation(); deleteCustomer(&#39;c3&#39;); return false;" title="删除" type="button">🗑️</button>
+                    </div>
+                    
+                </td>
+            </tr></tbody>
                 </table>
             </div>
             <div class="empty-state" id="emptyState" style="display:none;">
@@ -541,6 +1234,7 @@
                     <div class="form-grid">
                         <div class="form-group"><label>客户姓名 <span style="color:var(--danger);">*</span></label><input type="text" id="fName" placeholder="如：张总" required=""></div>
                         <div class="form-group"><label>联系电话</label><input type="text" id="fPhone" placeholder="手机号"></div>
+                        <div class="form-group"><label>微信号</label><input type="text" id="fWechat" placeholder="客户微信号"></div>
                         <div class="form-group"><label>公司名称</label><input type="text" id="fCompany" placeholder="公司全称"></div>
                         <div class="form-group"><label>公司地址</label><input type="text" id="fAddress" placeholder="如：深圳市南山区科技园"></div>
                         <div class="form-group">
@@ -658,12 +1352,23 @@
     <div class="modal-overlay" id="optionsModal">
         <div class="modal" style="width:520px;">
             <div class="modal-header">
-                <h2>⚙️ 选项管理</h2>
+                <h2>⚙️ 设置</h2>
                 <button class="modal-close" onclick="closeOptionsModal()">✕</button>
             </div>
             <div class="modal-body" id="optionsBody">
+                <!-- 数据管理 -->
+                <div style="margin-bottom:16px;padding:14px;background:#f8f9fa;border-radius:10px;">
+                    <div style="font-size:13px;font-weight:600;margin-bottom:10px;">📦 数据管理</div>
+                    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                        <button class="btn btn-outline btn-sm" onclick="if(confirm('💾 确认备份客户数据？'))exportData()" style="background:#07c160;color:white;border-color:#07c160;">💾 备份数据</button>
+                        <button class="btn btn-outline btn-sm" onclick="document.getElementById('importFileInput').click()">📥 恢复数据</button>
+                        <button class="btn btn-outline btn-sm" onclick="document.getElementById('importExcelInput').click()">📊 Excel导入</button>
+                    </div>
+                    <div style="font-size:11px;color:#999;margin-top:8px;" id="backupStatus"></div>
+                </div>
+                <!-- 分类管理 -->
                 <div style="margin-bottom:16px;">
-                    <div style="font-size:13px;font-weight:600;margin-bottom:8px;">选择要管理的分类：</div>
+                    <div style="font-size:13px;font-weight:600;margin-bottom:8px;">📋 分类管理</div>
                     <div style="display:flex;gap:8px;flex-wrap:wrap;">
                         <button class="btn btn-outline btn-sm" id="optTab-industry" onclick="switchOptionTab('industry')">所属行业</button>
                         <button class="btn btn-outline btn-sm" id="optTab-loanType" onclick="switchOptionTab('loanType')">融资类型</button>
@@ -711,27 +1416,27 @@
             </div>
             <div class="modal-body" id="detailBody">
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
-            <div style="background:#f8f9fa;border-radius:10px;padding:14px;"><div style="font-size:12px;color:var(--text-secondary);">客户姓名</div><div class="detail-field" id="detailField_name" onclick="makeEditable('name','马辉','text')" style="font-weight:600;font-size:15px;">马辉</div><span class="status status-init" style="margin-top:6px;">C级客户</span></div>
-            <div style="background:#f8f9fa;border-radius:10px;padding:14px;"><div style="font-size:12px;color:var(--text-secondary);">联系电话</div><div style="display:flex;align-items:center;gap:8px;"><span class="detail-field" id="detailField_phone" onclick="makeEditable('phone','13332980178','text')" style="font-weight:600;font-size:15px;">13332980178</span><a href="tel:13332980178" style="color:white;background:var(--primary);padding:4px 10px;border-radius:20px;font-size:12px;text-decoration:none;display:inline-flex;align-items:center;gap:4px;font-weight:500;">📞 拨打</a></div></div>
-            <div style="background:#f8f9fa;border-radius:10px;padding:14px;"><div style="font-size:12px;color:var(--text-secondary);">公司名称</div><div style="font-weight:600;display:flex;align-items:center;gap:6px;"><span class="detail-field" id="detailField_company" onclick="makeEditable('company','深圳市四方信达科技有限公司','text')">深圳市四方信达科技有限公司</span><a href="https://www.riskbird.com/ent/%E6%B7%B1%E5%9C%B3%E5%B8%82%E5%9B%9B%E6%96%B9%E4%BF%A1%E8%BE%BE%E7%A7%91%E6%8A%80%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8.html" target="_blank" style="display:inline-flex;align-items:center;gap:3px;color:var(--primary);text-decoration:none;font-size:12px;background:#e8f0fe;padding:2px 8px;border-radius:12px;" rel="noopener noreferrer">🐦 风鸟查询</a></div><div style="font-size:12px;color:var(--text-secondary);margin-top:2px;">贸易/批发</div></div>
-            <div style="background:#f8f9fa;border-radius:10px;padding:14px;"><div style="font-size:12px;color:var(--text-secondary);">公司地址</div><div class="detail-field" id="detailField_address" onclick="makeEditable('address','深圳市南山区西丽街道阳光社区阳光二路新健兴工业区2栋301','text')" style="font-weight:500;font-size:14px;">深圳市南山区西丽街道阳光社区阳光二路新健兴工业区2栋301</div></div>
-            <div style="background:#f8f9fa;border-radius:10px;padding:14px;"><div style="font-size:12px;color:var(--text-secondary);">企业类型</div><div class="detail-field" id="detailField_companyType" onclick="makeEditable('companyType','科创企业','select',{values:[" 专精特新","科创企业","高新企业","小巨人","小微企业"],includeEmpty:true})"="" style="font-weight:500;font-size:14px;">科创企业</div><div style="font-size:12px;color:var(--text-secondary);margin-top:2px;">行业: <span class="detail-field" id="detailField_industry" onclick="makeEditable('industry','贸易/批发','select',{values:[" 科技=" "互联网","制造业","贸易=" "批发","建筑=" "房地产","服务行业","物流=" "运输","其他","生物医药","计算机"],includeEmpty:true})"="">贸易/批发</span></div></div>
-            <div style="background:#f8f9fa;border-radius:10px;padding:14px;"><div style="font-size:12px;color:var(--text-secondary);">融资需求</div><div class="detail-field" id="detailField_amount" onclick="makeEditable('amount',200,'number')" style="font-weight:600;font-size:15px;">¥200万元</div><div style="font-size:12px;color:var(--text-secondary);margin-top:2px;">类型: <span class="detail-field" id="detailField_loanType" onclick="makeEditable('loanType','流动资金贷款','select',{values:[" 流动资金贷款","固定资产贷款","抵押贷款","信用贷款","供应链金融","股权融资","过桥资金","综合融资"],includeEmpty:true})"="">流动资金贷款</span></div><div style="font-size:12px;color:var(--text-secondary);margin-top:2px;">来源: <span class="detail-field" id="detailField_source" onclick="makeEditable('source','主动开发','select',{values:[" 老客户介绍","主动开发","平台获客","同行转介","其他"],includeEmpty:true})"="">主动开发</span></div></div>
-            <div style="background:#f8f9fa;border-radius:10px;padding:14px;"><div style="font-size:12px;color:var(--text-secondary);">当前状态</div><span class="detail-field" id="detailField_status" onclick="makeEditable('status','初步接触','select',{values:[" 初步接触","资料收集中","银行审批中","审批通过待放款","已放款","已拒绝","已流失"],includeEmpty:false})"=""><span class="status status-init">🔵 初步接触</span></span><div style="font-size:12px;color:var(--text-secondary);margin-top:4px;">评级: <span class="detail-field" id="detailField_rating" onclick="makeEditable('rating','C','select',{values:[" a","b","c","d"],includeEmpty:true})"="">C</span></div></div>
-            <div style="background:#f8f9fa;border-radius:10px;padding:14px;"><div style="font-size:12px;color:var(--text-secondary);">下次跟进</div><div class="detail-field" id="detailField_nextFollowup" onclick="makeEditable('nextFollowup','','datetime')" style="font-weight:600;">未设置</div></div>
-            <div style="background:#f8f9fa;border-radius:10px;padding:14px;"><div style="font-size:12px;color:var(--text-secondary);">⏰ 提醒时间</div><div class="detail-field" id="detailField_reminder" onclick="makeEditable('reminder','','datetime')" style="font-weight:600;">未设置</div></div>
+            <div style="background:#f8f9fa;border-radius:10px;padding:14px;"><div style="font-size:12px;color:var(--text-secondary);">客户姓名</div><div class="detail-field" id="detailField_name" onclick="makeEditable(&#39;name&#39;,&#39;马辉&#39;,&#39;text&#39;)" style="font-weight:600;font-size:15px;">马辉</div><span class="status status-init" style="margin-top:6px;">C级客户</span></div>
+            <div style="background:#f8f9fa;border-radius:10px;padding:14px;"><div style="font-size:12px;color:var(--text-secondary);">联系电话</div><div style="display:flex;align-items:center;gap:8px;"><span class="detail-field" id="detailField_phone" onclick="makeEditable(&#39;phone&#39;,&#39;13332980178&#39;,&#39;text&#39;)" style="font-weight:600;font-size:15px;">13332980178</span><a href="tel:13332980178" style="color:white;background:var(--primary);padding:4px 10px;border-radius:20px;font-size:12px;text-decoration:none;display:inline-flex;align-items:center;gap:4px;font-weight:500;">📞 拨打</a></div></div>
+            <div style="background:#f8f9fa;border-radius:10px;padding:14px;"><div style="font-size:12px;color:var(--text-secondary);">公司名称</div><div style="font-weight:600;display:flex;align-items:center;gap:6px;"><span class="detail-field" id="detailField_company" onclick="makeEditable(&#39;company&#39;,&#39;深圳市四方信达科技有限公司&#39;,&#39;text&#39;)">深圳市四方信达科技有限公司</span><a href="https://www.riskbird.com/ent/%E6%B7%B1%E5%9C%B3%E5%B8%82%E5%9B%9B%E6%96%B9%E4%BF%A1%E8%BE%BE%E7%A7%91%E6%8A%80%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8.html" target="_blank" style="display:inline-flex;align-items:center;gap:3px;color:var(--primary);text-decoration:none;font-size:12px;background:#e8f0fe;padding:2px 8px;border-radius:12px;" rel="noopener noreferrer">🐦 风鸟查询</a></div><div style="font-size:12px;color:var(--text-secondary);margin-top:2px;">贸易/批发</div></div>
+            <div style="background:#f8f9fa;border-radius:10px;padding:14px;"><div style="font-size:12px;color:var(--text-secondary);">公司地址</div><div class="detail-field" id="detailField_address" onclick="makeEditable(&#39;address&#39;,&#39;深圳市南山区西丽街道阳光社区阳光二路新健兴工业区2栋301&#39;,&#39;text&#39;)" style="font-weight:500;font-size:14px;">深圳市南山区西丽街道阳光社区阳光二路新健兴工业区2栋301</div></div>
+            <div style="background:#f8f9fa;border-radius:10px;padding:14px;"><div style="font-size:12px;color:var(--text-secondary);">企业类型</div><div class="detail-field" id="detailField_companyType" onclick="makeEditable(&#39;companyType&#39;,&#39;科创企业&#39;,&#39;select&#39;,{values:[" 专精特新","科创企业","高新企业","小巨人","小微企业"],includeempty:true})"="" style="font-weight:500;font-size:14px;">科创企业</div><div style="font-size:12px;color:var(--text-secondary);margin-top:2px;">行业: <span class="detail-field" id="detailField_industry" onclick="makeEditable(&#39;industry&#39;,&#39;贸易/批发&#39;,&#39;select&#39;,{values:[" 科技=" " 互联网","制造业","贸易=" " 批发","建筑=" " 房地产","服务行业","物流=" " 运输","其他","生物医药","计算机"],includeempty:true})"="">贸易/批发</span></div></div>
+            <div style="background:#f8f9fa;border-radius:10px;padding:14px;"><div style="font-size:12px;color:var(--text-secondary);">融资需求</div><div class="detail-field" id="detailField_amount" onclick="makeEditable(&#39;amount&#39;,200,&#39;number&#39;)" style="font-weight:600;font-size:15px;">¥200万元</div><div style="font-size:12px;color:var(--text-secondary);margin-top:2px;">类型: <span class="detail-field" id="detailField_loanType" onclick="makeEditable(&#39;loanType&#39;,&#39;流动资金贷款&#39;,&#39;select&#39;,{values:[" 流动资金贷款","固定资产贷款","抵押贷款","信用贷款","供应链金融","股权融资","过桥资金","综合融资"],includeempty:true})"="">流动资金贷款</span></div><div style="font-size:12px;color:var(--text-secondary);margin-top:2px;">来源: <span class="detail-field" id="detailField_source" onclick="makeEditable(&#39;source&#39;,&#39;主动开发&#39;,&#39;select&#39;,{values:[" 老客户介绍","主动开发","平台获客","同行转介","其他"],includeempty:true})"="">主动开发</span></div></div>
+            <div style="background:#f8f9fa;border-radius:10px;padding:14px;"><div style="font-size:12px;color:var(--text-secondary);">当前状态</div><span class="detail-field" id="detailField_status" onclick="makeEditable(&#39;status&#39;,&#39;初步接触&#39;,&#39;select&#39;,{values:[" 初步接触","资料收集中","银行审批中","审批通过待放款","已放款","已拒绝","已流失"],includeempty:false})"=""><span class="status status-init">🔵 初步接触</span></span><div style="font-size:12px;color:var(--text-secondary);margin-top:4px;">评级: <span class="detail-field" id="detailField_rating" onclick="makeEditable(&#39;rating&#39;,&#39;C&#39;,&#39;select&#39;,{values:[" a","b","c","d"],includeempty:true})"="">C</span></div></div>
+            <div style="background:#f8f9fa;border-radius:10px;padding:14px;"><div style="font-size:12px;color:var(--text-secondary);">下次跟进</div><div class="detail-field" id="detailField_nextFollowup" onclick="makeEditable(&#39;nextFollowup&#39;,&#39;&#39;,&#39;datetime&#39;)" style="font-weight:600;">未设置</div></div>
+            <div style="background:#f8f9fa;border-radius:10px;padding:14px;"><div style="font-size:12px;color:var(--text-secondary);">⏰ 提醒时间</div><div class="detail-field" id="detailField_reminder" onclick="makeEditable(&#39;reminder&#39;,&#39;&#39;,&#39;datetime&#39;)" style="font-weight:600;">未设置</div></div>
         </div>
-        <div style="margin-top:14px;background:#f8f9fa;border-radius:10px;padding:14px;"><div style="font-size:12px;color:var(--text-secondary);margin-bottom:4px;">📋 备注 <span style="font-size:11px;color:#999;">（点击编辑）</span></div><div class="detail-field" id="detailField_notes" onclick="makeEditable('notes','科技型企业，有安居房。房子抵押不了 征信之后查询了一次建行 目前管户行是龙华支行建行','textarea')" style="font-size:14px;line-height:1.6;white-space:pre-wrap;">科技型企业，有安居房。房子抵押不了 征信之后查询了一次建行 目前管户行是龙华支行建行</div></div>
+        <div style="margin-top:14px;background:#f8f9fa;border-radius:10px;padding:14px;"><div style="font-size:12px;color:var(--text-secondary);margin-bottom:4px;">📋 备注 <span style="font-size:11px;color:#999;">（点击编辑）</span></div><div class="detail-field" id="detailField_notes" onclick="makeEditable(&#39;notes&#39;,&#39;科技型企业，有安居房。房子抵押不了 征信之后查询了一次建行 目前管户行是龙华支行建行&#39;,&#39;textarea&#39;)" style="font-size:14px;line-height:1.6;white-space:pre-wrap;">科技型企业，有安居房。房子抵押不了 征信之后查询了一次建行 目前管户行是龙华支行建行</div></div>
         <div style="margin-top:14px;"><div style="font-size:13px;font-weight:600;margin-bottom:8px;">📎 附件资料（3个）</div><div style="display:flex;align-items:center;gap:10px;padding:10px 14px;background:#f8f9fa;border-radius:8px;margin-bottom:6px;">
                 <span style="font-size:22px;">📄</span>
                 <span style="flex:1;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;" title="四方信达企业信用报告202605(2).pdf">四方信达企业信用报告202605(2).pdf</span>
                 <span style="font-size:11px;color:var(--text-secondary);">183KB</span>
-                <button class="btn btn-outline btn-sm" onclick="downloadAttachmentById('c1778637396238','att_1778637357227_2cjt1')">打开</button>
+                <button class="btn btn-outline btn-sm" onclick="downloadAttachmentById(&#39;c1778637396238&#39;,&#39;att_1778637357227_2cjt1&#39;)">打开</button>
             </div><div style="display:flex;align-items:center;gap:10px;padding:10px 14px;background:#f8f9fa;border-radius:8px;margin-bottom:6px;">
                 <span style="font-size:22px;">📄</span>
                 <span style="flex:1;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;" title="个人征信报告2026-5-12(2).pdf">个人征信报告2026-5-12(2).pdf</span>
                 <span style="font-size:11px;color:var(--text-secondary);">32.9MB</span>
-                <button class="btn btn-outline btn-sm" onclick="downloadAttachmentById('c1778637396238','att_1778752759814_19b01')">打开</button>
+                <button class="btn btn-outline btn-sm" onclick="downloadAttachmentById(&#39;c1778637396238&#39;,&#39;att_1778752759814_19b01&#39;)">打开</button>
             </div><div style="display:flex;align-items:center;gap:10px;padding:10px 14px;background:#e8f4ff;border-radius:8px;margin-bottom:6px;">
                     <span style="font-size:22px;">🔗</span>
                     <a href="https://shuimui.szsmjr.com/index.html#/query/result?sn=ZZD20260506065041995048523" target="_blank" style="flex:1;font-size:13px;color:var(--primary);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;" title="https://shuimui.szsmjr.com/index.html#/query/result?sn=ZZD20260506065041995048523">https://shuimui.szsmjr.com/index.html#/query/result?sn=ZZD20260506065041995048523</a>
@@ -785,8 +1490,24 @@
 </div>
 
 <script>
+// ========== SOP提醒规则（必须在所有函数之前定义） ==========
+const SOP_RULES = {
+    '初步接触': { days: 3, tip: '建议3天内再联系，避免客户冷掉' },
+    '资料收集中': { days: 2, tip: '资料要抓紧收，2天未动需催促' },
+    '银行审批中': { days: 7, tip: '审批中7天没消息，建议跟进银行进度' },
+    '审批通过待放款': { days: 1, tip: '审批过了要盯紧，1天内必须跟进！' },
+};
+
 // ========== 数据 ==========
 let customers = JSON.parse(localStorage.getItem('xiaojin_customers') || '[]');
+// 数据兼容：确保旧数据有新字段
+customers.forEach(c => {
+    if (!c.wechat) c.wechat = '';
+    if (!c.attachments) c.attachments = [];
+    if (!c.logs) c.logs = [];
+    if (!c.createdAt) c.createdAt = new Date().toISOString();
+    if (!c.updatedAt) c.updatedAt = new Date().toISOString();
+});
 let editingId = null;
 let currentDetailId = null;
 let tempLogs = [];
@@ -818,28 +1539,35 @@ function resetFilters() {
     document.getElementById('searchInput').value = '';
     document.getElementById('filterStatus').value = '';
     document.getElementById('filterCompanyType').value = '';
-    document.getElementById('filterAddress').value = '';
+    const filterAddrEl = document.getElementById('filterAddress');
+    if (filterAddrEl) filterAddrEl.value = '';
     render();
-    showToast('🔄 已重置所有筛选条件');
+    showToast('🔄 已重置筛选');
 }
 
 // 点击统计卡片快速筛选
 function filterByStat(type) {
     const select = document.getElementById('filterStatus');
+    const search = document.getElementById('searchInput');
+    const filterAddrEl = document.getElementById('filterAddress');
     if (type === 'total') {
-        select.value = '';
+        select.value = ''; if(search) search.value = ''; if(filterAddrEl) filterAddrEl.value = '';
+    } else if (type === 'amount') {
+        select.value = ''; if(search) search.value = ''; if(filterAddrEl) filterAddrEl.value = '';
+    } else if (type === 'today') {
+        select.value = ''; if(search) search.value = ''; if(filterAddrEl) filterAddrEl.value = '';
+    } else if (type === 'overdue') {
+        select.value = ''; if(search) search.value = ''; if(filterAddrEl) filterAddrEl.value = '';
     } else if (type === 'followup') {
         select.value = '';
-        // 待跟进 = 有下次跟进时间且未完成的
-        // 这里用状态筛选不太精确，先显示全部让用户自己看
-        // 或者可以按"非终态"筛选
     } else if (type === 'approving') {
         select.value = '银行审批中';
     } else if (type === 'loaned') {
         select.value = '已放款';
+    } else if (type === 'newmonth') {
+        select.value = ''; if(search) search.value = ''; if(filterAddrEl) filterAddrEl.value = '';
     }
     render();
-    // 滚动到表格区域
     document.querySelector('.table-container').scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
@@ -871,7 +1599,7 @@ function refreshAllSelects() {
     renderSelectOptions('fSource', getOptions('source'), true);
 }
 let currentOptionTab = null;
-function openOptionsModal() { document.getElementById('optionsModal').classList.add('active'); switchOptionTab('industry'); }
+function openOptionsModal() { document.getElementById('optionsModal').classList.add('active'); switchOptionTab('industry'); const lastBackup = localStorage.getItem('xiaojin_lastBackup'); const statusEl = document.getElementById('backupStatus'); if (statusEl) { if (lastBackup) { const d = new Date(lastBackup); statusEl.textContent = '上次备份：' + d.toLocaleDateString('zh-CN') + ' ' + d.toLocaleTimeString('zh-CN',{hour:'2-digit',minute:'2-digit'}); } else { statusEl.textContent = '⚠️ 从未备份，建议立即备份！'; statusEl.style.color = '#e53935'; } } }
 function closeOptionsModal() { document.getElementById('optionsModal').classList.remove('active'); currentOptionTab = null; }
 function switchOptionTab(tab) {
     currentOptionTab = tab;
@@ -1198,7 +1926,6 @@ function copyPhone(phone, event) {
     navigator.clipboard.writeText(phone).then(() => {
         showToast('📋 已复制 ' + phone);
     }).catch(() => {
-        // 降级方案
         const ta = document.createElement('textarea');
         ta.value = phone;
         document.body.appendChild(ta);
@@ -1209,12 +1936,28 @@ function copyPhone(phone, event) {
     });
 }
 
+function openWechatSearch(phone, wechat, event) {
+    event.stopPropagation();
+    const searchText = wechat || phone || '';
+    if (!searchText) { showToast('⚠️ 无联系方式'); return; }
+    const go = () => {
+        try { navigator.clipboard.writeText(searchText); } catch(e) {
+            const ta = document.createElement('textarea'); ta.value = searchText;
+            document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta);
+        }
+        showToast('📋 已复制，点🔍粘贴搜索');
+        window.location.href = 'weixin://dl/contacts';
+    };
+    go();
+}
+
 // ========== 渲染 ==========
 function render() {
     const search = document.getElementById('searchInput').value.toLowerCase();
     const filterStatus = document.getElementById('filterStatus').value;
     const filterCompType = document.getElementById('filterCompanyType').value;
-    const filterAddr = document.getElementById('filterAddress').value.toLowerCase();
+    const filterAddrEl = document.getElementById('filterAddress');
+    const filterAddr = filterAddrEl ? filterAddrEl.value.toLowerCase() : '';
     let data = customers;
     if (search) data = data.filter(c => (c.name||'').toLowerCase().includes(search)||(c.company||'').toLowerCase().includes(search)||(c.phone||'').includes(search)||(c.address||'').toLowerCase().includes(search)||(c.companyType||'').toLowerCase().includes(search));
     if (filterStatus) data = data.filter(c => c.status === filterStatus);
@@ -1288,6 +2031,13 @@ function render() {
             if (c.rating === 'B') layerTags.push({ label: '👍 B级', color: 'background:#e3f2fd;color:#1565c0;border:1px solid #bbdefb;' });
             if (isActive && ['银行审批中','审批通过待放款'].includes(c.status)) layerTags.push({ label: '🔥 审批中', color: 'background:#fce4ec;color:#c2185b;border:1px solid #f8bbd9;' });
             if (isActive && daysSinceUpdate > 7) layerTags.push({ label: '⚠️ 久未跟进', color: 'background:#fce8e6;color:#c62828;border:1px solid #ffcdd2;' });
+            // SOP标签：按状态触发提醒
+            if (isActive) {
+                const sopRule = SOP_RULES[c.status];
+                if (sopRule && daysSinceUpdate >= sopRule.days && daysSinceUpdate <= 7) {
+                    layerTags.push({ label: '📋 需跟进', color: 'background:#fff3e0;color:#e65100;border:1px solid #ffe0b2;' });
+                }
+            }
             if (visited) layerTags.push({ label: '💰 上门过', color: 'background:#e8f5e9;color:#2e7d32;border:1px solid #c8e6c9;' });
             if (c.status === '已放款') layerTags.push({ label: '🎉 已放款', color: 'background:#e8f5e9;color:#1b5e20;border:1px solid #a5d6a7;' });
             const layerTagsHtml = layerTags.map(t => `<span style="display:inline-block;padding:2px 6px;border-radius:4px;font-size:10px;font-weight:600;margin-right:3px;margin-top:2px;${t.color}">${t.label}</span>`).join('');
@@ -1298,6 +2048,7 @@ function render() {
                         ${escapeHtml(c.phone)}
                         <span class="copy-phone" onclick="copyPhone('${escapeHtml(c.phone)}', event)" title="点击复制">📋</span>
                         <a href="tel:${escapeHtml(c.phone)}" style="color:var(--primary); text-decoration:none; font-size:14px;" onclick="event.stopPropagation();">📞</a>
+                        <span style="color:#07c160; font-size:14px; cursor:pointer;" onclick="openWechatSearch('${escapeHtml(c.phone)}','${escapeHtml(c.wechat||'')}', event)" title="复制号码并打开微信搜索">💬</span>
                     </div>` : '<div style="font-size:12px; color:var(--text-secondary);">—</div>'}
                     ${layerTags.length > 0 ? `<div style="margin-top:3px;display:flex;flex-wrap:wrap;gap:2px;">${layerTagsHtml}</div>` : ''}
                     <div style="font-size:10px;color:#aaa;margin-top:3px;">🕐${opTimeShort}</div>
@@ -1343,7 +2094,6 @@ function render() {
                 <td>
                     <div class="actions">
                         <button class="btn btn-outline btn-sm" onclick="event.stopPropagation(); editCustomer('${c.id}')" title="编辑">✏️</button>
-                        <button class="btn btn-danger btn-sm" onclick="event.stopPropagation(); deleteCustomer('${c.id}'); return false;" title="删除" type="button">🗑️</button>
                     </div>
                     ${attCount>0?`<div style="margin-top:4px;"><span style="background:#e8f0fe;color:var(--primary);padding:2px 6px;border-radius:4px;font-size:11px;">📎${attCount}</span></div>`:''}
                 </td>
@@ -1377,9 +2127,16 @@ function updateColStats(data) {
 
 function updateStats() {
     document.getElementById('statTotal').textContent = customers.length;
+    const totalAmount = customers.reduce((s,c) => s + (c.amount||0), 0);
+    document.getElementById('statAmount').textContent = totalAmount >= 10000 ? (totalAmount/10000)+'亿' : totalAmount + '万';
+    const today = new Date().toISOString().split('T')[0];
+    document.getElementById('statToday').textContent = customers.filter(c => c.nextFollowup && c.nextFollowup.split('T')[0] === today).length;
+    document.getElementById('statOverdue').textContent = customers.filter(c => { const d = c.nextFollowup ? c.nextFollowup.split('T')[0] : ''; return d && d < today && !['已放款','已拒绝','已流失'].includes(c.status); }).length;
     document.getElementById('statFollowup').textContent = customers.filter(c => !['已放款','已拒绝','已流失'].includes(c.status)).length;
     document.getElementById('statApproving').textContent = customers.filter(c => ['银行审批中','审批通过待放款'].includes(c.status)).length;
     document.getElementById('statLoaned').textContent = customers.filter(c => c.status==='已放款').length;
+    const thisMonth = today.slice(0,7);
+    document.getElementById('statNewMonth').textContent = customers.filter(c => c.createdAt && c.createdAt.slice(0,7) === thisMonth).length;
     renderTodoCard();
 }
 
@@ -1467,7 +2224,6 @@ function renderTodoCard() {
         
         // 3. 今日待跟进（下次跟进时间是今天）
         if (nextFollowupDate === today && !todoItems.some(t => t.customer.id === c.id && t.type === 'overdue')) {
-            // 今日待跟进不忽略，直接显示
             todoItems.push({
                 customer: c,
                 type: 'today',
@@ -1475,6 +2231,24 @@ function renderTodoCard() {
                 label: '今日',
                 desc: `下次跟进: 今天`
             });
+        }
+        
+        // 4. SOP提醒：按状态超时未动
+        const sopRule = SOP_RULES[c.status];
+        if (sopRule) {
+            const lastTime = c.updatedAt || c.createdAt || '';
+            if (lastTime) {
+                const daysSince = (Date.now() - new Date(lastTime).getTime()) / 86400000;
+                if (daysSince >= sopRule.days && !todoItems.some(t => t.customer.id === c.id)) {
+                    todoItems.push({
+                        customer: c,
+                        type: 'sop',
+                        urgency: 3,
+                        label: '📋SOP',
+                        desc: `${c.status} ${Math.floor(daysSince)}天未动 · ${sopRule.tip}`
+                    });
+                }
+            }
         }
     });
     
@@ -1517,24 +2291,25 @@ function toggleAcquireBox() {
 
 // ========== 增删改 ==========
 function openAddModal() {
-    renderEditLogTemplates();
-    editingId = null; tempLogs = []; tempAttachments = [];
-    document.getElementById('modalTitle').textContent = '添加客户';
-    ['fName','fPhone','fCompany','fAddress','fAmount','fNotes'].forEach(id => { const el=document.getElementById(id); if(el) el.value=''; });
-    document.getElementById('fCompanyType').value = '';
-    document.getElementById('fIndustry').value = '';
-    document.getElementById('fLoanType').value = '';
-    document.getElementById('fRating').value = '';
-    document.getElementById('fSource').value = '';
-    document.getElementById('fStatus').value = '初步接触';
-    document.getElementById('fNextFollowup').value = '';
-    document.getElementById('fReminder').value = '';
-    renderLogList(); renderAttachList();
-    document.getElementById('deleteCustomerBtn').style.display = 'none';
-    document.getElementById('customerModal').classList.add('active');
-    // 滚动到顶部，避免上次滚动位置残留
-    const body = document.querySelector('#customerModal .modal-body');
-    if(body) body.scrollTop = 0;
+    try {
+        renderEditLogTemplates();
+        editingId = null; tempLogs = []; tempAttachments = [];
+        document.getElementById('modalTitle').textContent = '添加客户';
+        ['fName','fPhone','fWechat','fCompany','fAddress','fAmount','fNotes'].forEach(id => { const el=document.getElementById(id); if(el) el.value=''; });
+        document.getElementById('fCompanyType').value = '';
+        document.getElementById('fIndustry').value = '';
+        document.getElementById('fLoanType').value = '';
+        document.getElementById('fRating').value = '';
+        document.getElementById('fSource').value = '';
+        document.getElementById('fStatus').value = '初步接触';
+        document.getElementById('fNextFollowup').value = '';
+        document.getElementById('fReminder').value = '';
+        renderLogList(); renderAttachList();
+        document.getElementById('deleteCustomerBtn').style.display = 'none';
+        document.getElementById('customerModal').classList.add('active');
+        const body = document.querySelector('#customerModal .modal-body');
+        if(body) body.scrollTop = 0;
+    } catch(err) { console.error('openAddModal错误:', err); alert('打开表单出错：' + err.message); }
 }
 
 function editCustomer(id) {
@@ -1548,6 +2323,7 @@ function editCustomer(id) {
     document.getElementById('modalTitle').textContent = '编辑客户';
     document.getElementById('fName').value = c.name||'';
     document.getElementById('fPhone').value = c.phone||'';
+    document.getElementById('fWechat').value = c.wechat||'';
     document.getElementById('fCompany').value = c.company||'';
     document.getElementById('fAddress').value = c.address||'';
     document.getElementById('fCompanyType').value = c.companyType||'';
@@ -1566,12 +2342,14 @@ function editCustomer(id) {
 }
 
 function saveCustomer() {
+    try {
     const name = document.getElementById('fName').value.trim();
     if (!name) { showToast('⚠️ 请填写客户姓名'); return; }
     const data = {
         id: editingId || 'c' + Date.now(),
         name,
         phone: document.getElementById('fPhone').value.trim(),
+        wechat: document.getElementById('fWechat').value.trim(),
         company: document.getElementById('fCompany').value.trim(),
         address: document.getElementById('fAddress').value.trim(),
         companyType: document.getElementById('fCompanyType').value,
@@ -1584,8 +2362,8 @@ function saveCustomer() {
         nextFollowup: document.getElementById('fNextFollowup').value,
         notes: document.getElementById('fNotes').value.trim(),
         reminder: document.getElementById('fReminder').value,
-        attachments: tempAttachments,
-        logs: tempLogs,
+        attachments: tempAttachments || [],
+        logs: tempLogs || [],
         updatedAt: new Date().toISOString()
     };
     if (editingId) {
@@ -1598,6 +2376,7 @@ function saveCustomer() {
         showToast('✅ 客户添加成功！');
     }
     save(); closeModal(); render();
+    } catch(err) { console.error('saveCustomer错误:', err); alert('保存出错：' + err.message); }
 }
 
 function deleteCustomer(id) {
@@ -1656,7 +2435,7 @@ function viewDetail(id) {
     document.getElementById('detailBody').innerHTML = `
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
             <div style="background:#f8f9fa;border-radius:10px;padding:14px;"><div style="font-size:12px;color:var(--text-secondary);">客户姓名</div><div class="detail-field" id="detailField_name" onclick="makeEditable('name','${escapeHtml(c.name||'')}','text')" style="font-weight:600;font-size:15px;">${escapeHtml(c.name)}</div>${c.rating?`<span class="status ${c.rating==='A'?'status-loaned':c.rating==='D'?'status-rejected':'status-init'}" style="margin-top:6px;">${c.rating}级客户</span>`:''}</div>
-            <div style="background:#f8f9fa;border-radius:10px;padding:14px;"><div style="font-size:12px;color:var(--text-secondary);">联系电话</div><div style="display:flex;align-items:center;gap:8px;"><span class="detail-field" id="detailField_phone" onclick="makeEditable('phone','${escapeHtml(c.phone||'')}','text')" style="font-weight:600;font-size:15px;">${escapeHtml(c.phone||'—')}</span>${c.phone?`<a href="tel:${escapeHtml(c.phone)}" style="color:white;background:var(--primary);padding:4px 10px;border-radius:20px;font-size:12px;text-decoration:none;display:inline-flex;align-items:center;gap:4px;font-weight:500;">📞 拨打</a>`:''}</div></div>
+            <div style="background:#f8f9fa;border-radius:10px;padding:14px;"><div style="font-size:12px;color:var(--text-secondary);">联系电话</div><div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;"><span class="detail-field" id="detailField_phone" onclick="makeEditable('phone','${escapeHtml(c.phone||'')}','text')" style="font-weight:600;font-size:15px;">${escapeHtml(c.phone||'—')}</span>${c.phone?`<a href="tel:${escapeHtml(c.phone)}" style="color:white;background:var(--primary);padding:4px 10px;border-radius:20px;font-size:12px;text-decoration:none;display:inline-flex;align-items:center;gap:4px;font-weight:500;">📞 拨打</a>`:''}<a href="javascript:void(0)" onclick="openWechatSearch('${escapeHtml(c.phone||'')}','${escapeHtml(c.wechat||'')}',event)" style="color:white;background:#07c160;padding:4px 10px;border-radius:20px;font-size:12px;text-decoration:none;display:inline-flex;align-items:center;gap:4px;font-weight:500;">💬 微信搜索</a></div>${c.wechat?`<div style="margin-top:6px;font-size:12px;color:var(--text-secondary);">微信号: <span style="color:var(--text);font-weight:500;">${escapeHtml(c.wechat)}</span></div>`:''}</div>
             <div style="background:#f8f9fa;border-radius:10px;padding:14px;"><div style="font-size:12px;color:var(--text-secondary);">公司名称</div><div style="font-weight:600;display:flex;align-items:center;gap:6px;"><span class="detail-field" id="detailField_company" onclick="makeEditable('company','${escapeHtml(c.company||'')}','text')">${escapeHtml(c.company||'—')}</span><a href="${riskbirdUrl}" target="_blank" style="display:inline-flex;align-items:center;gap:3px;color:var(--primary);text-decoration:none;font-size:12px;background:#e8f0fe;padding:2px 8px;border-radius:12px;" rel="noopener noreferrer">🐦 风鸟查询</a></div><div style="font-size:12px;color:var(--text-secondary);margin-top:2px;">${c.industry||'—'}</div></div>
             <div style="background:#f8f9fa;border-radius:10px;padding:14px;"><div style="font-size:12px;color:var(--text-secondary);">公司地址</div><div class="detail-field" id="detailField_address" onclick="makeEditable('address','${escapeHtml(c.address||'')}','text')" style="font-weight:500;font-size:14px;">${escapeHtml(c.address||'—')}</div></div>
             <div style="background:#f8f9fa;border-radius:10px;padding:14px;"><div style="font-size:12px;color:var(--text-secondary);">企业类型</div><div class="detail-field" id="detailField_companyType" onclick="makeEditable('companyType','${escapeHtml(c.companyType||'')}','select',{values:${JSON.stringify(companyTypeOptions)},includeEmpty:true})" style="font-weight:500;font-size:14px;">${escapeHtml(c.companyType||'—')}</div><div style="font-size:12px;color:var(--text-secondary);margin-top:2px;">行业: <span class="detail-field" id="detailField_industry" onclick="makeEditable('industry','${escapeHtml(c.industry||'')}','select',{values:${JSON.stringify(industryOptions)},includeEmpty:true})">${c.industry||'—'}</span></div></div>
@@ -1898,7 +2677,7 @@ function formatDateTimeShort(val) {
 }
 
 function exportData() {
-    if (customers.length===0) { showToast(`没有数据可导出`); return; }
+    if (customers.length===0) { showToast('⚠️ 没有数据可备份'); return; }
     const exportObj = {
         version: "1.0",
         exportTime: new Date().toISOString(),
@@ -1906,12 +2685,14 @@ function exportData() {
         customers: customers
     };
     const json = JSON.stringify(exportObj, null, 2);
+    const fileName = "客户备份_" + new Date().toLocaleDateString("zh-CN").replace(/\//g,"-") + ".json";
     const blob = new Blob([json], {type:"application/json;charset=utf-8;"});
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a"); a.href = url;
-    a.download = "客户跟进数据_" + new Date().toLocaleDateString("zh-CN").replace(/\//g,"-") + ".json";
+    a.download = fileName;
     a.click(); URL.revokeObjectURL(url);
-    showToast("📤 导出成功！请用微信发送到文件传输助手");
+    localStorage.setItem('xiaojin_lastBackup', new Date().toISOString());
+    showToast('💾 已下载！打开文件APP→下载项→长按分享到微信');
 }
 
 function importData(file) {
@@ -1921,13 +2702,16 @@ function importData(file) {
         try {
             const text = e.target.result;
             if (file.name.endsWith(".json")) {
-                // JSON 导入
                 const data = JSON.parse(text);
                 const list = data.customers || (Array.isArray(data) ? data : [data]);
+                const newCount = list.filter(c => c.name).length;
+                const action = confirm(`📦 读取到 ${newCount} 位客户\n\n点【确定】替换当前所有数据（共${customers.length}位）\n点【取消】追加到现有数据中`);
+                if (action) {
+                    customers = [];
+                }
                 let imported = 0;
                 list.forEach(c => {
                     if (!c.name) return;
-                    // 确保必要字段存在
                     c.id = c.id || "c" + Date.now() + "_" + imported;
                     c.attachments = c.attachments || [];
                     c.logs = c.logs || [];
@@ -1937,7 +2721,7 @@ function importData(file) {
                     imported++;
                 });
                 save(); render();
-                showToast("✅ 成功导入 " + imported + " 位客户（JSON）");
+                showToast("✅ 恢复成功！共 " + customers.length + " 位客户");
             } else {
                 // CSV 导入（原有逻辑）
                 const BOM = "\uFEFF";
@@ -2143,7 +2927,8 @@ function confirmExcelImport() {
 document.getElementById('searchInput').addEventListener('input', render);
 document.getElementById('filterStatus').addEventListener('change', render);
 document.getElementById('filterCompanyType').addEventListener('change', render);
-document.getElementById('filterAddress').addEventListener('input', render);
+const filterAddrEl = document.getElementById('filterAddress');
+if (filterAddrEl) filterAddrEl.addEventListener('input', render);
 document.getElementById('customerModal').addEventListener('click', function(e){ if(e.target===this) closeModal(); });
 document.getElementById('detailModal').addEventListener('click', function(e){ if(e.target===this) closeDetailModal(); });
 document.getElementById('optionsModal').addEventListener('click', function(e){ if(e.target===this) closeOptionsModal(); });
@@ -2159,16 +2944,16 @@ function refreshCompanyTypeFilter() {
 }
 refreshCompanyTypeFilter();
 
-// ========== 初始化示例数据 ==========
+// ========== 初始化客户数据 ==========
 if (customers.length === 0) {
     customers = [
         {
             id:'c1', name:'李明辉', phone:'13800138001', company:'深圳市华创科技有限公司',
             address:'深圳市南山区科技园创新大道88号',
-            industry:'科技/互联网', amount:800, loanType:'流动资金贷款', rating:'A',
+            industry:'科技/互联网', companyType:'', amount:800, loanType:'流动资金贷款', rating:'A',
             source:'老客户介绍', status:'银行审批中',
-            nextFollowup: new Date(Date.now()+2*86400000).toISOString().slice(0,16),
-            reminder: new Date(Date.now()+1*86400000).toISOString().slice(0,16),
+            nextFollowup:'2026-05-16T09:00',
+            reminder:'2026-05-16T09:00',
             notes:'科技型企业，有房产抵押，信用良好。老板年富力强，配合度高。',
             attachments:[{id:'link_demo1',name:'水母风险报告',size:0,type:'text/uri-list',isLink:true,url:'https://www.riskbird.com/'}],
             logs:[
@@ -2181,26 +2966,124 @@ if (customers.length === 0) {
         {
             id:'c2', name:'王建国', phone:'13900139002', company:'东莞市立信电子制造有限公司',
             address:'东莞市松山湖科技园',
-            industry:'制造业', amount:300, loanType:'抵押贷款', rating:'B',
+            industry:'制造业', companyType:'', amount:300, loanType:'抵押贷款', rating:'B',
             source:'平台获客', status:'资料收集中',
-            nextFollowup: new Date(Date.now()+5*86400000).toISOString().slice(0,16),
-            reminder: new Date(Date.now()+3*86400000).toISOString().slice(0,16),
+            nextFollowup:'2026-05-18T09:00',
+            reminder:'2026-05-17T09:00',
             notes:'工厂扩张有资金缺口，有土地厂房可抵押，沟通顺畅。',
             attachments:[],
             logs:[{date:'2026-05-08 09:00',type:'📞 电话',content:'客户主动咨询，需要300万抵押贷款'}],
             createdAt:'2026-05-08T09:00:00.000Z', updatedAt:'2026-05-08T09:00:00.000Z'
         },
         {
-            id:'c3', name:'陈晓东', phone:'13700137003', company:'广州东昇贸易有限公司',
+            id:'c3', name:'马辉', phone:'13332980178', company:'深圳市四方信达科技有限公司',
+            address:'深圳市南山区西丽街道阳光社区阳光二路新健兴工业区2栋301',
+            industry:'贸易/批发', companyType:'科创企业', amount:200, loanType:'流动资金贷款', rating:'C',
+            source:'主动开发', status:'初步接触',
+            nextFollowup:'', reminder:'',
+            notes:'科技型企业，有安居房。房子抵押不了，征信之后查询了一次建行，目前管户行是龙华支行建行',
+            attachments:[],
+            logs:[
+                {date:'2026-05-13 10:00',type:'📞 电话',content:'未接'},
+                {date:'2026-05-13 14:00',type:'📞 电话',content:'未接'}
+            ],
+            createdAt:'2026-05-13T10:00:00.000Z', updatedAt:'2026-05-13T14:00:00.000Z'
+        },
+        {
+            id:'c4', name:'张水生', phone:'13670010906', company:'深圳市鹏诚生物医药科技有限公司',
+            address:'深圳市南山区科技园创新大道88号',
+            industry:'科技/互联网', companyType:'小微企业', amount:800, loanType:'流动资金贷款', rating:'A',
+            source:'老客户介绍', status:'银行审批中',
+            nextFollowup:'', reminder:'',
+            notes:'科技型企业，有房产抵押，信用良好。老板年富力强，配合度高。',
+            attachments:[],
+            logs:[{date:'2026-05-14 09:54',type:'📞 电话',content:'未接'}],
+            createdAt:'2026-05-14T09:00:00.000Z', updatedAt:'2026-05-14T09:54:00.000Z'
+        },
+        {
+            id:'c5', name:'刘宁', phone:'18600030790', company:'深科泰达科技（深圳）有限公司',
+            address:'深圳市龙岗区龙城街道黄阁坑社区',
+            industry:'计算机', companyType:'小微企业', amount:0, loanType:'', rating:'',
+            source:'主动开发', status:'初步接触',
+            nextFollowup:'', reminder:'',
+            notes:'需要是需要，但是没什么时间来处理。也会在意中介身份。',
+            attachments:[], logs:[],
+            createdAt:'2026-05-14T10:00:00.000Z', updatedAt:'2026-05-14T10:00:00.000Z'
+        },
+        {
+            id:'c6', name:'廖明', phone:'13825210635', company:'深圳市华广安科技发展有限公司',
+            address:'深圳市龙岗区平湖街道华南城五号交易广场',
+            industry:'制造业', companyType:'小微企业', amount:0, loanType:'', rating:'',
+            source:'主动开发', status:'初步接触',
+            nextFollowup:'', reminder:'',
+            notes:'说暂时不需要，还没通过微信申请',
+            attachments:[], logs:[],
+            createdAt:'2026-05-14T10:00:00.000Z', updatedAt:'2026-05-14T10:00:00.000Z'
+        },
+        {
+            id:'c7', name:'谢洁琼', phone:'13380999083', company:'深圳市爱品儿科技有限公司',
+            address:'深圳市龙岗区坂田街道南坑社区五和大道',
+            industry:'贸易/批发', companyType:'小微企业', amount:0, loanType:'', rating:'',
+            source:'', status:'初步接触',
+            nextFollowup:'', reminder:'',
+            notes:'暂时不方便说太多，加微信，发方案',
+            attachments:[],
+            logs:[{date:'2026-05-13 11:00',type:'📞 电话',content:'暂时不方便说太多，加微信，发方案'}],
+            createdAt:'2026-05-13T11:00:00.000Z', updatedAt:'2026-05-13T11:00:00.000Z'
+        },
+        {
+            id:'c8', name:'王岩嘉', phone:'13510190603', company:'深圳市志德机电科技有限公司',
+            address:'深圳市宝安区西乡街道劳动社区名优采购',
+            industry:'贸易/批发', companyType:'小微企业', amount:300, loanType:'', rating:'B',
+            source:'', status:'初步接触',
+            nextFollowup:'', reminder:'',
+            notes:'开票8000，名下没有贷款！不愿意接受中介，一点中介都不行。不想跟中介合作，年底需要3-500万',
+            attachments:[],
+            logs:[{date:'2026-05-14 16:18',type:'📞 电话',content:'不想跟中介合作，年底需要3-500万'}],
+            createdAt:'2026-05-14T16:00:00.000Z', updatedAt:'2026-05-14T16:18:00.000Z'
+        },
+        {
+            id:'c9', name:'陈永洪', phone:'13828851568', company:'深圳市永兴祥实业发展有限公司',
+            address:'深圳市福田区香蜜湖街道竹林社区紫竹七路',
+            industry:'制造业', companyType:'小微企业', amount:0, loanType:'', rating:'',
+            source:'', status:'初步接触',
+            nextFollowup:'', reminder:'',
+            notes:'陶瓷品制造行业，在开会先加微信',
+            attachments:[],
+            logs:[{date:'2026-05-14 16:44',type:'📞 电话',content:'在开会，先加微信'}],
+            createdAt:'2026-05-14T16:30:00.000Z', updatedAt:'2026-05-14T16:44:00.000Z'
+        },
+        {
+            id:'c10', name:'曾德林', phone:'13760348763', company:'深圳市冷鲜达物流有限公司',
+            address:'深圳市南山区粤海街道科技园社区科苑路',
+            industry:'物流/运输', companyType:'小微企业', amount:0, loanType:'', rating:'',
+            source:'', status:'初步接触',
+            nextFollowup:'', reminder:'',
+            notes:'暂时不需要，看能不能加上微信',
+            attachments:[], logs:[],
+            createdAt:'2026-05-14T10:00:00.000Z', updatedAt:'2026-05-14T10:00:00.000Z'
+        },
+        {
+            id:'c11', name:'邵凯乐', phone:'13902931585', company:'深圳市杰创志联科技有限公司',
+            address:'深圳市南山区麒麟路金龙工业城1号厂房',
+            industry:'贸易/批发', companyType:'小微企业', amount:0, loanType:'', rating:'',
+            source:'', status:'初步接触',
+            nextFollowup:'', reminder:'',
+            notes:'想要银行，看通不通过微信',
+            attachments:[], logs:[],
+            createdAt:'2026-05-14T10:00:00.000Z', updatedAt:'2026-05-14T10:00:00.000Z'
+        },
+        {
+            id:'c12', name:'陈晓东', phone:'13700137003', company:'广州东昇贸易有限公司',
             address:'广州市天河区珠江新城',
-            industry:'贸易/批发', amount:200, loanType:'信用贷款', rating:'B',
+            industry:'贸易/批发', companyType:'', amount:200, loanType:'信用贷款', rating:'B',
             source:'同行转介', status:'已放款',
-            nextFollowup:'',
+            nextFollowup:'', reminder:'',
             notes:'已成功放款200万，客户满意。后续可以推荐新客户。',
             attachments:[],
             logs:[
                 {date:'2026-03-10 09:00',type:'📞 电话',content:'初次接触，信用贷需求200万'},
-                {date:'2026-04-10 12:00',type:'✅ 结果',content:'✅ 成功放款200万！'}
+                {date:'2026-04-10 12:00',type:'✅ 结果',content:'成功放款200万！'}
             ],
             createdAt:'2026-03-10T09:00:00.000Z', updatedAt:'2026-04-10T12:00:00.000Z'
         }
@@ -2210,13 +3093,48 @@ if (customers.length === 0) {
 refreshAllSelects();
 render();
 
-// 超期提醒
+function getSopAlerts() {
+    const now = Date.now();
+    const alerts = [];
+    customers.forEach(c => {
+        if (['已放款','已拒绝','已流失'].includes(c.status)) return;
+        const rule = SOP_RULES[c.status];
+        if (!rule) return;
+        const lastTime = c.updatedAt || c.createdAt || '';
+        if (!lastTime) return;
+        const daysSince = (now - new Date(lastTime).getTime()) / 86400000;
+        if (daysSince >= rule.days) {
+            alerts.push({ name: c.name, status: c.status, days: Math.floor(daysSince), rule, id: c.id });
+        }
+    });
+    return alerts;
+}
+
+// 超期提醒 + SOP提醒
 setTimeout(() => {
     const today = new Date().toISOString().split('T')[0];
     const overdue = customers.filter(c => { const d = c.nextFollowup ? c.nextFollowup.split('T')[0] : ''; return d && d <= today && !['已放款','已拒绝','已流失'].includes(c.status); });
     if (overdue.length > 0) showToast('⚠️ 您有 ' + overdue.length + ' 位客户已超期未跟进！');
+    // SOP提醒
+    const sopAlerts = getSopAlerts();
+    if (sopAlerts.length > 0) {
+        const msg = sopAlerts.map(a => `${a.name}(${a.status}${a.days}天未动)`).join('、');
+        setTimeout(() => showToast('📋 SOP提醒：' + msg), 1500);
+    }
     // 检查提醒
     checkReminders();
+    // 备份提醒：超过3天未备份就提醒
+    if (customers.length > 0) {
+        const lastBackup = localStorage.getItem('xiaojin_lastBackup');
+        if (!lastBackup) {
+            setTimeout(() => showToast('⚠️ 从未备份过！建议点💾一键备份'), 3500);
+        } else {
+            const daysSince = (Date.now() - new Date(lastBackup).getTime()) / 86400000;
+            if (daysSince > 3) {
+                setTimeout(() => showToast('⚠️ 已' + Math.floor(daysSince) + '天没备份，建议点💾一键备份'), 3500);
+            }
+        }
+    }
 }, 1000);
 </script>
 
